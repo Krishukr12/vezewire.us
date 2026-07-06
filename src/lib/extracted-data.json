@@ -1,0 +1,537 @@
+{
+  "capabilities": [
+    {
+      "slug": "custom-cable-assembly",
+      "name": "Custom Cable Assembly",
+      "short": "Engineered cable solutions for mission-critical applications.",
+      "title": "Custom Cable Assembly Manufacturing | VezeWire USA",
+      "description": "Custom cable assemblies built to your specifications. From single-conductor jumpers to complex multi-conductor assemblies with overmolding and shielding.",
+      "hero": "Engineered cable assemblies built to your drawings, tested to your spec.",
+      "bullets": [
+        "Custom specifications",
+        "High-reliability builds",
+        "100% continuity testing"
+      ],
+      "overview": "We build custom cable assemblies to your drawings — single conductor through complex multi-conductor, shielded, jacketed, and overmolded. Every assembly is continuity tested, visually inspected, and shipped with documentation.",
+      "applications": [
+        "Medical device interconnects",
+        "Industrial control cabling",
+        "Robotic axis cables",
+        "EV high-voltage interconnects"
+      ],
+      "process": [
+        "Drawing review and DFM feedback",
+        "Material and connector selection",
+        "Automated cut, strip, and crimp",
+        "Soldering, overmolding, jacketing",
+        "100% continuity test",
+        "Labeling, packaging, ship"
+      ],
+      "testing": [
+        "100% continuity testing",
+        "Manual dimension and visual inspection"
+      ],
+      "specs": [
+        {
+          "label": "Quality system",
+          "value": "ISO 13485:2016 + ISO 9001:2015"
+        },
+        {
+          "label": "Gauge range",
+          "value": "30 AWG – 4/0"
+        },
+        {
+          "label": "Voltage",
+          "value": "Up to 1000V AC / 2000V DC"
+        },
+        {
+          "label": "Lead time",
+          "value": "2–4 weeks typical"
+        }
+      ]
+    },
+    {
+      "slug": "wire-harness-assembly",
+      "name": "Wire Harness Assembly",
+      "short": "Complex wire harness manufacturing for automotive, aerospace, and industrial systems.",
+      "title": "Wire Harness Assembly Manufacturer | VezeWire USA",
+      "description": "Complex wire harness assembly with form-board routing, bundling, labeling, overmolding, and 100% continuity testing. Built for OEM-grade reliability.",
+      "hero": "Complex harnesses, formed and tested to the standards your industry demands.",
+      "bullets": [
+        "OEM-grade quality",
+        "Advanced routing",
+        "Overmolding options"
+      ],
+      "overview": "Multi-branch wire harnesses formed on dedicated boards, with full bundling, lacing, taping, conduit, and labeling. Every harness is continuity tested at 100% and documented with per-unit test records.",
+      "applications": [
+        "Automotive & specialty vehicle wiring",
+        "Aerospace flight-critical harnesses",
+        "Industrial machine harnesses",
+        "Robotic system interconnects"
+      ],
+      "process": [
+        "Drawing and BOM review",
+        "Form-board fabrication",
+        "Cut, strip, crimp, terminate",
+        "Branch routing and bundling",
+        "Overmold strain reliefs",
+        "100% continuity test"
+      ],
+      "testing": [
+        "100% continuity testing",
+        "Manual dimension and visual inspection"
+      ],
+      "specs": [
+        {
+          "label": "Quality system",
+          "value": "ISO 13485:2016 + ISO 9001:2015"
+        },
+        {
+          "label": "Circuits",
+          "value": "1 – 500+ per harness"
+        },
+        {
+          "label": "Connectors",
+          "value": "Mil-spec, Deutsch, Molex, TE"
+        },
+        {
+          "label": "Lead time",
+          "value": "3–6 weeks typical"
+        }
+      ]
+    },
+    {
+      "slug": "prototype-manufacturing",
+      "name": "Prototype Manufacturing",
+      "short": "Rapid prototyping services for startups and R&D teams with quick turnaround times.",
+      "title": "Prototype Cable & Harness Manufacturing | VezeWire USA",
+      "description": "Fast-turn prototype cable assemblies and wire harnesses for startups and R&D teams. Low MOQ, engineering review, and quick iteration.",
+      "hero": "Drawings on Monday, prototypes on your desk — rapid iteration for engineering teams.",
+      "bullets": [
+        "Fast iteration",
+        "Engineering support",
+        "Low minimums"
+      ],
+      "overview": "Prototype builds with engineering review, low MOQ, and as little as 7 days turnaround. Designed for startups, R&D teams, and new-product introduction.",
+      "applications": [
+        "Startup hardware prototypes",
+        "R&D and validation builds",
+        "New product introduction (NPI)",
+        "Pre-production verification"
+      ],
+      "process": [
+        "Drawing + DFM review (same day)",
+        "Material kit sourcing",
+        "Hand-build first article",
+        "Customer approval / iteration",
+        "100% continuity test",
+        "Ship in as little as 7 days"
+      ],
+      "testing": [
+        "100% continuity testing",
+        "Manual dimension and visual inspection"
+      ],
+      "specs": [
+        {
+          "label": "MOQ",
+          "value": "1 unit"
+        },
+        {
+          "label": "Turnaround",
+          "value": "7–14 days typical"
+        },
+        {
+          "label": "Engineering",
+          "value": "DFM review included"
+        },
+        {
+          "label": "Iteration",
+          "value": "Same-day rev support"
+        }
+      ]
+    },
+    {
+      "slug": "low-volume-manufacturing",
+      "name": "Low Volume Manufacturing",
+      "short": "Flexible production runs for specialty equipment and limited production requirements.",
+      "title": "Low Volume Wire Harness Manufacturing | VezeWire USA",
+      "description": "Flexible low-volume manufacturing for specialty equipment, pilot production, and pre-production runs. Scalable from prototype to series.",
+      "hero": "Pilot runs, pre-production, and specialty quantities — without the high-volume minimums.",
+      "bullets": [
+        "Scalable solutions",
+        "Cost-effective",
+        "Quality focused"
+      ],
+      "overview": "Low-volume production for pilot runs, pre-production batches, and specialty equipment. Same disciplined process as high-volume — without the high-volume MOQ.",
+      "applications": [
+        "Pilot production runs",
+        "Pre-production verification batches",
+        "Specialty equipment OEMs",
+        "Replacement-part production"
+      ],
+      "process": [
+        "Design freeze and pilot kickoff",
+        "Tooling and form-board build",
+        "Cut, crimp, assemble in batches",
+        "Per-lot continuity test",
+        "Serialized documentation",
+        "Scheduled drop shipments"
+      ],
+      "testing": [
+        "100% continuity per unit",
+        "Manual dimension and visual inspection"
+      ],
+      "specs": [
+        {
+          "label": "Batch size",
+          "value": "10 – 5,000 units"
+        },
+        {
+          "label": "Lead time",
+          "value": "3–6 weeks typical"
+        },
+        {
+          "label": "Scheduling",
+          "value": "Blanket POs welcome"
+        },
+        {
+          "label": "Quality",
+          "value": "ISO 13485:2016 + ISO 9001:2015"
+        }
+      ]
+    },
+    {
+      "slug": "box-build-assembly",
+      "name": "Box Build Assembly",
+      "short": "Complete electromechanical assembly services including integration and testing.",
+      "title": "Box Build & Electromechanical Assembly | VezeWire USA",
+      "description": "Turnkey box-build assembly: enclosure stuffing, harness integration, and mechanical assembly. One vendor, one shipment.",
+      "hero": "Turnkey electromechanical assemblies — your enclosure, our wiring, ready to power on.",
+      "bullets": [
+        "Full integration",
+        "Testing protocols",
+        "Turnkey solutions"
+      ],
+      "overview": "Complete electromechanical assembly: install PCBAs, harnesses, fans, displays, and enclosure hardware. Label, pack, and ship turnkey units.",
+      "applications": [
+        "Industrial control enclosures",
+        "Medical device sub-systems",
+        "Test equipment chassis",
+        "EV charging station builds"
+      ],
+      "process": [
+        "BOM and work-instruction review",
+        "Material kitting & inspection",
+        "Mechanical & PCBA install",
+        "Harness routing and termination",
+        "Continuity test per unit",
+        "Label, pack, drop-ship"
+      ],
+      "testing": [
+        "100% continuity testing per unit",
+        "Manual dimension and visual inspection"
+      ],
+      "specs": [
+        {
+          "label": "Volumes",
+          "value": "10 – 10,000+ units"
+        },
+        {
+          "label": "Test",
+          "value": "Continuity + visual inspection"
+        },
+        {
+          "label": "Lead time",
+          "value": "4–8 weeks typical"
+        },
+        {
+          "label": "Shipping",
+          "value": "Drop-ship to end customer"
+        }
+      ]
+    }
+  ],
+  "industries": [
+    {
+      "slug": "medical-devices",
+      "name": "Medical Devices",
+      "short": "Compliant assemblies for medical equipment manufacturers.",
+      "title": "Medical Device Cable Assembly Manufacturer | VezeWire USA",
+      "description": "Custom cable assemblies and wire harnesses for diagnostic, imaging, patient monitoring, and surgical equipment. Documented, traceable, and built to medical-device quality standards.",
+      "hero": "Reliable, fully-documented cable assemblies for the devices clinicians depend on.",
+      "challenges": [
+        "Strict traceability and lot-level documentation",
+        "Biocompatible materials and sterilization compatibility",
+        "Long product lifecycles requiring stable supply",
+        "Regulatory documentation for FDA submissions"
+      ],
+      "highlights": [
+        "Lot traceability with per-unit serial numbers",
+        "Biocompatible jacketing (USP Class VI on request)",
+        "Cleanroom-capable assembly options",
+        "100% continuity testing and visual inspection"
+      ],
+      "specs": [
+        {
+          "label": "Quality system",
+          "value": "ISO 13485:2016"
+        },
+        {
+          "label": "Certification",
+          "value": "ISO 9001:2015"
+        },
+        {
+          "label": "Sterilization",
+          "value": "EtO / Gamma compatible"
+        },
+        {
+          "label": "Test coverage",
+          "value": "100% continuity + visual inspection"
+        }
+      ],
+      "applications": [
+        "Patient monitoring & telemetry",
+        "Diagnostic imaging systems",
+        "Surgical robotics & instruments",
+        "Lab & analytical instruments"
+      ]
+    },
+    {
+      "slug": "ev-battery-systems",
+      "name": "EV & Battery Systems",
+      "short": "High-power cable solutions for electric vehicle platforms.",
+      "title": "EV & Battery Wire Harness Manufacturer | VezeWire USA",
+      "description": "High-voltage cable assemblies, battery interconnects, and BMS wiring for electric vehicles, charging systems, and stationary battery energy storage.",
+      "hero": "High-voltage, high-current assemblies engineered for EV and battery platforms.",
+      "challenges": [
+        "High-voltage isolation and dielectric strength",
+        "Thermal management under sustained current",
+        "Vibration and shock survival",
+        "Mixed signal + power routing without interference"
+      ],
+      "highlights": [
+        "High-voltage builds rated to 1000V DC",
+        "Crimp-force-monitored high-current terminations",
+        "Orange HV insulation and proper shielding",
+        "BMS sense wiring with twisted-pair construction"
+      ],
+      "specs": [
+        {
+          "label": "Voltage",
+          "value": "Up to 1000V DC"
+        },
+        {
+          "label": "Gauge",
+          "value": "8 AWG – 4/0"
+        },
+        {
+          "label": "Shielding",
+          "value": "Braid + foil, 360°"
+        },
+        {
+          "label": "Temp",
+          "value": "-40°C to +125°C"
+        }
+      ],
+      "applications": [
+        "EV traction battery interconnects",
+        "DC fast-charging cables",
+        "Battery management system (BMS) wiring",
+        "Stationary battery energy storage (BESS)"
+      ]
+    },
+    {
+      "slug": "aerospace",
+      "name": "Aerospace",
+      "short": "Mission-critical cable systems for aerospace applications.",
+      "title": "Aerospace Wire Harness Manufacturer | VezeWire USA",
+      "description": "Lightweight, high-reliability wire harnesses and cable assemblies for aerospace OEMs and Tier-1 suppliers. Built with full traceability.",
+      "hero": "Lightweight, high-reliability harnesses engineered for flight-critical reliability.",
+      "challenges": [
+        "Weight optimization without sacrificing reliability",
+        "Extreme temperature and altitude exposure",
+        "Full lot traceability and documentation",
+        "Mil-spec connectors and shielding"
+      ],
+      "highlights": [
+        "High-reliability build standard",
+        "Weight-optimized routing and shielding",
+        "Mil-spec connectors: D38999, MIL-DTL-5015, M83723",
+        "Serialized harnesses with full lot traceability"
+      ],
+      "specs": [
+        {
+          "label": "Quality system",
+          "value": "ISO 13485:2016 + ISO 9001:2015"
+        },
+        {
+          "label": "Temp range",
+          "value": "-65°C to +200°C"
+        },
+        {
+          "label": "Voltage",
+          "value": "Up to 600V"
+        },
+        {
+          "label": "Lead time",
+          "value": "4–8 weeks"
+        }
+      ],
+      "applications": [
+        "Avionics & flight control",
+        "Cabin & in-flight systems",
+        "Engine & nacelle wiring",
+        "Ground support equipment"
+      ]
+    },
+    {
+      "slug": "robotics",
+      "name": "Robotics",
+      "short": "Flexible, durable cable solutions for robotic systems.",
+      "title": "Robotics Wire Harness & Cable Assembly Manufacturer | VezeWire USA",
+      "description": "High-flex cable assemblies and compact harnesses for industrial, mobile, and collaborative robotics. Engineered for millions of motion cycles.",
+      "hero": "Compact, high-flex assemblies engineered for continuous-motion robotic systems.",
+      "challenges": [
+        "Continuous-flex life of millions of cycles",
+        "Tight bend radii inside compact joints",
+        "EMI-clean signal routing alongside motor power",
+        "Quick-disconnect serviceability"
+      ],
+      "highlights": [
+        "Continuous-flex cable construction",
+        "Drag-chain rated jackets (PUR / TPE)",
+        "Shielded signal pairs with motor-power isolation",
+        "Modular connectorized sub-harnesses"
+      ],
+      "specs": [
+        {
+          "label": "Flex life",
+          "value": "10M+ cycles tested"
+        },
+        {
+          "label": "Bend radius",
+          "value": "Down to 5× OD"
+        },
+        {
+          "label": "Jacket",
+          "value": "PUR / TPE drag-chain"
+        },
+        {
+          "label": "Connectors",
+          "value": "M8, M12, circulars"
+        }
+      ],
+      "applications": [
+        "Industrial robot arms",
+        "Autonomous mobile robots (AMR)",
+        "Collaborative robots (cobots)",
+        "Robotic end-effectors & grippers"
+      ]
+    },
+    {
+      "slug": "industrial-equipment",
+      "name": "Industrial Equipment",
+      "short": "Rugged assemblies for harsh industrial environments.",
+      "title": "Industrial Automation & Equipment Wire Harnesses | VezeWire USA",
+      "description": "Pre-built harnesses, control-panel wiring, and machine-builder assemblies for industrial automation, PLC systems, and long-lifecycle equipment.",
+      "hero": "Pre-built, ready-to-install wiring that cuts panel-shop labor and rework.",
+      "challenges": [
+        "Long product lifecycles and spare-part support",
+        "Harsh shop-floor environments (oil, coolant, dust)",
+        "Color-coded compliance for UL 508A panels",
+        "Repeatable kits that ship ready to install"
+      ],
+      "highlights": [
+        "UL 508A-aware wire selection and color codes",
+        "Ferrules, lugs, and labeled conductors",
+        "Documented BOM and pull sheets included",
+        "Kits packaged per panel for shop-floor flow"
+      ],
+      "specs": [
+        {
+          "label": "Wire",
+          "value": "MTW, TFFN, THHN"
+        },
+        {
+          "label": "Termination",
+          "value": "Ferrules, ring/spade lugs"
+        },
+        {
+          "label": "Voltage",
+          "value": "Up to 1000V AC"
+        },
+        {
+          "label": "Labeling",
+          "value": "Heat-shrink + flag labels"
+        }
+      ],
+      "applications": [
+        "Machine builder & OEM control panels",
+        "PLC & motor control systems",
+        "Switchgear & power distribution",
+        "Long-lifecycle industrial machinery"
+      ]
+    },
+    {
+      "slug": "automotive",
+      "name": "Automotive",
+      "short": "High-reliability harnesses for vehicles and EV systems.",
+      "title": "Automotive Wire Harness Manufacturer | VezeWire USA",
+      "description": "Custom wire harnesses for automotive aftermarket, specialty vehicles, EV conversions, and motorsport. Sealed connectors, abrasion-resistant routing, CAN-ready.",
+      "hero": "Sealed, vibration-tested harnesses for automotive and specialty-vehicle programs.",
+      "challenges": [
+        "Vibration and thermal cycling under the hood",
+        "Sealed connectors for exterior exposure",
+        "CAN-bus and J1939 signal integrity",
+        "Quick-turn prototypes for new vehicle programs"
+      ],
+      "highlights": [
+        "Deutsch DT / DTM / DTP sealed connectors",
+        "Abrasion-resistant convoluted tubing",
+        "CAN-bus / J1939 twisted-pair construction",
+        "Cross-section labeled for installer clarity"
+      ],
+      "specs": [
+        {
+          "label": "Sealing",
+          "value": "IP67 / IP69K"
+        },
+        {
+          "label": "Temp",
+          "value": "-40°C to +125°C"
+        },
+        {
+          "label": "Bus",
+          "value": "CAN, J1939, LIN"
+        },
+        {
+          "label": "Connectors",
+          "value": "Deutsch, Metri-Pack, AMP"
+        }
+      ],
+      "applications": [
+        "EV conversions & retrofits",
+        "Specialty & utility vehicles",
+        "Motorsport & racing electronics",
+        "Aftermarket lighting & accessory harnesses"
+      ]
+    }
+  ],
+  "capNav": null,
+  "indNav": null,
+  "qualNav": [
+    {
+      "to": "/quality/certifications",
+      "label": "Certifications"
+    },
+    {
+      "to": "/quality/testing",
+      "label": "Testing Capabilities"
+    },
+    {
+      "to": "/quality/process",
+      "label": "Manufacturing Process"
+    }
+  ],
+  "resNav": null
+}
