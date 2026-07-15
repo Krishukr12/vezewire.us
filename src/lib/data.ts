@@ -1,4 +1,5 @@
 import rawData from "./extracted-data.json";
+import { industryNav } from "./site";
 
 export type Spec = { label: string; value: string };
 
@@ -31,7 +32,12 @@ export type Industry = {
 };
 
 export const capabilities = rawData.capabilities as Capability[];
-export const industries = rawData.industries as Industry[];
+
+const industryOrder = industryNav.map((item) => item.href.replace("/industries/", ""));
+
+export const industries = (rawData.industries as Industry[]).sort(
+  (a, b) => industryOrder.indexOf(a.slug) - industryOrder.indexOf(b.slug),
+);
 
 export function getCapability(slug: string) {
   return capabilities.find((c) => c.slug === slug);

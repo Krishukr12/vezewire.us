@@ -1,40 +1,30 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { PageHero } from "@/components/ui";
-import { resourcesNav } from "@/lib/site";
+import { ResourcesHub } from "@/components/ResourcesHub";
 
 export const metadata: Metadata = {
-  title: "Resources",
+  title: "Cable Assembly Resources & Technical Insights",
   description:
-    "Case studies, technical guides, FAQs, and facility information for VezeWire USA.",
+    "In-depth guides, manufacturing insights, and technical articles for procurement managers and engineering teams.",
 };
 
 export default function ResourcesPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Resources"
-        title="Engineering resources for procurement teams."
-        description="Case studies, technical guides, FAQs, and facility information to help you qualify VezeWire as your cable assembly partner."
-      />
-
-      <section className="container-tight py-24">
-        <div className="grid gap-4 md:grid-cols-2">
-          {resourcesNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="surface-card group flex items-center justify-between p-7"
-            >
-              <h2 className="font-display text-xl font-semibold group-hover:text-primary transition">
-                {item.label}
-              </h2>
-              <ArrowRight className="h-4 w-4 text-primary" />
-            </Link>
-          ))}
+      <section className="relative overflow-hidden border-b border-border">
+        <div className="absolute inset-0 grid-bg grid-bg-fade opacity-60" aria-hidden />
+        <div className="container-tight relative py-20 text-center lg:py-28">
+          <p className="hero-stagger-item label-mono mb-4">Knowledge Base</p>
+          <h1 className="hero-stagger-item font-display mx-auto max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
+            Cable Assembly Resources & Technical Insights
+          </h1>
+          <p className="hero-stagger-item mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+            In-depth guides, manufacturing insights, and technical articles for
+            procurement managers and engineering teams.
+          </p>
         </div>
       </section>
+
+      <ResourcesHub />
     </>
   );
 }

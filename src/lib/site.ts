@@ -15,6 +15,17 @@ export const site = {
     postal: "95630",
     country: "USA",
   },
+  manufacturingFacility: {
+    label: "Manufacturing Facility",
+    description: "State-of-the-art production facility in Bangalore",
+    city: "Bangalore",
+    region: "Karnataka",
+    country: "India",
+    phones: [
+      { number: "+91 9880270087", href: "tel:+919880270087" },
+      { number: "+91 9108045699", href: "tel:+919108045699" },
+    ],
+  },
   social: {
     linkedin:
       "https://www.linkedin.com/company/vezewire-technologies-private-limited/",
@@ -28,18 +39,18 @@ export type NavItem = { label: string; href: string };
 export const capabilityNav: NavItem[] = [
   { label: "Custom Cable Assembly", href: "/capabilities/custom-cable-assembly" },
   { label: "Wire Harness Assembly", href: "/capabilities/wire-harness-assembly" },
-  { label: "Prototype Manufacturing", href: "/capabilities/prototype-manufacturing" },
+  { label: "Prototype Cable Assembly", href: "/capabilities/prototype-manufacturing" },
   { label: "Low Volume Manufacturing", href: "/capabilities/low-volume-manufacturing" },
   { label: "Box Build Assembly", href: "/capabilities/box-build-assembly" },
 ];
 
 export const industryNav: NavItem[] = [
+  { label: "Automotive", href: "/industries/automotive" },
   { label: "Medical Devices", href: "/industries/medical-devices" },
-  { label: "EV & Battery Systems", href: "/industries/ev-battery-systems" },
   { label: "Aerospace", href: "/industries/aerospace" },
   { label: "Robotics", href: "/industries/robotics" },
   { label: "Industrial Equipment", href: "/industries/industrial-equipment" },
-  { label: "Automotive", href: "/industries/automotive" },
+  { label: "EV & Battery Systems", href: "/industries/ev-battery-systems" },
 ];
 
 export const qualityNav: NavItem[] = [
@@ -65,9 +76,9 @@ export const mainNav = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
-/** Only Home and Capabilities routes are active in the navbar for now. */
-export function isNavEnabled(href: string): boolean {
-  return href === "/" || href.startsWith("/capabilities");
+/** All main navigation routes are active. */
+export function isNavEnabled(_href: string): boolean {
+  return true;
 }
 
 export const faqs = [

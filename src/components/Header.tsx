@@ -53,19 +53,16 @@ export function Header() {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-3 lg:flex">
-          <span
-            className="hidden items-center gap-1.5 whitespace-nowrap text-sm text-muted-foreground/40 xl:inline-flex"
-            aria-disabled="true"
+          <a
+            href={site.phoneHref}
+            className="hidden items-center gap-1.5 whitespace-nowrap text-sm text-muted-foreground transition hover:text-primary xl:inline-flex"
           >
             <Phone className="h-3.5 w-3.5 shrink-0" />
             {site.phone}
-          </span>
-          <span
-            className="btn-primary pointer-events-none !px-4 !py-2 text-sm opacity-50"
-            aria-disabled="true"
-          >
+          </a>
+          <Link href="/rfq" className="btn-primary !px-4 !py-2 text-sm">
             Request a Quote
-          </span>
+          </Link>
         </div>
 
         <button
@@ -128,19 +125,21 @@ export function Header() {
               );
             })}
             <div className="mt-2 flex flex-col gap-3 border-t border-border pt-4">
-              <span
-                className="btn-ghost pointer-events-none justify-center opacity-50"
-                aria-disabled="true"
+              <a
+                href={site.phoneHref}
+                className="btn-ghost justify-center"
+                onClick={() => setMobileOpen(false)}
               >
                 <Phone className="h-4 w-4" />
                 {site.phone}
-              </span>
-              <span
-                className="btn-primary pointer-events-none justify-center opacity-50"
-                aria-disabled="true"
+              </a>
+              <Link
+                href="/rfq"
+                className="btn-primary justify-center"
+                onClick={() => setMobileOpen(false)}
               >
                 Request a Quote
-              </span>
+              </Link>
             </div>
           </nav>
         </div>
