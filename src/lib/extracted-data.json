@@ -3,10 +3,10 @@
     {
       "slug": "custom-cable-assembly",
       "name": "Custom Cable Assembly",
-      "short": "Engineered cable solutions for mission-critical applications.",
+      "short": "Engineered cable solutions for mission-critical OEM applications.",
       "title": "Custom Cable Assembly Manufacturing | VezeWire USA",
-      "description": "Custom cable assemblies built to your specifications. From single-conductor jumpers to complex multi-conductor assemblies with overmolding and shielding.",
-      "hero": "Engineered cable assemblies built to your drawings, tested to your spec.",
+      "description": "Engineered cable solutions for mission-critical OEM applications. Custom assemblies from prototype through high-volume production.",
+      "hero": "Engineered cable solutions for mission-critical OEM applications.",
       "bullets": [
         "Custom specifications",
         "High-reliability builds",
@@ -53,10 +53,10 @@
     {
       "slug": "wire-harness-assembly",
       "name": "Wire Harness Assembly",
-      "short": "Complex wire harness manufacturing for automotive, aerospace, and industrial systems.",
-      "title": "Wire Harness Assembly Manufacturer | VezeWire USA",
-      "description": "Complex wire harness assembly with form-board routing, bundling, labeling, overmolding, and 100% continuity testing. Built for OEM-grade reliability.",
-      "hero": "Complex harnesses, formed and tested to the standards your industry demands.",
+      "short": "Custom Wire Harness Manufacturers for Medical, Automotive, Renewable Energy, robotics & Industrial OEMs.",
+      "title": "Wire Harness Assembly Manufacturing | VezeWire USA",
+      "description": "Custom Wire Harness Manufacturers for Medical, Automotive, Renewable Energy, robotics & Industrial OEMs. Prototype through high-volume production with full quality traceability.",
+      "hero": "Custom Wire Harness Manufacturers for Medical, Automotive, Renewable Energy, robotics & Industrial OEMs.",
       "bullets": [
         "OEM-grade quality",
         "Advanced routing",
@@ -102,11 +102,11 @@
     },
     {
       "slug": "prototype-manufacturing",
-      "name": "Prototype Manufacturing",
-      "short": "Rapid prototyping services for startups and R&D teams with quick turnaround times.",
-      "title": "Prototype Cable & Harness Manufacturing | VezeWire USA",
-      "description": "Fast-turn prototype cable assemblies and wire harnesses for startups and R&D teams. Low MOQ, engineering review, and quick iteration.",
-      "hero": "Drawings on Monday, prototypes on your desk — rapid iteration for engineering teams.",
+      "name": "Prototype Cable Assembly",
+      "short": "Rapid prototyping for product development and R&D teams.",
+      "title": "Prototype Cable Assembly Services | VezeWire USA",
+      "description": "Rapid prototyping for product development and R&D teams. Fast-turn prototype cable assemblies with engineering support and low MOQ.",
+      "hero": "Rapid prototyping for product development and R&D teams.",
       "bullets": [
         "Fast iteration",
         "Engineering support",
@@ -153,10 +153,10 @@
     {
       "slug": "low-volume-manufacturing",
       "name": "Low Volume Manufacturing",
-      "short": "Flexible production runs for specialty equipment and limited production requirements.",
-      "title": "Low Volume Wire Harness Manufacturing | VezeWire USA",
-      "description": "Flexible low-volume manufacturing for specialty equipment, pilot production, and pre-production runs. Scalable from prototype to series.",
-      "hero": "Pilot runs, pre-production, and specialty quantities — without the high-volume minimums.",
+      "short": "Low-volume cable assembly manufacturing services for OEMs requiring prototype, pilot, and specialized production runs without high-volume commitments.",
+      "title": "Low Volume Cable Manufacturing | VezeWire USA",
+      "description": "Low-volume cable assembly manufacturing services for OEMs requiring prototype, pilot, and specialized production runs without high-volume commitments. Cost-effective low-volume manufacturing with full quality systems and traceability.",
+      "hero": "Low-volume cable assembly manufacturing services for OEMs requiring prototype, pilot, and specialized production runs without high-volume commitments.",
       "bullets": [
         "Scalable solutions",
         "Cost-effective",
@@ -203,10 +203,10 @@
     {
       "slug": "box-build-assembly",
       "name": "Box Build Assembly",
-      "short": "Complete electromechanical assembly services including integration and testing.",
-      "title": "Box Build & Electromechanical Assembly | VezeWire USA",
-      "description": "Turnkey box-build assembly: enclosure stuffing, harness integration, and mechanical assembly. One vendor, one shipment.",
-      "hero": "Turnkey electromechanical assemblies — your enclosure, our wiring, ready to power on.",
+      "short": "Complete box build assembly services including electromechanical integration, cable assemblies, wire harness installation, testing, and final system assembly for OEMs across the United States.",
+      "title": "Box Build Assembly Services | VezeWire USA",
+      "description": "Complete box build assembly services including electromechanical integration, cable assemblies, wire harness installation, testing, and final system assembly for OEMs across the United States.",
+      "hero": "Complete box build assembly services including electromechanical integration, cable assemblies, wire harness installation, testing, and final system assembly for OEMs across the United States.",
       "bullets": [
         "Full integration",
         "Testing protocols",
@@ -255,10 +255,10 @@
     {
       "slug": "medical-devices",
       "name": "Medical Devices",
-      "short": "Compliant assemblies for medical equipment manufacturers.",
-      "title": "Medical Device Cable Assembly Manufacturer | VezeWire USA",
-      "description": "Custom cable assemblies and wire harnesses for diagnostic, imaging, patient monitoring, and surgical equipment. Documented, traceable, and built to medical-device quality standards.",
-      "hero": "Reliable, fully-documented cable assemblies for the devices clinicians depend on.",
+      "short": "Compliant cable assemblies for medical equipment and diagnostic devices.",
+      "title": "Medical Device Cable Assembly Manufacturing | VezeWire USA",
+      "description": "Compliant cable assemblies for medical equipment and diagnostic devices. Biocompatible materials, ISO 13485:2016 certified manufacturing, and full traceability.",
+      "hero": "Compliant cable assemblies for medical equipment and diagnostic devices.",
       "challenges": [
         "Strict traceability and lot-level documentation",
         "Biocompatible materials and sterilization compatibility",
@@ -299,10 +299,10 @@
     {
       "slug": "ev-battery-systems",
       "name": "EV & Battery Systems",
-      "short": "High-power cable solutions for electric vehicle platforms.",
-      "title": "EV & Battery Wire Harness Manufacturer | VezeWire USA",
-      "description": "High-voltage cable assemblies, battery interconnects, and BMS wiring for electric vehicles, charging systems, and stationary battery energy storage.",
-      "hero": "High-voltage, high-current assemblies engineered for EV and battery platforms.",
+      "short": "Custom Power Cable Solutions for Electric Vehicle OEMs, Battery Manufacturers, and Energy Storage Providers.",
+      "title": "EV & Battery Cable Assembly Manufacturing for EV & Energy Storage Systems | VezeWire USA",
+      "description": "Custom Power Cable Solutions for Electric Vehicle OEMs, Battery Manufacturers, and Energy Storage Providers. High-voltage, high-current designs with UL, CSA, and ISO 6469 alignment.",
+      "hero": "Custom Power Cable Solutions for Electric Vehicle OEMs, Battery Manufacturers, and Energy Storage Providers.",
       "challenges": [
         "High-voltage isolation and dielectric strength",
         "Thermal management under sustained current",
@@ -343,10 +343,10 @@
     {
       "slug": "aerospace",
       "name": "Aerospace",
-      "short": "Mission-critical cable systems for aerospace applications.",
-      "title": "Aerospace Wire Harness Manufacturer | VezeWire USA",
-      "description": "Lightweight, high-reliability wire harnesses and cable assemblies for aerospace OEMs and Tier-1 suppliers. Built with full traceability.",
-      "hero": "Lightweight, high-reliability harnesses engineered for flight-critical reliability.",
+      "short": "Mission-critical cable systems for aerospace and defense applications.",
+      "title": "Aerospace Cable Assembly Manufacturing | VezeWire USA",
+      "description": "Mission-critical cable systems for aerospace and defense applications. High-reliability assemblies with AS9100 alignment and full material traceability.",
+      "hero": "Mission-critical cable systems for aerospace and defense applications.",
       "challenges": [
         "Weight optimization without sacrificing reliability",
         "Extreme temperature and altitude exposure",
@@ -387,10 +387,10 @@
     {
       "slug": "robotics",
       "name": "Robotics",
-      "short": "Flexible, durable cable solutions for robotic systems.",
-      "title": "Robotics Wire Harness & Cable Assembly Manufacturer | VezeWire USA",
-      "description": "High-flex cable assemblies and compact harnesses for industrial, mobile, and collaborative robotics. Engineered for millions of motion cycles.",
-      "hero": "Compact, high-flex assemblies engineered for continuous-motion robotic systems.",
+      "short": "High-flex robotic cable assemblies and wire harness solutions engineered for industrial automation, robotic arms, autonomous systems, and advanced manufacturing applications.",
+      "title": "Robotics Cable Assembly Solutions | VezeWire USA",
+      "description": "High-flex robotic cable assemblies and wire harness solutions engineered for industrial automation, robotic arms, autonomous systems, and advanced manufacturing applications.",
+      "hero": "High-flex robotic cable assemblies and wire harness solutions engineered for industrial automation, robotic arms, autonomous systems, and advanced manufacturing applications.",
       "challenges": [
         "Continuous-flex life of millions of cycles",
         "Tight bend radii inside compact joints",
@@ -431,10 +431,10 @@
     {
       "slug": "industrial-equipment",
       "name": "Industrial Equipment",
-      "short": "Rugged assemblies for harsh industrial environments.",
-      "title": "Industrial Automation & Equipment Wire Harnesses | VezeWire USA",
-      "description": "Pre-built harnesses, control-panel wiring, and machine-builder assemblies for industrial automation, PLC systems, and long-lifecycle equipment.",
-      "hero": "Pre-built, ready-to-install wiring that cuts panel-shop labor and rework.",
+      "short": "Rugged Custom Cable Assemblies for Industrial Automation, Heavy Machinery, Manufacturing Equipment, and Process Control Systems",
+      "title": "Industrial Equipment Cable Assembly | VezeWire USA",
+      "description": "Rugged Custom Cable Assemblies for Industrial Automation, Heavy Machinery, Manufacturing Equipment, and Process Control Systems",
+      "hero": "Rugged Custom Cable Assemblies for Industrial Automation, Heavy Machinery, Manufacturing Equipment, and Process Control Systems",
       "challenges": [
         "Long product lifecycles and spare-part support",
         "Harsh shop-floor environments (oil, coolant, dust)",
@@ -475,10 +475,10 @@
     {
       "slug": "automotive",
       "name": "Automotive",
-      "short": "High-reliability harnesses for vehicles and EV systems.",
-      "title": "Automotive Wire Harness Manufacturer | VezeWire USA",
-      "description": "Custom wire harnesses for automotive aftermarket, specialty vehicles, EV conversions, and motorsport. Sealed connectors, abrasion-resistant routing, CAN-ready.",
-      "hero": "Sealed, vibration-tested harnesses for automotive and specialty-vehicle programs.",
+      "short": "High-reliability wire harnesses for automotive and EV applications.",
+      "title": "Automotive Cable Assembly Solutions | VezeWire USA",
+      "description": "Custom cable assemblies and wire harnesses for automotive OEMs, Tier 1 suppliers, and electric vehicle manufacturers.",
+      "hero": "High-reliability wire harnesses for automotive and EV applications.",
       "challenges": [
         "Vibration and thermal cycling under the hood",
         "Sealed connectors for exterior exposure",
@@ -514,6 +514,106 @@
         "Specialty & utility vehicles",
         "Motorsport & racing electronics",
         "Aftermarket lighting & accessory harnesses"
+      ]
+    },
+    {
+      "slug": "agricultural-equipment",
+      "name": "Agricultural Equipment",
+      "short": "Durable cable assemblies and wire harnesses for agricultural machinery and precision farming.",
+      "title": "Agricultural Equipment Cable Assembly Manufacturing | VezeWire USA",
+      "description": "Durable cable assemblies and wire harness solutions for agricultural machinery, precision farming systems, and off-highway equipment.",
+      "hero": "Durable cable assemblies and wire harness solutions for agricultural machinery, precision farming systems, and off-highway equipment.",
+      "challenges": [
+        "Extreme weather exposure",
+        "Dust, mud, and moisture ingress",
+        "Continuous vibration and shock",
+        "Long-distance power transmission",
+        "Chemical and fertilizer resistance",
+        "Reliable sensor connectivity"
+      ],
+      "highlights": [
+        "UV & weather-resistant cables",
+        "Rugged outdoor cable assemblies",
+        "Vibration-resistant wire harnesses",
+        "High-reliability sealed connectors"
+      ],
+      "specs": [
+        {
+          "label": "Environment",
+          "value": "UV, dust, mud, moisture"
+        },
+        {
+          "label": "Sealing",
+          "value": "IP67 / IP69K available"
+        },
+        {
+          "label": "Temp range",
+          "value": "-40°C to +105°C"
+        },
+        {
+          "label": "Resistance",
+          "value": "Chemical & fertilizer"
+        }
+      ],
+      "applications": [
+        "Tractor wiring harness assemblies",
+        "Precision farming equipment systems",
+        "Irrigation control cable networks",
+        "Harvesting machine interconnect systems",
+        "Autonomous farming vehicle wiring",
+        "Agricultural sensor connectivity solutions",
+        "Smart greenhouse control systems",
+        "Livestock monitoring cable assemblies"
+      ]
+    },
+    {
+      "slug": "power-panel",
+      "name": "Power Panel",
+      "short": "Reliable cable assemblies for power distribution, control panels, and industrial electrical systems.",
+      "title": "Power Panel Cable Assembly Solutions | VezeWire USA",
+      "description": "Reliable cable assemblies for power distribution, control panels, switchgear, and industrial electrical systems.",
+      "hero": "Reliable cable assemblies for power distribution, control panels, switchgear, and industrial electrical systems.",
+      "challenges": [
+        "High-current power distribution",
+        "Panel space optimization challenges",
+        "Heat buildup in enclosures",
+        "Reliable electrical connections",
+        "Complex cable routing requirements",
+        "Maintenance and service accessibility"
+      ],
+      "highlights": [
+        "Custom power panel assemblies",
+        "High-current cable configurations",
+        "Compact wiring architectures",
+        "Pre-terminated cable assemblies"
+      ],
+      "specs": [
+        {
+          "label": "Wire",
+          "value": "MTW, TFFN, THHN"
+        },
+        {
+          "label": "Current",
+          "value": "High-current configs"
+        },
+        {
+          "label": "Termination",
+          "value": "Ferrules, ring/spade lugs"
+        },
+        {
+          "label": "Voltage",
+          "value": "Up to 1000V AC"
+        }
+      ],
+      "applications": [
+        "Control panel wiring assemblies",
+        "Switchboard interconnect systems",
+        "MCC panel cable assemblies",
+        "PCC panel power distribution",
+        "Industrial facility power distribution",
+        "Commercial building electrical systems",
+        "Utility infrastructure cabling",
+        "Automation system panel harnesses"
       ]
     }
   ],

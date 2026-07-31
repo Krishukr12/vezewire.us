@@ -1,11 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import {
-  capabilityNav,
-  industryNav,
-  isNavEnabled,
-  site,
-} from "@/lib/site";
+import { capabilityNav, industryNav, isNavEnabled, site } from "@/lib/site";
 
 const footerLinkClass = "hover:text-primary transition";
 const footerLinkDisabledClass = "cursor-not-allowed text-muted-foreground/40";
@@ -39,22 +34,52 @@ export function Footer() {
         <div className="lg:col-span-2 space-y-4">
           <Logo variant="footer" />
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Premium custom cable assembly and wire harness manufacturing
-            solutions for OEMs in aerospace, automotive, medical devices, and
-            industrial equipment.
+            Supporting global OEMs with precision wire harnesses and
+            interconnect solutions engineered for medical technology, automotive
+            mobility, renewable energy, aerospace, defense, agricultural
+            equipment, power panel systems, and advanced industrial markets.
           </p>
-          <div className="space-y-1 text-sm text-muted-foreground">
-            <p className="label-mono !text-[0.65rem]">{site.address.label}:</p>
-            <p>
-              {site.address.street},
-              <br />
-              {site.address.city}, {site.address.region} {site.address.postal}
-            </p>
+          <div className="space-y-5 text-sm text-muted-foreground">
+            <div className="space-y-1">
+              <p className="label-mono !text-[0.65rem]">{site.address.label}</p>
+              <p>
+                {site.address.street}
+                <br />
+                {site.address.city}, {site.address.region} {site.address.postal}
+                <br />
+                {site.address.country}
+              </p>
+            </div>
+            <div className="space-y-1">
+              <p className="label-mono !text-[0.65rem]">
+                {site.manufacturingFacility.label}
+              </p>
+              <a
+                href={site.manufacturingFacility.mapsHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block transition hover:text-primary"
+              >
+                {site.manufacturingFacility.street}
+                <br />
+                {site.manufacturingFacility.city},{" "}
+                {site.manufacturingFacility.region}{" "}
+                {site.manufacturingFacility.postal}
+                <br />
+                {site.manufacturingFacility.country}
+              </a>
+            </div>
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <a href={site.phoneHref} className="whitespace-nowrap hover:text-primary transition">
+              <a
+                href={site.phoneHref}
+                className="whitespace-nowrap transition hover:text-primary"
+              >
                 {site.phone}
               </a>
-              <a href={site.emailHref} className="whitespace-nowrap hover:text-primary transition">
+              <a
+                href={site.emailHref}
+                className="whitespace-nowrap transition hover:text-primary"
+              >
                 {site.email}
               </a>
             </p>
@@ -62,7 +87,9 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="font-display mb-4 text-sm font-semibold">Capabilities</h3>
+          <h3 className="font-display mb-4 text-sm font-semibold">
+            Capabilities
+          </h3>
           <ul className="space-y-2 text-sm text-muted-foreground">
             {capabilityNav.map((item) => (
               <li key={item.href}>
@@ -73,7 +100,9 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="font-display mb-4 text-sm font-semibold">Industries</h3>
+          <h3 className="font-display mb-4 text-sm font-semibold">
+            Industries
+          </h3>
           <ul className="space-y-2 text-sm text-muted-foreground">
             {industryNav.map((item) => (
               <li key={item.href}>

@@ -40,3 +40,6 @@ tmp-main.js
 .tmp-*.js
 extract-data.mjs
 .vercel
+
+# Full-resolution client deliveries (web-optimized copies live under public/assets)
+/client-assets/

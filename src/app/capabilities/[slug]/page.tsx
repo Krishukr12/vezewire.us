@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import {
+  CapabilityRelatedGrid,
+  CapabilityServiceHero,
+  CapabilityVisualBand,
+} from "@/components/CapabilityMedia";
+import { Reveal } from "@/components/Reveal";
 import {
   BulletList,
   CTASection,
   NumberedList,
-  PageHero,
   SectionHeader,
-  SpecGrid,
 } from "@/components/ui";
 import {
   capabilities,
@@ -39,52 +42,74 @@ export default async function CapabilityDetailPage({ params }: Props) {
 
   return (
     <>
-      <PageHero
-        eyebrow={
-          <Link href="/capabilities" className="label-mono hover:text-primary transition">
-            ← All capabilities
-          </Link>
-        }
+      <CapabilityServiceHero
+        slug={cap.slug}
+        eyebrow="Capabilities"
         title={cap.name}
         description={cap.hero}
-      >
-        <Link href="/rfq" className="btn-primary">
-          Request a Quote
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-        <Link href="/contact" className="btn-ghost">
-          Talk to engineering
-        </Link>
-      </PageHero>
+        ctaLabel="Request a Quote"
+      />
 
       <section className="border-b border-border bg-surface/40">
         <div className="container-tight py-10">
-          <p className="label-mono mb-4">Build spec</p>
-          <SpecGrid specs={cap.specs} />
+          <Reveal>
+            <p className="label-mono mb-4">Build spec</p>
+          </Reveal>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {cap.specs.map((spec, index) => (
+              <Reveal key={spec.label} delay={index * 60}>
+                <div className="surface-card p-5">
+                  <p className="label-mono mb-2 !text-[0.6rem]">{spec.label}</p>
+                  <p className="font-display text-lg font-semibold">{spec.value}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="container-tight grid gap-10 py-24 lg:grid-cols-2">
-        <div>
-          <SectionHeader eyebrow="Overview" title="What we build." />
-          <p className="text-muted-foreground leading-relaxed">{cap.overview}</p>
-        </div>
-        <div>
-          <SectionHeader eyebrow="Applications" title="Where it ships." />
-          <BulletList items={cap.applications} />
-        </div>
+        <Reveal>
+          <div>
+            <SectionHeader eyebrow="Overview" title="What we build." />
+            <p className="text-muted-foreground leading-relaxed">{cap.overview}</p>
+            <Link
+              href="/capabilities"
+              className="mt-6 inline-flex text-sm font-medium text-primary transition hover:underline"
+            >
+              ← All capabilities
+            </Link>
+          </div>
+        </Reveal>
+        <Reveal delay={80}>
+          <div>
+            <SectionHeader eyebrow="Applications" title="Where it ships." />
+            <BulletList items={cap.applications} />
+          </div>
+        </Reveal>
       </section>
+
+      <Reveal>
+        <CapabilityVisualBand
+          slug={cap.slug}
+          title={`${cap.name} — engineered, assembled, and verified under one roof.`}
+        />
+      </Reveal>
 
       <section className="border-y border-border bg-surface/40">
         <div className="container-tight grid gap-10 py-24 lg:grid-cols-2">
-          <div>
-            <SectionHeader eyebrow="Manufacturing process" title="How we build it." />
-            <NumberedList items={cap.process} />
-          </div>
-          <div>
-            <SectionHeader eyebrow="Testing & validation" title="How we verify it." />
-            <BulletList items={cap.testing} />
-          </div>
+          <Reveal>
+            <div>
+              <SectionHeader eyebrow="Manufacturing process" title="How we build it." />
+              <NumberedList items={cap.process} />
+            </div>
+          </Reveal>
+          <Reveal delay={80}>
+            <div>
+              <SectionHeader eyebrow="Testing & validation" title="How we verify it." />
+              <BulletList items={cap.testing} />
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -96,21 +121,12 @@ export default async function CapabilityDetailPage({ params }: Props) {
       />
 
       <section className="container-tight py-24">
-        <h2 className="font-display mb-8 text-2xl font-bold">Other capabilities</h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {others.map((other) => (
-            <Link
-              key={other.slug}
-              href={`/capabilities/${other.slug}`}
-              className="surface-card group p-6"
-            >
-              <h3 className="font-display mb-2 font-semibold group-hover:text-primary transition">
-                {other.name}
-              </h3>
-              <p className="text-sm text-muted-foreground">{other.short}</p>
-            </Link>
-          ))}
-        </div>
+        <Reveal>
+          <h2 className="font-display mb-8 text-2xl font-bold">Other capabilities</h2>
+        </Reveal>
+        <Reveal delay={60}>
+          <CapabilityRelatedGrid items={others} />
+        </Reveal>
       </section>
     </>
   );

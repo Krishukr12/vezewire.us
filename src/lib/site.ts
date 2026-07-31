@@ -2,11 +2,11 @@ export const site = {
   name: "VezeWire USA",
   tagline: "Precision cable assembly & wire harness manufacturing.",
   description:
-    "Custom cable assemblies, wire harnesses, and electromechanical box-build solutions for U.S. OEMs across medical, EV, aerospace, robotics, industrial automation, and automotive. ISO 13485:2016 and ISO 9001:2015 certified.",
+    "Custom cable assemblies, wire harnesses, and electromechanical box-build solutions for U.S. OEMs across medical, EV, aerospace, robotics, industrial automation, automotive, agricultural equipment, and power panel systems. ISO 13485:2016 and ISO 9001:2015 certified.",
   phone: "+1 (279) 278-4126",
   phoneHref: "tel:+12792784126",
-  email: "info@vezewire.com",
-  emailHref: "mailto:info@vezewire.com",
+  email: "sales@vezewire.com",
+  emailHref: "mailto:sales@vezewire.com",
   address: {
     label: "USA Office",
     street: "1780 Creekside Dr #1314",
@@ -14,6 +14,21 @@ export const site = {
     region: "CA",
     postal: "95630",
     country: "USA",
+  },
+  manufacturingFacility: {
+    label: "India Office",
+    company: "VezeWire Technologies Private Limited",
+    description: "State-of-the-art production facility in Bengaluru",
+    street: "22/5, 16th main, Patel Pilla Reddy Road, Hosur Rd, AECS Layout, Singasandra",
+    city: "Bengaluru",
+    region: "Karnataka",
+    postal: "560068",
+    country: "India",
+    mapsHref: "https://maps.app.goo.gl/gkG6NAF435DoZBCQ9",
+    phones: [
+      { number: "+91 9880270087", href: "tel:+919880270087" },
+      { number: "+91 9108045699", href: "tel:+919108045699" },
+    ],
   },
   social: {
     linkedin:
@@ -28,18 +43,20 @@ export type NavItem = { label: string; href: string };
 export const capabilityNav: NavItem[] = [
   { label: "Custom Cable Assembly", href: "/capabilities/custom-cable-assembly" },
   { label: "Wire Harness Assembly", href: "/capabilities/wire-harness-assembly" },
-  { label: "Prototype Manufacturing", href: "/capabilities/prototype-manufacturing" },
+  { label: "Prototype Cable Assembly", href: "/capabilities/prototype-manufacturing" },
   { label: "Low Volume Manufacturing", href: "/capabilities/low-volume-manufacturing" },
   { label: "Box Build Assembly", href: "/capabilities/box-build-assembly" },
 ];
 
 export const industryNav: NavItem[] = [
+  { label: "Automotive", href: "/industries/automotive" },
   { label: "Medical Devices", href: "/industries/medical-devices" },
-  { label: "EV & Battery Systems", href: "/industries/ev-battery-systems" },
   { label: "Aerospace", href: "/industries/aerospace" },
   { label: "Robotics", href: "/industries/robotics" },
   { label: "Industrial Equipment", href: "/industries/industrial-equipment" },
-  { label: "Automotive", href: "/industries/automotive" },
+  { label: "EV & Battery Systems", href: "/industries/ev-battery-systems" },
+  { label: "Agricultural Equipment", href: "/industries/agricultural-equipment" },
+  { label: "Power Panel", href: "/industries/power-panel" },
 ];
 
 export const qualityNav: NavItem[] = [
@@ -65,9 +82,9 @@ export const mainNav = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
-/** Only Home and Capabilities routes are active in the navbar for now. */
-export function isNavEnabled(href: string): boolean {
-  return href === "/" || href.startsWith("/capabilities");
+/** All main navigation routes are active. */
+export function isNavEnabled(_href: string): boolean {
+  return true;
 }
 
 export const faqs = [
@@ -94,7 +111,7 @@ export const faqs = [
   {
     question: "What industries do you work with?",
     answer:
-      "Medical devices, EV & battery systems, aerospace, robotics, industrial equipment, and automotive. Every program runs the same disciplined manufacturing and quality process.",
+      "Medical devices, EV & battery systems, aerospace, robotics, industrial equipment, automotive, agricultural equipment, and power panel systems. Every program runs the same disciplined manufacturing and quality process.",
   },
   {
     question: "Can you support prototype-to-production scaling?",
