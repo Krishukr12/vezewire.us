@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import {
+  IndustryApplicationsSection,
+  IndustryExplainer,
+  IndustryRelatedGrid,
+  IndustryServiceHero,
+  IndustryVisualBand,
+} from "@/components/IndustryMedia";
+import { Reveal } from "@/components/Reveal";
 import {
   BulletList,
   CTASection,
-  PageHero,
   SectionHeader,
   SpecGrid,
 } from "@/components/ui";
@@ -37,23 +43,13 @@ export default async function IndustryDetailPage({ params }: Props) {
 
   return (
     <>
-      <PageHero
-        eyebrow={
-          <Link href="/industries" className="label-mono hover:text-primary transition">
-            ← All industries
-          </Link>
-        }
+      <IndustryServiceHero
+        slug={ind.slug}
+        eyebrow="Industries"
         title={ind.name}
         description={ind.hero}
-      >
-        <Link href="/rfq" className="btn-primary">
-          Request a Quote
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-        <Link href="/contact" className="btn-ghost">
-          Talk to engineering
-        </Link>
-      </PageHero>
+        ctaLabel="Request a Quote"
+      />
 
       <section className="border-b border-border bg-surface/40">
         <div className="container-tight py-10">
@@ -65,6 +61,12 @@ export default async function IndustryDetailPage({ params }: Props) {
         <div>
           <SectionHeader eyebrow="Challenges" title="What programs demand." />
           <BulletList items={ind.challenges} />
+          <Link
+            href="/industries"
+            className="mt-6 inline-flex text-sm font-medium text-primary transition hover:underline"
+          >
+            ← All industries
+          </Link>
         </div>
         <div>
           <SectionHeader eyebrow="How we deliver" title="Built for your sector." />
@@ -72,12 +74,21 @@ export default async function IndustryDetailPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="border-y border-border bg-surface/40">
-        <div className="container-tight py-24">
-          <SectionHeader eyebrow="Applications" title="Where it ships." />
-          <BulletList items={ind.applications} />
-        </div>
-      </section>
+      <Reveal>
+        <IndustryExplainer slug={ind.slug} />
+      </Reveal>
+
+      <Reveal>
+        <IndustryVisualBand
+          slug={ind.slug}
+          title={`${ind.name} interconnects — mapped from power trunks to end devices.`}
+        />
+      </Reveal>
+
+      <IndustryApplicationsSection
+        slug={ind.slug}
+        applications={ind.applications}
+      />
 
       <CTASection
         title={`Ready to scope your ${ind.name.toLowerCase()} program?`}
@@ -85,21 +96,12 @@ export default async function IndustryDetailPage({ params }: Props) {
       />
 
       <section className="container-tight py-24">
-        <h2 className="font-display mb-8 text-2xl font-bold">Other industries</h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {others.map((other) => (
-            <Link
-              key={other.slug}
-              href={`/industries/${other.slug}`}
-              className="surface-card group p-6"
-            >
-              <h3 className="font-display mb-2 font-semibold group-hover:text-primary transition">
-                {other.name}
-              </h3>
-              <p className="text-sm text-muted-foreground">{other.short}</p>
-            </Link>
-          ))}
-        </div>
+        <Reveal>
+          <h2 className="font-display mb-8 text-2xl font-bold">Other industries</h2>
+        </Reveal>
+        <Reveal delay={60}>
+          <IndustryRelatedGrid items={others} />
+        </Reveal>
       </section>
     </>
   );

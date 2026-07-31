@@ -6,8 +6,14 @@ import {
   CircleCheck,
   Shield,
   ShieldCheck,
-  Zap,
 } from "lucide-react";
+import {
+  IndustryExplainer,
+  IndustryRelatedGrid,
+  IndustryServiceHero,
+  IndustryApplicationsSection,
+  IndustryVisualBand,
+} from "@/components/IndustryMedia";
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { industries } from "@/lib/data";
@@ -15,11 +21,8 @@ import { industries } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Robotics Cable Assembly Solutions | VezeWire USA",
   description:
-    "Flexible, durable cable assemblies for robotic systems and automation. Engineered for millions of flex cycles in demanding automation environments.",
+    "High-flex robotic cable assemblies and wire harness solutions engineered for industrial automation, robotic arms, autonomous systems, and advanced manufacturing applications.",
 };
-
-const overview =
-  "Custom cable assemblies engineered for robotics applications requiring exceptional flexibility, durability, and reliability through millions of flex cycles in demanding automation environments.";
 
 const technicalRequirements = [
   { label: "Flex Life", value: ">10 million cycles" },
@@ -88,24 +91,11 @@ const otherIndustries = industries.filter((i) => i.slug !== "robotics").slice(0,
 export default function RoboticsIndustryPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 grid-bg grid-bg-fade opacity-60" aria-hidden />
-        <div className="container-tight relative py-20 lg:py-28">
-          <p className="hero-stagger-item label-mono mb-4">Industry Solutions</p>
-          <h1 className="hero-stagger-item font-display max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
-            Robotics Cable Assembly Solutions
-          </h1>
-          <p className="hero-stagger-item mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Flexible, durable cable assemblies for robotic systems and automation
-          </p>
-          <div className="hero-stagger-item mt-8">
-            <Link href="/rfq" className="btn-primary">
-              Request Industry-Specific Quote
-              <ArrowRight className="h-4 w-4 shrink-0" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <IndustryServiceHero
+        slug="robotics"
+        title="Robotics Cable Assembly Solutions"
+        description="High-flex robotic cable assemblies and wire harness solutions engineered for industrial automation, robotic arms, autonomous systems, and advanced manufacturing applications."
+      />
 
       <section className="container-tight grid gap-12 py-24 lg:grid-cols-12">
         <div className="space-y-8 lg:col-span-8">
@@ -113,7 +103,22 @@ export default function RoboticsIndustryPage() {
             <h2 className="font-display mb-5 text-3xl font-bold tracking-tight md:text-4xl">
               Industry Overview
             </h2>
-            <p className="leading-relaxed text-muted-foreground">{overview}</p>
+            <div className="space-y-4 leading-relaxed text-muted-foreground">
+              <p>
+                Precision-engineered robotic cable assemblies and wire harness systems built for
+                industrial automation, robotics manufacturing, warehouse automation, autonomous
+                mobile robots (AMRs), and advanced motion control applications. Designed to perform
+                under continuous movement, our cable solutions provide superior flexibility,
+                durability, and electrical reliability in demanding robotic environments.
+              </p>
+              <p>
+                Leveraging advanced manufacturing capabilities and rigorous quality control, we
+                deliver custom robotics wiring solutions for robotic arms, servo systems, sensors,
+                machine vision equipment, and automated production systems. Every assembly is
+                engineered to minimize downtime, improve operational efficiency, and support
+                next-generation smart manufacturing technologies.
+              </p>
+            </div>
           </Reveal>
 
           <Reveal delay={80}>
@@ -166,6 +171,17 @@ export default function RoboticsIndustryPage() {
         </aside>
       </section>
 
+      <Reveal>
+        <IndustryExplainer slug="robotics" />
+      </Reveal>
+
+      <Reveal>
+        <IndustryVisualBand
+          slug="robotics"
+          title="High-flex dress packs engineered for continuous motion."
+        />
+      </Reveal>
+
       <section className="border-y border-border bg-surface/40">
         <div className="container-tight py-24">
           <Reveal>
@@ -204,25 +220,10 @@ export default function RoboticsIndustryPage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-surface/40">
-        <div className="container-tight py-24">
-          <Reveal>
-            <h2 className="font-display mb-12 text-center text-3xl font-bold tracking-tight md:text-4xl">
-              Typical Applications
-            </h2>
-          </Reveal>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {applications.map((item, index) => (
-              <Reveal key={item} delay={index * 50}>
-                <div className="surface-card flex h-full gap-3 p-6">
-                  <Zap className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
-                  <p className="text-sm leading-relaxed">{item}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <IndustryApplicationsSection
+        slug="robotics"
+        applications={applications}
+      />
 
       <section className="container-tight py-24">
         <Reveal>
@@ -265,21 +266,9 @@ export default function RoboticsIndustryPage() {
         <Reveal>
           <h2 className="font-display mb-8 text-2xl font-bold">Other industries</h2>
         </Reveal>
-        <div className="grid gap-4 md:grid-cols-3">
-          {otherIndustries.map((other, index) => (
-            <Reveal key={other.slug} delay={index * 70}>
-              <Link
-                href={`/industries/${other.slug}`}
-                className="surface-card group block p-6"
-              >
-                <h3 className="font-display mb-2 font-semibold group-hover:text-primary transition">
-                  {other.name}
-                </h3>
-                <p className="text-sm text-muted-foreground">{other.short}</p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={60}>
+          <IndustryRelatedGrid items={otherIndustries} />
+        </Reveal>
       </section>
     </>
   );

@@ -1,27 +1,32 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
-  ArrowRight,
   Award,
   CircleCheck,
   FileCheck,
   ShieldCheck,
 } from "lucide-react";
+import {
+  CapabilityRelatedGrid,
+  CapabilityServiceHero,
+  CapabilityVisualBand,
+} from "@/components/CapabilityMedia";
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { capabilities } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Custom Cable Assembly Manufacturing | VezeWire USA",
+  title: "Custom Cable Assembly Solutions | VezeWire USA",
   description:
-    "Engineered cable solutions for mission-critical OEM applications. Custom assemblies from prototype through high-volume production with ISO 13485:2016 and ISO 9001:2015 quality systems.",
+    "Engineered for Performance. Built for Reliability. Advanced cable assembly solutions for medical, automotive, aerospace, industrial, robotics, and defense applications.",
 };
 
-const keySpecifications = [
-  { label: "Wire Gauges", value: "14 AWG to 30 AWG" },
-  { label: "Voltage Rating", value: "Up to 600V" },
-  { label: "Temperature Range", value: "-40°C to +125°C" },
-  { label: "Quality Standards", value: "ISO 13485:2016 & ISO 9001:2015" },
+const cableHarnessSolutions = [
+  "Coaxial & Triaxial Cable Assemblies",
+  "Flat Ribbon Cable Assemblies",
+  "Overmolded Cable Assemblies",
+  "Braided Cable Assemblies",
+  "Potting Assemblies",
+  "Electro-Mechanical Harness Assemblies",
 ];
 
 const manufacturingCapabilities = [
@@ -116,66 +121,52 @@ const otherCapabilities = capabilities
 export default function CustomCableAssemblyPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 grid-bg grid-bg-fade opacity-60" aria-hidden />
-        <div className="container-tight relative py-20 lg:py-28">
-          <p className="hero-stagger-item label-mono mb-4">Manufacturing Services</p>
-          <h1 className="hero-stagger-item font-display max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
-            Custom Cable Assembly Manufacturing
-          </h1>
-          <p className="hero-stagger-item mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Engineered cable solutions for mission-critical OEM applications
-          </p>
-          <div className="hero-stagger-item mt-8">
-            <Link href="/rfq" className="btn-primary">
-              Request Quote
-              <ArrowRight className="h-4 w-4 shrink-0" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CapabilityServiceHero
+        slug="custom-cable-assembly"
+        title="Custom Cable Assembly Solutions"
+        description="Engineered for Performance. Built for Reliability."
+      />
 
-      <section className="container-tight grid gap-12 py-24 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-8">
-          <Reveal>
-            <h2 className="font-display mb-5 text-3xl font-bold tracking-tight md:text-4xl">
-              Service Overview
-            </h2>
-            <div className="space-y-4 leading-relaxed text-muted-foreground">
-              <p>
-                Precision custom cable assemblies designed and manufactured to exact specifications
-                for automotive, aerospace, medical devices, robotics, industrial equipment, and EV
-                battery systems. ISO 13485:2016 and ISO 9001:2015 certified with comprehensive
-                testing protocols.
-              </p>
-              <p>
-                Our custom cable assembly services deliver engineered solutions for complex
-                connectivity requirements. From prototype development to high-volume production, we
-                provide complete manufacturing capabilities with rigorous quality control and
-                technical expertise.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-
-        <Reveal delay={80} className="lg:col-span-4">
-          <div className="surface-card border-primary/20 bg-surface-elevated p-7">
-            <h3 className="font-display mb-5 text-lg font-semibold">Key Specifications</h3>
-            <dl className="space-y-4">
-              {keySpecifications.map((spec) => (
-                <div key={spec.label}>
-                  <dt className="label-mono mb-1 text-[0.65rem]!">{spec.label}</dt>
-                  <dd className="font-display font-semibold">{spec.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link href="/rfq" className="btn-primary mt-6 w-full justify-center">
-              Request Quote
-              <ArrowRight className="h-4 w-4 shrink-0" />
-            </Link>
+      <section className="container-tight py-24">
+        <Reveal>
+          <h2 className="font-display mb-5 text-3xl font-bold tracking-tight md:text-4xl">
+            Service Overview
+          </h2>
+          <div className="space-y-4 leading-relaxed text-muted-foreground">
+            <p>
+              Advanced cable assembly solutions engineered for low, medium, and high-volume
+              production requirements. We specialize in custom cable assemblies for medical
+              devices, automotive electronics, aerospace systems, renewable energy, industrial
+              automation, robotics, and defense applications.
+            </p>
+            <p>
+              Our integrated manufacturing capabilities support complex interconnect solutions,
+              including overmolding, soldering, crimping, shielding, harness braiding, and
+              electromechanical assemblies. From prototype development to full-scale production,
+              we deliver precision-built assemblies backed by rigorous quality standards and
+              comprehensive testing procedures.
+            </p>
           </div>
+          <h3 className="font-display mt-10 mb-5 text-xl font-semibold tracking-tight md:text-2xl">
+            Types of Cable Harness Solutions
+          </h3>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {cableHarnessSolutions.map((item) => (
+              <li key={item} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
+                <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </section>
+
+      <Reveal>
+        <CapabilityVisualBand
+          slug="custom-cable-assembly"
+          title="Cut, strip, terminate, and verify — every assembly built to drawing."
+        />
+      </Reveal>
 
       <section className="border-y border-border bg-surface/40">
         <div className="container-tight py-24">
@@ -276,21 +267,9 @@ export default function CustomCableAssemblyPage() {
         <Reveal>
           <h2 className="font-display mb-8 text-2xl font-bold">Other capabilities</h2>
         </Reveal>
-        <div className="grid gap-4 md:grid-cols-3">
-          {otherCapabilities.map((other, index) => (
-            <Reveal key={other.slug} delay={index * 70}>
-              <Link
-                href={`/capabilities/${other.slug}`}
-                className="surface-card group block p-6"
-              >
-                <h3 className="font-display mb-2 font-semibold group-hover:text-primary transition">
-                  {other.name}
-                </h3>
-                <p className="text-sm text-muted-foreground">{other.short}</p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={60}>
+          <CapabilityRelatedGrid items={otherCapabilities} />
+        </Reveal>
       </section>
     </>
   );

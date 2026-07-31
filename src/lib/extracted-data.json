@@ -53,10 +53,10 @@
     {
       "slug": "wire-harness-assembly",
       "name": "Wire Harness Assembly",
-      "short": "Complex wire harness solutions for automotive and industrial applications.",
+      "short": "Custom Wire Harness Manufacturers for Medical, Automotive, Renewable Energy, robotics & Industrial OEMs.",
       "title": "Wire Harness Assembly Manufacturing | VezeWire USA",
-      "description": "Complex wire harness solutions for automotive and industrial applications. Prototype through high-volume production with full quality traceability.",
-      "hero": "Complex wire harness solutions for automotive and industrial applications.",
+      "description": "Custom Wire Harness Manufacturers for Medical, Automotive, Renewable Energy, robotics & Industrial OEMs. Prototype through high-volume production with full quality traceability.",
+      "hero": "Custom Wire Harness Manufacturers for Medical, Automotive, Renewable Energy, robotics & Industrial OEMs.",
       "bullets": [
         "OEM-grade quality",
         "Advanced routing",
@@ -153,10 +153,10 @@
     {
       "slug": "low-volume-manufacturing",
       "name": "Low Volume Manufacturing",
-      "short": "Flexible production for specialty equipment and limited runs.",
+      "short": "Low-volume cable assembly manufacturing services for OEMs requiring prototype, pilot, and specialized production runs without high-volume commitments.",
       "title": "Low Volume Cable Manufacturing | VezeWire USA",
-      "description": "Flexible production for specialty equipment and limited runs. Cost-effective low-volume manufacturing with full quality systems and traceability.",
-      "hero": "Flexible production for specialty equipment and limited runs.",
+      "description": "Low-volume cable assembly manufacturing services for OEMs requiring prototype, pilot, and specialized production runs without high-volume commitments. Cost-effective low-volume manufacturing with full quality systems and traceability.",
+      "hero": "Low-volume cable assembly manufacturing services for OEMs requiring prototype, pilot, and specialized production runs without high-volume commitments.",
       "bullets": [
         "Scalable solutions",
         "Cost-effective",
@@ -203,10 +203,10 @@
     {
       "slug": "box-build-assembly",
       "name": "Box Build Assembly",
-      "short": "Complete electromechanical assembly and system integration.",
+      "short": "Complete box build assembly services including electromechanical integration, cable assemblies, wire harness installation, testing, and final system assembly for OEMs across the United States.",
       "title": "Box Build Assembly Services | VezeWire USA",
-      "description": "Complete electromechanical assembly and system integration. Turnkey box build from component sourcing through final testing and delivery.",
-      "hero": "Complete electromechanical assembly and system integration.",
+      "description": "Complete box build assembly services including electromechanical integration, cable assemblies, wire harness installation, testing, and final system assembly for OEMs across the United States.",
+      "hero": "Complete box build assembly services including electromechanical integration, cable assemblies, wire harness installation, testing, and final system assembly for OEMs across the United States.",
       "bullets": [
         "Full integration",
         "Testing protocols",
@@ -299,10 +299,10 @@
     {
       "slug": "ev-battery-systems",
       "name": "EV & Battery Systems",
-      "short": "High-power cable assemblies for electric vehicle battery systems.",
-      "title": "EV & Battery System Cable Solutions | VezeWire USA",
-      "description": "High-power cable assemblies for electric vehicle battery systems. High-voltage, high-current designs with UL, CSA, and ISO 6469 alignment.",
-      "hero": "High-power cable assemblies for electric vehicle battery systems.",
+      "short": "Custom Power Cable Solutions for Electric Vehicle OEMs, Battery Manufacturers, and Energy Storage Providers.",
+      "title": "EV & Battery Cable Assembly Manufacturing for EV & Energy Storage Systems | VezeWire USA",
+      "description": "Custom Power Cable Solutions for Electric Vehicle OEMs, Battery Manufacturers, and Energy Storage Providers. High-voltage, high-current designs with UL, CSA, and ISO 6469 alignment.",
+      "hero": "Custom Power Cable Solutions for Electric Vehicle OEMs, Battery Manufacturers, and Energy Storage Providers.",
       "challenges": [
         "High-voltage isolation and dielectric strength",
         "Thermal management under sustained current",
@@ -387,10 +387,10 @@
     {
       "slug": "robotics",
       "name": "Robotics",
-      "short": "Flexible, durable cable assemblies for robotic systems and automation.",
+      "short": "High-flex robotic cable assemblies and wire harness solutions engineered for industrial automation, robotic arms, autonomous systems, and advanced manufacturing applications.",
       "title": "Robotics Cable Assembly Solutions | VezeWire USA",
-      "description": "Flexible, durable cable assemblies for robotic systems and automation. Engineered for millions of flex cycles in demanding automation environments.",
-      "hero": "Flexible, durable cable assemblies for robotic systems and automation.",
+      "description": "High-flex robotic cable assemblies and wire harness solutions engineered for industrial automation, robotic arms, autonomous systems, and advanced manufacturing applications.",
+      "hero": "High-flex robotic cable assemblies and wire harness solutions engineered for industrial automation, robotic arms, autonomous systems, and advanced manufacturing applications.",
       "challenges": [
         "Continuous-flex life of millions of cycles",
         "Tight bend radii inside compact joints",
@@ -431,10 +431,10 @@
     {
       "slug": "industrial-equipment",
       "name": "Industrial Equipment",
-      "short": "Rugged cable assemblies for harsh industrial manufacturing environments.",
+      "short": "Rugged Custom Cable Assemblies for Industrial Automation, Heavy Machinery, Manufacturing Equipment, and Process Control Systems",
       "title": "Industrial Equipment Cable Assembly | VezeWire USA",
-      "description": "Rugged cable assemblies for harsh industrial manufacturing environments. Heavy-duty designs with oil, chemical, and UV resistance.",
-      "hero": "Rugged cable assemblies for harsh industrial manufacturing environments.",
+      "description": "Rugged Custom Cable Assemblies for Industrial Automation, Heavy Machinery, Manufacturing Equipment, and Process Control Systems",
+      "hero": "Rugged Custom Cable Assemblies for Industrial Automation, Heavy Machinery, Manufacturing Equipment, and Process Control Systems",
       "challenges": [
         "Long product lifecycles and spare-part support",
         "Harsh shop-floor environments (oil, coolant, dust)",
@@ -514,6 +514,106 @@
         "Specialty & utility vehicles",
         "Motorsport & racing electronics",
         "Aftermarket lighting & accessory harnesses"
+      ]
+    },
+    {
+      "slug": "agricultural-equipment",
+      "name": "Agricultural Equipment",
+      "short": "Durable cable assemblies and wire harnesses for agricultural machinery and precision farming.",
+      "title": "Agricultural Equipment Cable Assembly Manufacturing | VezeWire USA",
+      "description": "Durable cable assemblies and wire harness solutions for agricultural machinery, precision farming systems, and off-highway equipment.",
+      "hero": "Durable cable assemblies and wire harness solutions for agricultural machinery, precision farming systems, and off-highway equipment.",
+      "challenges": [
+        "Extreme weather exposure",
+        "Dust, mud, and moisture ingress",
+        "Continuous vibration and shock",
+        "Long-distance power transmission",
+        "Chemical and fertilizer resistance",
+        "Reliable sensor connectivity"
+      ],
+      "highlights": [
+        "UV & weather-resistant cables",
+        "Rugged outdoor cable assemblies",
+        "Vibration-resistant wire harnesses",
+        "High-reliability sealed connectors"
+      ],
+      "specs": [
+        {
+          "label": "Environment",
+          "value": "UV, dust, mud, moisture"
+        },
+        {
+          "label": "Sealing",
+          "value": "IP67 / IP69K available"
+        },
+        {
+          "label": "Temp range",
+          "value": "-40°C to +105°C"
+        },
+        {
+          "label": "Resistance",
+          "value": "Chemical & fertilizer"
+        }
+      ],
+      "applications": [
+        "Tractor wiring harness assemblies",
+        "Precision farming equipment systems",
+        "Irrigation control cable networks",
+        "Harvesting machine interconnect systems",
+        "Autonomous farming vehicle wiring",
+        "Agricultural sensor connectivity solutions",
+        "Smart greenhouse control systems",
+        "Livestock monitoring cable assemblies"
+      ]
+    },
+    {
+      "slug": "power-panel",
+      "name": "Power Panel",
+      "short": "Reliable cable assemblies for power distribution, control panels, and industrial electrical systems.",
+      "title": "Power Panel Cable Assembly Solutions | VezeWire USA",
+      "description": "Reliable cable assemblies for power distribution, control panels, switchgear, and industrial electrical systems.",
+      "hero": "Reliable cable assemblies for power distribution, control panels, switchgear, and industrial electrical systems.",
+      "challenges": [
+        "High-current power distribution",
+        "Panel space optimization challenges",
+        "Heat buildup in enclosures",
+        "Reliable electrical connections",
+        "Complex cable routing requirements",
+        "Maintenance and service accessibility"
+      ],
+      "highlights": [
+        "Custom power panel assemblies",
+        "High-current cable configurations",
+        "Compact wiring architectures",
+        "Pre-terminated cable assemblies"
+      ],
+      "specs": [
+        {
+          "label": "Wire",
+          "value": "MTW, TFFN, THHN"
+        },
+        {
+          "label": "Current",
+          "value": "High-current configs"
+        },
+        {
+          "label": "Termination",
+          "value": "Ferrules, ring/spade lugs"
+        },
+        {
+          "label": "Voltage",
+          "value": "Up to 1000V AC"
+        }
+      ],
+      "applications": [
+        "Control panel wiring assemblies",
+        "Switchboard interconnect systems",
+        "MCC panel cable assemblies",
+        "PCC panel power distribution",
+        "Industrial facility power distribution",
+        "Commercial building electrical systems",
+        "Utility infrastructure cabling",
+        "Automation system panel harnesses"
       ]
     }
   ],

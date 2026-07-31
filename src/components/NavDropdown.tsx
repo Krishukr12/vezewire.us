@@ -14,7 +14,7 @@ type NavDropdownProps = {
 };
 
 const disabledClass =
-  "inline-flex shrink-0 cursor-not-allowed items-center gap-1 whitespace-nowrap px-2 py-2 text-sm font-medium text-muted-foreground/40 xl:px-3";
+  "inline-flex shrink-0 cursor-not-allowed items-center gap-1 whitespace-nowrap px-2 py-2 text-sm font-medium leading-none text-muted-foreground/40 xl:px-3";
 
 export function NavDropdown({ label, href, items, disabled = false }: NavDropdownProps) {
   const [open, setOpen] = useState(false);
@@ -75,7 +75,7 @@ export function NavDropdown({ label, href, items, disabled = false }: NavDropdow
     >
       <Link
         href={href}
-        className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-2 text-sm font-medium transition-colors xl:px-3 ${
+        className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-2 text-sm font-medium leading-none transition-colors xl:px-3 ${
           open
             ? "text-foreground"
             : "text-muted-foreground hover:text-foreground"

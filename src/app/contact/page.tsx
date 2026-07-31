@@ -136,10 +136,18 @@ export default function ContactPage() {
                 </h3>
               </div>
               <address className="space-y-1 text-sm not-italic text-muted-foreground">
-                <p>
-                  {site.manufacturingFacility.city}, {site.manufacturingFacility.region}
-                </p>
-                <p>{site.manufacturingFacility.country}</p>
+                <a
+                  href={site.manufacturingFacility.mapsHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block space-y-1 transition hover:text-primary"
+                >
+                  <p>
+                    {site.manufacturingFacility.city},{" "}
+                    {site.manufacturingFacility.region}
+                  </p>
+                  <p>{site.manufacturingFacility.country}</p>
+                </a>
               </address>
             </div>
           </Reveal>

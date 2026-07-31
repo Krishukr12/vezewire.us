@@ -2,11 +2,11 @@ export const site = {
   name: "VezeWire USA",
   tagline: "Precision cable assembly & wire harness manufacturing.",
   description:
-    "Custom cable assemblies, wire harnesses, and electromechanical box-build solutions for U.S. OEMs across medical, EV, aerospace, robotics, industrial automation, and automotive. ISO 13485:2016 and ISO 9001:2015 certified.",
+    "Custom cable assemblies, wire harnesses, and electromechanical box-build solutions for U.S. OEMs across medical, EV, aerospace, robotics, industrial automation, automotive, agricultural equipment, and power panel systems. ISO 13485:2016 and ISO 9001:2015 certified.",
   phone: "+1 (279) 278-4126",
   phoneHref: "tel:+12792784126",
-  email: "info@vezewire.com",
-  emailHref: "mailto:info@vezewire.com",
+  email: "sales@vezewire.com",
+  emailHref: "mailto:sales@vezewire.com",
   address: {
     label: "USA Office",
     street: "1780 Creekside Dr #1314",
@@ -16,11 +16,15 @@ export const site = {
     country: "USA",
   },
   manufacturingFacility: {
-    label: "Manufacturing Facility",
-    description: "State-of-the-art production facility in Bangalore",
-    city: "Bangalore",
+    label: "India Office",
+    company: "VezeWire Technologies Private Limited",
+    description: "State-of-the-art production facility in Bengaluru",
+    street: "22/5, 16th main, Patel Pilla Reddy Road, Hosur Rd, AECS Layout, Singasandra",
+    city: "Bengaluru",
     region: "Karnataka",
+    postal: "560068",
     country: "India",
+    mapsHref: "https://maps.app.goo.gl/gkG6NAF435DoZBCQ9",
     phones: [
       { number: "+91 9880270087", href: "tel:+919880270087" },
       { number: "+91 9108045699", href: "tel:+919108045699" },
@@ -51,6 +55,8 @@ export const industryNav: NavItem[] = [
   { label: "Robotics", href: "/industries/robotics" },
   { label: "Industrial Equipment", href: "/industries/industrial-equipment" },
   { label: "EV & Battery Systems", href: "/industries/ev-battery-systems" },
+  { label: "Agricultural Equipment", href: "/industries/agricultural-equipment" },
+  { label: "Power Panel", href: "/industries/power-panel" },
 ];
 
 export const qualityNav: NavItem[] = [
@@ -105,7 +111,7 @@ export const faqs = [
   {
     question: "What industries do you work with?",
     answer:
-      "Medical devices, EV & battery systems, aerospace, robotics, industrial equipment, and automotive. Every program runs the same disciplined manufacturing and quality process.",
+      "Medical devices, EV & battery systems, aerospace, robotics, industrial equipment, automotive, agricultural equipment, and power panel systems. Every program runs the same disciplined manufacturing and quality process.",
   },
   {
     question: "Can you support prototype-to-production scaling?",

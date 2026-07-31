@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import {
+  CapabilityRelatedGrid,
+  CapabilityServiceHero,
+  CapabilityVisualBand,
+} from "@/components/CapabilityMedia";
 import { Reveal } from "@/components/Reveal";
 import {
   BulletList,
   CTASection,
   NumberedList,
-  PageHero,
   SectionHeader,
 } from "@/components/ui";
 import {
@@ -39,25 +42,13 @@ export default async function CapabilityDetailPage({ params }: Props) {
 
   return (
     <>
-      <Reveal>
-        <PageHero
-          eyebrow={
-            <Link href="/capabilities" className="label-mono hover:text-primary transition">
-              ← All capabilities
-            </Link>
-          }
-          title={cap.name}
-          description={cap.hero}
-        >
-          <Link href="/rfq" className="btn-primary">
-            Request a Quote
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link href="/contact" className="btn-ghost">
-            Talk to engineering
-          </Link>
-        </PageHero>
-      </Reveal>
+      <CapabilityServiceHero
+        slug={cap.slug}
+        eyebrow="Capabilities"
+        title={cap.name}
+        description={cap.hero}
+        ctaLabel="Request a Quote"
+      />
 
       <section className="border-b border-border bg-surface/40">
         <div className="container-tight py-10">
@@ -82,6 +73,12 @@ export default async function CapabilityDetailPage({ params }: Props) {
           <div>
             <SectionHeader eyebrow="Overview" title="What we build." />
             <p className="text-muted-foreground leading-relaxed">{cap.overview}</p>
+            <Link
+              href="/capabilities"
+              className="mt-6 inline-flex text-sm font-medium text-primary transition hover:underline"
+            >
+              ← All capabilities
+            </Link>
           </div>
         </Reveal>
         <Reveal delay={80}>
@@ -91,6 +88,13 @@ export default async function CapabilityDetailPage({ params }: Props) {
           </div>
         </Reveal>
       </section>
+
+      <Reveal>
+        <CapabilityVisualBand
+          slug={cap.slug}
+          title={`${cap.name} — engineered, assembled, and verified under one roof.`}
+        />
+      </Reveal>
 
       <section className="border-y border-border bg-surface/40">
         <div className="container-tight grid gap-10 py-24 lg:grid-cols-2">
@@ -120,21 +124,9 @@ export default async function CapabilityDetailPage({ params }: Props) {
         <Reveal>
           <h2 className="font-display mb-8 text-2xl font-bold">Other capabilities</h2>
         </Reveal>
-        <div className="grid gap-4 md:grid-cols-3">
-          {others.map((other, index) => (
-            <Reveal key={other.slug} delay={index * 70}>
-              <Link
-                href={`/capabilities/${other.slug}`}
-                className="surface-card group block h-full p-6"
-              >
-                <h3 className="font-display mb-2 font-semibold group-hover:text-primary transition">
-                  {other.name}
-                </h3>
-                <p className="text-sm text-muted-foreground">{other.short}</p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={60}>
+          <CapabilityRelatedGrid items={others} />
+        </Reveal>
       </section>
     </>
   );

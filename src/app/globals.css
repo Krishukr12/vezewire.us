@@ -39,6 +39,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
@@ -80,8 +81,14 @@
   }
 
   .btn-primary {
-    @apply inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-5 py-3 text-[0.9rem] font-semibold leading-none text-primary-foreground transition-all duration-200;
+    @apply inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-5 py-3 text-[0.9rem] font-semibold leading-none text-primary-foreground transition-[background,transform,box-shadow] duration-200;
     box-shadow: var(--shadow-glow);
+    line-height: 1;
+  }
+
+  .btn-primary svg {
+    display: block;
+    flex-shrink: 0;
   }
 
   .btn-primary:hover {
@@ -177,4 +184,660 @@
       0 100%
     );
   }
+
+  /* —— Wire / cable motion —— */
+  @keyframes wire-draw {
+    from {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+    to {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+  }
+
+  @keyframes wire-flow {
+    from {
+      stroke-dashoffset: 40;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes wire-draw-loop {
+    from {
+      stroke-dashoffset: 64;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes wire-node-in {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes wire-core-glow {
+    0%,
+    100% {
+      opacity: 0.75;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes capability-art-in {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes company-bar-rise {
+    from {
+      opacity: 0;
+      transform: scaleY(0.35);
+    }
+    to {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wire-draw {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: wire-draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .wire-flow {
+      stroke-dasharray: 8 12;
+      animation: wire-flow 2.8s linear infinite;
+    }
+
+    .wire-draw-loop {
+      animation: wire-draw-loop 2.4s linear infinite;
+    }
+
+    .wire-node {
+      opacity: 0;
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: wire-node-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .wire-core {
+      animation: wire-core-glow 3s ease-in-out infinite;
+    }
+
+    .capability-art {
+      animation: capability-art-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .company-bar {
+      transform-origin: bottom;
+      transform-box: fill-box;
+      animation: company-bar-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .surface-card:hover .capability-visual {
+      border-color: oklch(62% 0.235 25 / 0.45);
+    }
+
+    .surface-card:hover .capability-art {
+      color: oklch(68% 0.235 25);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wire-draw,
+    .wire-flow,
+    .wire-draw-loop,
+    .wire-node,
+    .wire-core,
+    .capability-art,
+    .company-bar {
+      animation: none !important;
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* —— Capabilities showcase —— */
+  @keyframes cap-image-in {
+    from {
+      opacity: 0;
+      transform: scale(1.06);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes cap-process-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes cap-tab-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cap-image {
+      animation: cap-image-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .cap-process-step {
+      opacity: 0;
+      animation: cap-process-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .cap-tab-progress {
+      animation: cap-tab-progress 5.2s linear both;
+    }
+
+    .cap-tab-progress-paused {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cap-image,
+    .cap-process-step,
+    .cap-tab-progress,
+    .cap-page-photo {
+      animation: none !important;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* —— Capability page photography —— */
+  @media (prefers-reduced-motion: no-preference) {
+    .cap-page-photo {
+      animation: cap-image-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .group:hover .cap-page-photo,
+    .group\/photo:hover .cap-page-photo {
+      transform: scale(1.045);
+    }
+  }
+
+  /* —— Industries showcase —— */
+  @keyframes industry-image-in {
+    from {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes industry-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .industry-image {
+      animation: industry-image-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .industry-progress {
+      animation: industry-progress 5.6s linear both;
+    }
+
+    .industry-progress-paused {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .industry-image,
+    .industry-progress,
+    .industry-progress-paused,
+    .industry-page-photo,
+    .industry-model-wire,
+    .industry-model-node,
+    .industry-model-float {
+      animation: none !important;
+      opacity: 1;
+      transform: none;
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* —— Industry page photography + true CSS 3D —— */
+  @keyframes industry-wire-draw {
+    from {
+      stroke-dashoffset: 1;
+      opacity: 0.2;
+    }
+    to {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+  }
+
+  @keyframes industry-node-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes industry-3d-spin {
+    0%,
+    100% {
+      transform: rotateX(58deg) rotateZ(-32deg) translateY(0);
+    }
+    50% {
+      transform: rotateX(58deg) rotateZ(-28deg) translateY(-6px);
+    }
+  }
+
+  @keyframes industry-step-in {
+    from {
+      opacity: 0;
+      transform: translateX(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes industry-pin-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 oklch(62% 0.235 25 / 0.45);
+    }
+    50% {
+      box-shadow: 0 0 0 8px oklch(62% 0.235 25 / 0);
+    }
+  }
+
+  .industry-3d-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 240px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .industry-3d-stage-compact {
+    min-height: 200px;
+  }
+
+  .industry-3d-glow {
+    position: absolute;
+    inset: 10% 15% 20%;
+    background: radial-gradient(
+      ellipse at center,
+      oklch(62% 0.235 25 / 0.18),
+      transparent 65%
+    );
+    pointer-events: none;
+  }
+
+  .industry-3d-floor-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: 12%;
+    width: 58%;
+    height: 18px;
+    translate: -50% 0;
+    border-radius: 999px;
+    background: radial-gradient(
+      ellipse at center,
+      oklch(0% 0 0 / 0.45),
+      transparent 70%
+    );
+    filter: blur(6px);
+    pointer-events: none;
+  }
+
+  .industry-3d-perspective {
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    perspective: 900px;
+    perspective-origin: 50% 42%;
+    display: grid;
+    place-items: center;
+  }
+
+  .industry-3d-world {
+    position: relative;
+    width: 1px;
+    height: 1px;
+    transform-style: preserve-3d;
+    transform: rotateX(58deg) rotateZ(-32deg);
+  }
+
+  .industry-3d-box {
+    position: absolute;
+    width: var(--w);
+    height: var(--h);
+    transform-style: preserve-3d;
+  }
+
+  .industry-3d-face {
+    position: absolute;
+    left: 0;
+    top: 0;
+    backface-visibility: hidden;
+  }
+
+  .industry-3d-face-front,
+  .industry-3d-face-back {
+    width: var(--w);
+    height: var(--h);
+  }
+
+  .industry-3d-face-left,
+  .industry-3d-face-right {
+    width: var(--d);
+    height: var(--h);
+  }
+
+  .industry-3d-face-top,
+  .industry-3d-face-bottom {
+    width: var(--w);
+    height: var(--d);
+  }
+
+  .industry-3d-face-front {
+    transform: translateZ(calc(var(--d) / 2));
+  }
+
+  .industry-3d-face-back {
+    transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+  }
+
+  .industry-3d-face-left {
+    left: calc((var(--w) - var(--d)) / 2);
+    transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+  }
+
+  .industry-3d-face-right {
+    left: calc((var(--w) - var(--d)) / 2);
+    transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+  }
+
+  .industry-3d-face-top {
+    top: calc((var(--h) - var(--d)) / 2);
+    transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+  }
+
+  .industry-3d-face-bottom {
+    top: calc((var(--h) - var(--d)) / 2);
+    transform: rotateX(-90deg) translateZ(calc(var(--h) / 2));
+  }
+
+  .industry-3d-box-base .industry-3d-face-front,
+  .industry-3d-box-base .industry-3d-face-back {
+    background: linear-gradient(
+      160deg,
+      oklch(34% 0.02 250),
+      oklch(24% 0.016 250)
+    );
+  }
+  .industry-3d-box-base .industry-3d-face-left,
+  .industry-3d-box-base .industry-3d-face-right {
+    background: oklch(20% 0.015 250);
+  }
+  .industry-3d-box-base .industry-3d-face-top {
+    background: linear-gradient(
+      135deg,
+      oklch(42% 0.025 250),
+      oklch(30% 0.02 250)
+    );
+  }
+  .industry-3d-box-base .industry-3d-face-bottom {
+    background: oklch(16% 0.012 250);
+  }
+
+  .industry-3d-box-mid .industry-3d-face-front,
+  .industry-3d-box-mid .industry-3d-face-back {
+    background: linear-gradient(
+      160deg,
+      oklch(40% 0.025 250),
+      oklch(28% 0.018 250)
+    );
+  }
+  .industry-3d-box-mid .industry-3d-face-left,
+  .industry-3d-box-mid .industry-3d-face-right {
+    background: oklch(24% 0.016 250);
+  }
+  .industry-3d-box-mid .industry-3d-face-top {
+    background: linear-gradient(
+      135deg,
+      oklch(50% 0.03 250),
+      oklch(36% 0.022 250)
+    );
+  }
+  .industry-3d-box-mid .industry-3d-face-bottom {
+    background: oklch(18% 0.014 250);
+  }
+
+  .industry-3d-box-dark .industry-3d-face-front,
+  .industry-3d-box-dark .industry-3d-face-back {
+    background: linear-gradient(
+      160deg,
+      oklch(28% 0.018 250),
+      oklch(18% 0.014 250)
+    );
+  }
+  .industry-3d-box-dark .industry-3d-face-left,
+  .industry-3d-box-dark .industry-3d-face-right {
+    background: oklch(14% 0.012 250);
+  }
+  .industry-3d-box-dark .industry-3d-face-top {
+    background: linear-gradient(
+      135deg,
+      oklch(34% 0.02 250),
+      oklch(22% 0.016 250)
+    );
+  }
+  .industry-3d-box-dark .industry-3d-face-bottom {
+    background: oklch(12% 0.01 250);
+  }
+
+  .industry-3d-box-accent .industry-3d-face-front,
+  .industry-3d-box-accent .industry-3d-face-back {
+    background: linear-gradient(
+      160deg,
+      oklch(55% 0.18 25),
+      oklch(42% 0.16 25)
+    );
+  }
+  .industry-3d-box-accent .industry-3d-face-left,
+  .industry-3d-box-accent .industry-3d-face-right {
+    background: oklch(38% 0.15 25);
+  }
+  .industry-3d-box-accent .industry-3d-face-top {
+    background: linear-gradient(
+      135deg,
+      oklch(68% 0.2 35),
+      oklch(52% 0.18 25)
+    );
+  }
+  .industry-3d-box-accent .industry-3d-face-bottom {
+    background: oklch(32% 0.12 25);
+  }
+
+  .industry-3d-face {
+    border: 1px solid oklch(55% 0.02 250 / 0.28);
+    box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.06);
+  }
+
+  .industry-3d-tube {
+    position: absolute;
+    height: 8px;
+    border-radius: 999px;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    background: linear-gradient(
+      90deg,
+      oklch(62% 0.235 25),
+      oklch(72% 0.18 55),
+      oklch(62% 0.235 25)
+    );
+    box-shadow:
+      0 0 12px oklch(62% 0.235 25 / 0.45),
+      0 4px 10px oklch(0% 0 0 / 0.35);
+  }
+
+  .industry-3d-tube-thick {
+    height: 11px;
+  }
+
+  .industry-3d-tube-hv {
+    background: linear-gradient(
+      90deg,
+      oklch(62% 0.2 45),
+      oklch(70% 0.19 55),
+      oklch(62% 0.2 45)
+    );
+  }
+
+  .industry-3d-pin {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    z-index: 4;
+    pointer-events: none;
+    translate: -50% -50%;
+  }
+
+  .industry-3d-pin-dot {
+    display: grid;
+    place-items: center;
+    width: 1.55rem;
+    height: 1.55rem;
+    border-radius: 999px;
+    background: oklch(62% 0.235 25);
+    color: oklch(98% 0.01 80);
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border: 2px solid oklch(98% 0.01 80 / 0.9);
+    box-shadow: 0 6px 16px oklch(0% 0 0 / 0.35);
+  }
+
+  .industry-3d-pin-label {
+    max-width: 7.5rem;
+    padding: 0.2rem 0.45rem;
+    border-radius: 0.3rem;
+    border: 1px solid oklch(42% 0.02 250 / 0.7);
+    background: oklch(16% 0.014 250 / 0.88);
+    color: oklch(92% 0.01 250);
+    font-size: 0.65rem;
+    font-weight: 600;
+    line-height: 1.2;
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+  }
+
+  .industry-3d-stage-compact .industry-3d-pin-label {
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .industry-3d-pin-label {
+      display: none;
+    }
+  }
+
+  .industry-3d-pins {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .industry-page-photo {
+      animation: industry-image-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .group:hover .industry-page-photo {
+      transform: scale(1.04);
+    }
+
+    .industry-3d-world {
+      animation: industry-3d-spin 7s ease-in-out infinite;
+    }
+
+    .industry-3d-pin-dot {
+      animation: industry-pin-pulse 2.4s ease-in-out infinite;
+    }
+
+    .industry-step-card {
+      opacity: 0;
+      animation: industry-step-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .industry-page-photo,
+    .industry-3d-world,
+    .industry-3d-pin-dot,
+    .industry-step-card {
+      animation: none !important;
+      opacity: 1;
+    }
+
+    .industry-3d-world {
+      transform: rotateX(58deg) rotateZ(-32deg);
+    }
+  }
 }
+

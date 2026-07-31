@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
-  ArrowRight,
   Award,
   CircleCheck,
   FileCheck,
   ShieldCheck,
 } from "lucide-react";
+import {
+  CapabilityRelatedGrid,
+  CapabilityServiceHero,
+  CapabilityVisualBand,
+} from "@/components/CapabilityMedia";
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { capabilities } from "@/lib/data";
@@ -14,15 +17,8 @@ import { capabilities } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Low Volume Cable Manufacturing | VezeWire USA",
   description:
-    "Flexible production for specialty equipment and limited runs. Cost-effective low-volume manufacturing with ISO 13485:2016 and ISO 9001:2015 quality systems.",
+    "Low-volume cable assembly manufacturing services for OEMs requiring prototype, pilot, and specialized production runs without high-volume commitments. Cost-effective low-volume manufacturing with ISO 13485:2016 and ISO 9001:2015 quality systems.",
 };
-
-const keySpecifications = [
-  { label: "Order Quantities", value: "50 to 5,000 units" },
-  { label: "Production Flexibility", value: "Scalable capacity" },
-  { label: "Lead Time", value: "2–3 weeks" },
-  { label: "Quality Management", value: "ISO 13485:2016 & ISO 9001:2015" },
-];
 
 const manufacturingCapabilities = [
   "Flexible order quantities (50–5,000 units)",
@@ -116,65 +112,43 @@ const otherCapabilities = capabilities
 export default function LowVolumeManufacturingPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 grid-bg grid-bg-fade opacity-60" aria-hidden />
-        <div className="container-tight relative py-20 lg:py-28">
-          <p className="hero-stagger-item label-mono mb-4">Manufacturing Services</p>
-          <h1 className="hero-stagger-item font-display max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
-            Low Volume Cable Manufacturing
-          </h1>
-          <p className="hero-stagger-item mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Flexible production for specialty equipment and limited runs
-          </p>
-          <div className="hero-stagger-item mt-8">
-            <Link href="/rfq" className="btn-primary">
-              Request Quote
-              <ArrowRight className="h-4 w-4 shrink-0" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CapabilityServiceHero
+        slug="low-volume-manufacturing"
+        title="Low Volume Cable Manufacturing"
+        description="Low-volume cable assembly manufacturing services for OEMs requiring prototype, pilot, and specialized production runs without high-volume commitments."
+      />
 
-      <section className="container-tight grid gap-12 py-24 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-8">
-          <Reveal>
-            <h2 className="font-display mb-5 text-3xl font-bold tracking-tight md:text-4xl">
-              Service Overview
-            </h2>
-            <div className="space-y-4 leading-relaxed text-muted-foreground">
-              <p>
-                Cost-effective low-volume manufacturing for specialty applications, limited
-                production runs, and aftermarket requirements. Quality-focused production without
-                high-volume minimums.
-              </p>
-              <p>
-                We provide flexible manufacturing solutions for applications that don&apos;t require
-                high-volume production. Our low-volume services deliver the same quality standards
-                and engineering support as large production runs, with scalable pricing and minimal
-                setup costs.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-
-        <Reveal delay={80} className="lg:col-span-4">
-          <div className="surface-card border-primary/20 bg-surface-elevated p-7">
-            <h3 className="font-display mb-5 text-lg font-semibold">Key Specifications</h3>
-            <dl className="space-y-4">
-              {keySpecifications.map((spec) => (
-                <div key={spec.label}>
-                  <dt className="label-mono mb-1 text-[0.65rem]!">{spec.label}</dt>
-                  <dd className="font-display font-semibold">{spec.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link href="/rfq" className="btn-primary mt-6 w-full justify-center">
-              Request Quote
-              <ArrowRight className="h-4 w-4 shrink-0" />
-            </Link>
+      <section className="container-tight py-24">
+        <Reveal>
+          <h2 className="font-display mb-5 text-3xl font-bold tracking-tight md:text-4xl">
+            Service Overview
+          </h2>
+          <div className="space-y-4 leading-relaxed text-muted-foreground">
+            <p>
+              Low-volume cable assembly and wire harness manufacturing services designed for OEMs,
+              startups, and product development teams that require flexibility, precision, and rapid
+              turnaround. We support medical devices, robotics, industrial automation, automotive
+              electronics, renewable energy systems, aerospace, and defense applications with
+              production volumes tailored to your exact requirements.
+            </p>
+            <p>
+              Whether you&apos;re developing next-generation robotic systems, launching a new
+              product, supporting aftermarket demand, or managing specialized equipment programs,
+              our low-volume manufacturing solutions deliver the same quality standards, engineering
+              expertise, and testing protocols as full-scale production. With scalable manufacturing
+              capabilities, customers can seamlessly transition from prototype and pilot builds to
+              volume production as demand grows.
+            </p>
           </div>
         </Reveal>
       </section>
+
+      <Reveal>
+        <CapabilityVisualBand
+          slug="low-volume-manufacturing"
+          title="Pilot lots and specialty runs with production-grade process control."
+        />
+      </Reveal>
 
       <section className="border-y border-border bg-surface/40">
         <div className="container-tight py-24">
@@ -275,21 +249,9 @@ export default function LowVolumeManufacturingPage() {
         <Reveal>
           <h2 className="font-display mb-8 text-2xl font-bold">Other capabilities</h2>
         </Reveal>
-        <div className="grid gap-4 md:grid-cols-3">
-          {otherCapabilities.map((other, index) => (
-            <Reveal key={other.slug} delay={index * 70}>
-              <Link
-                href={`/capabilities/${other.slug}`}
-                className="surface-card group block p-6"
-              >
-                <h3 className="font-display mb-2 font-semibold group-hover:text-primary transition">
-                  {other.name}
-                </h3>
-                <p className="text-sm text-muted-foreground">{other.short}</p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={60}>
+          <CapabilityRelatedGrid items={otherCapabilities} />
+        </Reveal>
       </section>
     </>
   );

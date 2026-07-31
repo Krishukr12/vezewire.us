@@ -6,8 +6,14 @@ import {
   CircleCheck,
   Hexagon,
   ShieldCheck,
-  Zap,
 } from "lucide-react";
+import {
+  IndustryExplainer,
+  IndustryRelatedGrid,
+  IndustryServiceHero,
+  IndustryApplicationsSection,
+  IndustryVisualBand,
+} from "@/components/IndustryMedia";
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { industries } from "@/lib/data";
@@ -88,24 +94,11 @@ const otherIndustries = industries.filter((i) => i.slug !== "automotive").slice(
 export default function AutomotiveIndustryPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 grid-bg grid-bg-fade opacity-60" aria-hidden />
-        <div className="container-tight relative py-20 lg:py-28">
-          <p className="hero-stagger-item label-mono mb-4">Industry Solutions</p>
-          <h1 className="hero-stagger-item font-display max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
-            Automotive Cable Assembly Solutions
-          </h1>
-          <p className="hero-stagger-item mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            High-reliability wire harnesses for automotive and EV applications
-          </p>
-          <div className="hero-stagger-item mt-8">
-            <Link href="/rfq" className="btn-primary">
-              Request Industry-Specific Quote
-              <ArrowRight className="h-4 w-4 shrink-0" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <IndustryServiceHero
+        slug="automotive"
+        title="Automotive Cable Assembly Solutions"
+        description="High-reliability wire harnesses for automotive and EV applications"
+      />
 
       <section className="container-tight grid gap-12 py-24 lg:grid-cols-12">
         <div className="space-y-8 lg:col-span-8">
@@ -166,6 +159,17 @@ export default function AutomotiveIndustryPage() {
         </aside>
       </section>
 
+      <Reveal>
+        <IndustryExplainer slug="automotive" />
+      </Reveal>
+
+      <Reveal>
+        <IndustryVisualBand
+          slug="automotive"
+          title="Chassis-to-cabin harness maps for modern vehicle platforms."
+        />
+      </Reveal>
+
       <section className="border-y border-border bg-surface/40">
         <div className="container-tight py-24">
           <Reveal>
@@ -204,25 +208,10 @@ export default function AutomotiveIndustryPage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-surface/40">
-        <div className="container-tight py-24">
-          <Reveal>
-            <h2 className="font-display mb-12 text-center text-3xl font-bold tracking-tight md:text-4xl">
-              Typical Applications
-            </h2>
-          </Reveal>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {applications.map((item, index) => (
-              <Reveal key={item} delay={index * 50}>
-                <div className="surface-card flex h-full gap-3 p-6">
-                  <Zap className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
-                  <p className="text-sm leading-relaxed">{item}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <IndustryApplicationsSection
+        slug="automotive"
+        applications={applications}
+      />
 
       <section className="container-tight py-24">
         <Reveal>
@@ -265,21 +254,9 @@ export default function AutomotiveIndustryPage() {
         <Reveal>
           <h2 className="font-display mb-8 text-2xl font-bold">Other industries</h2>
         </Reveal>
-        <div className="grid gap-4 md:grid-cols-3">
-          {otherIndustries.map((other, index) => (
-            <Reveal key={other.slug} delay={index * 70}>
-              <Link
-                href={`/industries/${other.slug}`}
-                className="surface-card group block p-6"
-              >
-                <h3 className="font-display mb-2 font-semibold group-hover:text-primary transition">
-                  {other.name}
-                </h3>
-                <p className="text-sm text-muted-foreground">{other.short}</p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={60}>
+          <IndustryRelatedGrid items={otherIndustries} />
+        </Reveal>
       </section>
     </>
   );

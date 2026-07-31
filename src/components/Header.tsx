@@ -8,23 +8,23 @@ import { NavDropdown } from "./NavDropdown";
 import { isNavEnabled, mainNav, site } from "@/lib/site";
 
 const navLinkClass =
-  "shrink-0 whitespace-nowrap px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground xl:px-3";
+  "inline-flex shrink-0 items-center whitespace-nowrap px-2 py-2 text-sm font-medium leading-none text-muted-foreground transition-colors hover:text-foreground xl:px-3";
 
 const navLinkDisabledClass =
-  "shrink-0 cursor-not-allowed whitespace-nowrap px-2 py-2 text-sm font-medium text-muted-foreground/40 xl:px-3";
+  "inline-flex shrink-0 cursor-not-allowed items-center whitespace-nowrap px-2 py-2 text-sm font-medium leading-none text-muted-foreground/40 xl:px-3";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
-      <div className="container-tight flex h-16 items-center justify-between gap-4">
-        <div className="shrink-0">
+      <div className="container-tight grid h-16 grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr]">
+        <div className="flex shrink-0 items-center justify-self-start">
           <Logo />
         </div>
 
         <nav
-          className="hidden min-w-0 items-center gap-0.5 lg:flex xl:gap-1"
+          className="hidden min-w-0 items-center justify-center gap-0.5 lg:flex xl:gap-1"
           aria-label="Main"
         >
           {mainNav.map((item) =>
@@ -52,22 +52,22 @@ export function Header() {
           )}
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-3 lg:flex">
+        <div className="hidden shrink-0 items-center justify-self-end gap-3 lg:flex">
           <a
             href={site.phoneHref}
-            className="hidden items-center gap-1.5 whitespace-nowrap text-sm text-muted-foreground transition hover:text-primary xl:inline-flex"
+            className="hidden items-center gap-1.5 whitespace-nowrap text-sm leading-none text-muted-foreground transition hover:text-primary xl:inline-flex"
           >
             <Phone className="h-3.5 w-3.5 shrink-0" />
             {site.phone}
           </a>
-          <Link href="/rfq" className="btn-primary !px-4 !py-2 text-sm">
+          <Link href="/rfq" className="btn-primary !px-4 !py-2 text-sm leading-none">
             Request a Quote
           </Link>
         </div>
 
         <button
           type="button"
-          className="-mr-2 inline-flex shrink-0 items-center justify-center p-2 text-foreground lg:hidden"
+          className="-mr-2 inline-flex shrink-0 items-center justify-center justify-self-end p-2 text-foreground lg:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen(!mobileOpen)}

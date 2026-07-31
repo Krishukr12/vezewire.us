@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
-  ArrowRight,
   Award,
   CircleCheck,
   FileCheck,
   ShieldCheck,
 } from "lucide-react";
+import {
+  CapabilityRelatedGrid,
+  CapabilityServiceHero,
+  CapabilityVisualBand,
+} from "@/components/CapabilityMedia";
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { capabilities } from "@/lib/data";
@@ -14,15 +17,8 @@ import { capabilities } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Box Build Assembly Services | VezeWire USA",
   description:
-    "Complete electromechanical assembly and system integration. Turnkey box build from component sourcing through final testing and delivery.",
+    "Complete box build assembly services including electromechanical integration, cable assemblies, wire harness installation, testing, and final system assembly for OEMs across the United States.",
 };
-
-const keySpecifications = [
-  { label: "Assembly Complexity", value: "Simple to complex systems" },
-  { label: "Volume Range", value: "Prototype to production" },
-  { label: "Testing", value: "Custom test protocols" },
-  { label: "Project Management", value: "Dedicated support" },
-];
 
 const manufacturingCapabilities = [
   "Complete system assembly and integration",
@@ -116,64 +112,38 @@ const otherCapabilities = capabilities
 export default function BoxBuildAssemblyPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 grid-bg grid-bg-fade opacity-60" aria-hidden />
-        <div className="container-tight relative py-20 lg:py-28">
-          <p className="hero-stagger-item label-mono mb-4">Manufacturing Services</p>
-          <h1 className="hero-stagger-item font-display max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
-            Box Build Assembly Services
-          </h1>
-          <p className="hero-stagger-item mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Complete electromechanical assembly and system integration
-          </p>
-          <div className="hero-stagger-item mt-8">
-            <Link href="/rfq" className="btn-primary">
-              Request Quote
-              <ArrowRight className="h-4 w-4 shrink-0" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CapabilityServiceHero
+        slug="box-build-assembly"
+        title="Box Build Assembly Services"
+        description="Complete box build assembly services including electromechanical integration, cable assemblies, wire harness installation, testing, and final system assembly for OEMs across the United States."
+      />
 
-      <section className="container-tight grid gap-12 py-24 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-8">
-          <Reveal>
-            <h2 className="font-display mb-5 text-3xl font-bold tracking-tight md:text-4xl">
-              Service Overview
-            </h2>
-            <div className="space-y-4 leading-relaxed text-muted-foreground">
-              <p>
-                Turnkey box build assembly services including mechanical integration, wire harness
-                installation, PCB assembly, and complete system testing. Full project management
-                from component sourcing to final delivery.
-              </p>
-              <p>
-                Our box build services provide complete electromechanical assembly solutions. We
-                manage the entire integration process, from component procurement to final system
-                testing, delivering fully functional units ready for deployment.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-
-        <Reveal delay={80} className="lg:col-span-4">
-          <div className="surface-card border-primary/20 bg-surface-elevated p-7">
-            <h3 className="font-display mb-5 text-lg font-semibold">Key Specifications</h3>
-            <dl className="space-y-4">
-              {keySpecifications.map((spec) => (
-                <div key={spec.label}>
-                  <dt className="label-mono mb-1 text-[0.65rem]!">{spec.label}</dt>
-                  <dd className="font-display font-semibold">{spec.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link href="/rfq" className="btn-primary mt-6 w-full justify-center">
-              Request Quote
-              <ArrowRight className="h-4 w-4 shrink-0" />
-            </Link>
+      <section className="container-tight py-24">
+        <Reveal>
+          <h2 className="font-display mb-5 text-3xl font-bold tracking-tight md:text-4xl">
+            Service Overview
+          </h2>
+          <div className="space-y-4 leading-relaxed text-muted-foreground">
+            <p>
+              End-to-end box build assembly and system integration solutions engineered for complex
+              electronic and electromechanical products.
+            </p>
+            <p>
+              From cable assemblies and wire harness installation to mechanical integration,
+              testing, and final packaging, we deliver fully assembled systems ready for deployment
+              across medical, robotics, industrial, renewable energy, automotive, and aerospace
+              applications.
+            </p>
           </div>
         </Reveal>
       </section>
+
+      <Reveal>
+        <CapabilityVisualBand
+          slug="box-build-assembly"
+          title="Harness, electronics, and enclosure — integrated and system-tested."
+        />
+      </Reveal>
 
       <section className="border-y border-border bg-surface/40">
         <div className="container-tight py-24">
@@ -274,21 +244,9 @@ export default function BoxBuildAssemblyPage() {
         <Reveal>
           <h2 className="font-display mb-8 text-2xl font-bold">Other capabilities</h2>
         </Reveal>
-        <div className="grid gap-4 md:grid-cols-3">
-          {otherCapabilities.map((other, index) => (
-            <Reveal key={other.slug} delay={index * 70}>
-              <Link
-                href={`/capabilities/${other.slug}`}
-                className="surface-card group block p-6"
-              >
-                <h3 className="font-display mb-2 font-semibold group-hover:text-primary transition">
-                  {other.name}
-                </h3>
-                <p className="text-sm text-muted-foreground">{other.short}</p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={60}>
+          <CapabilityRelatedGrid items={otherCapabilities} />
+        </Reveal>
       </section>
     </>
   );

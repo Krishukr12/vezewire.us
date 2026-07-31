@@ -11,6 +11,8 @@ const industries = [
   "Robotics",
   "Industrial Equipment",
   "EV & Battery Systems",
+  "Agricultural Equipment",
+  "Power Panel",
   "Other / not sure",
 ];
 
@@ -32,7 +34,9 @@ export function ContactForm({ type }: ContactFormProps) {
         className="surface-card space-y-5 p-7 lg:p-9"
         onSubmit={(e) => {
           e.preventDefault();
-          alert("Thank you! We typically respond within 24 hours during business days.");
+          alert(
+            "Thank you! We typically respond within 24 hours during business days.",
+          );
         }}
       >
         <div className="grid gap-5 sm:grid-cols-2">
@@ -72,7 +76,11 @@ export function ContactForm({ type }: ContactFormProps) {
           <span className="text-sm font-medium">
             Subject <span className="text-primary">*</span>
           </span>
-          <select required defaultValue="General Inquiry" className={inputClass}>
+          <select
+            required
+            defaultValue="General Inquiry"
+            className={inputClass}
+          >
             {contactSubjects.map((subject) => (
               <option key={subject} value={subject}>
                 {subject}

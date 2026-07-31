@@ -6,8 +6,14 @@ import {
   CircleCheck,
   Hexagon,
   ShieldCheck,
-  Zap,
 } from "lucide-react";
+import {
+  IndustryExplainer,
+  IndustryRelatedGrid,
+  IndustryServiceHero,
+  IndustryApplicationsSection,
+  IndustryVisualBand,
+} from "@/components/IndustryMedia";
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { industries } from "@/lib/data";
@@ -15,11 +21,13 @@ import { industries } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Industrial Equipment Cable Assembly | VezeWire USA",
   description:
-    "Rugged cable assemblies for harsh industrial manufacturing environments. Heavy-duty designs with oil, chemical, and UV resistance.",
+    "Rugged Custom Cable Assemblies for Industrial Automation, Heavy Machinery, Manufacturing Equipment, and Process Control Systems",
 };
 
-const overview =
-  "Heavy-duty cable assemblies designed for industrial equipment manufacturers requiring durability, reliability, and resistance to harsh environmental conditions in manufacturing facilities.";
+const overviewParagraphs = [
+  "High-performance industrial cable assemblies and wire harness solutions engineered for demanding manufacturing and industrial environments. Designed to withstand extreme temperatures, vibration, moisture, chemicals, and continuous operation, our custom cable assemblies support industrial automation systems, CNC machines, process equipment, material handling systems, control panels, and heavy-duty machinery.",
+  "With expertise in industrial cable manufacturing, overmolded cable assemblies, power distribution cables, and signal transmission solutions, we help OEMs and equipment manufacturers achieve reliable performance, reduced downtime, and long-term operational efficiency.",
+];
 
 const technicalRequirements = [
   { label: "Temperature Range", value: "-40°C to +105°C" },
@@ -52,6 +60,30 @@ const solutions = [
   "Armored and mechanically protected designs",
   "Weatherproof and IP67/IP68 sealing",
   "Custom length and configuration options",
+];
+
+const whyChooseUs = [
+  "Custom industrial cable assembly manufacturing",
+  "High-current power cable solutions",
+  "Industrial automation and PLC connectivity",
+  "Control panel and machine wiring harnesses",
+  "Ruggedized cables for harsh environments",
+  "IP-rated connectors and sealed assemblies",
+  "Low-volume to high-volume production support",
+  "Comprehensive testing and quality assurance",
+];
+
+const targetApplications = [
+  "Industrial Automation Systems",
+  "CNC Machines",
+  "Material Handling Equipment",
+  "Packaging Machinery",
+  "Process Control Equipment",
+  "Factory Automation Systems",
+  "Power Distribution Units",
+  "Heavy Industrial Machinery",
+  "Conveyor Systems",
+  "Industrial Robotics",
 ];
 
 const applications = [
@@ -90,24 +122,11 @@ const otherIndustries = industries
 export default function IndustrialEquipmentIndustryPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 grid-bg grid-bg-fade opacity-60" aria-hidden />
-        <div className="container-tight relative py-20 lg:py-28">
-          <p className="hero-stagger-item label-mono mb-4">Industry Solutions</p>
-          <h1 className="hero-stagger-item font-display max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
-            Industrial Equipment Cable Assembly
-          </h1>
-          <p className="hero-stagger-item mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Rugged cable assemblies for harsh industrial manufacturing environments
-          </p>
-          <div className="hero-stagger-item mt-8">
-            <Link href="/rfq" className="btn-primary">
-              Request Industry-Specific Quote
-              <ArrowRight className="h-4 w-4 shrink-0" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <IndustryServiceHero
+        slug="industrial-equipment"
+        title="Industrial Equipment Cable Assembly"
+        description="Rugged Custom Cable Assemblies for Industrial Automation, Heavy Machinery, Manufacturing Equipment, and Process Control Systems"
+      />
 
       <section className="container-tight grid gap-12 py-24 lg:grid-cols-12">
         <div className="space-y-8 lg:col-span-8">
@@ -115,7 +134,39 @@ export default function IndustrialEquipmentIndustryPage() {
             <h2 className="font-display mb-5 text-3xl font-bold tracking-tight md:text-4xl">
               Industry Overview
             </h2>
-            <p className="leading-relaxed text-muted-foreground">{overview}</p>
+            <div className="space-y-4 leading-relaxed text-muted-foreground">
+              {overviewParagraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+              ))}
+            </div>
+            <h3 className="font-display mt-10 mb-5 text-xl font-semibold tracking-tight md:text-2xl">
+              Why Industrial Equipment Manufacturers Choose Us
+            </h3>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {whyChooseUs.map((item) => (
+                <li
+                  key={item}
+                  className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
+                >
+                  <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <h3 className="font-display mt-10 mb-5 text-xl font-semibold tracking-tight md:text-2xl">
+              Target Applications
+            </h3>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {targetApplications.map((item) => (
+                <li
+                  key={item}
+                  className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
+                >
+                  <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </Reveal>
 
           <Reveal delay={80}>
@@ -168,6 +219,17 @@ export default function IndustrialEquipmentIndustryPage() {
         </aside>
       </section>
 
+      <Reveal>
+        <IndustryExplainer slug="industrial-equipment" />
+      </Reveal>
+
+      <Reveal>
+        <IndustryVisualBand
+          slug="industrial-equipment"
+          title="Rugged interconnects for factory-floor machines."
+        />
+      </Reveal>
+
       <section className="border-y border-border bg-surface/40">
         <div className="container-tight py-24">
           <Reveal>
@@ -206,25 +268,10 @@ export default function IndustrialEquipmentIndustryPage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-surface/40">
-        <div className="container-tight py-24">
-          <Reveal>
-            <h2 className="font-display mb-12 text-center text-3xl font-bold tracking-tight md:text-4xl">
-              Typical Applications
-            </h2>
-          </Reveal>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {applications.map((item, index) => (
-              <Reveal key={item} delay={index * 50}>
-                <div className="surface-card flex h-full gap-3 p-6">
-                  <Zap className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
-                  <p className="text-sm leading-relaxed">{item}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <IndustryApplicationsSection
+        slug="industrial-equipment"
+        applications={applications}
+      />
 
       <section className="container-tight py-24">
         <Reveal>
@@ -267,21 +314,9 @@ export default function IndustrialEquipmentIndustryPage() {
         <Reveal>
           <h2 className="font-display mb-8 text-2xl font-bold">Other industries</h2>
         </Reveal>
-        <div className="grid gap-4 md:grid-cols-3">
-          {otherIndustries.map((other, index) => (
-            <Reveal key={other.slug} delay={index * 70}>
-              <Link
-                href={`/industries/${other.slug}`}
-                className="surface-card group block p-6"
-              >
-                <h3 className="font-display mb-2 font-semibold group-hover:text-primary transition">
-                  {other.name}
-                </h3>
-                <p className="text-sm text-muted-foreground">{other.short}</p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={60}>
+          <IndustryRelatedGrid items={otherIndustries} />
+        </Reveal>
       </section>
     </>
   );

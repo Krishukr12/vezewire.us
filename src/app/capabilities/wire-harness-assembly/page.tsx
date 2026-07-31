@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
-  ArrowRight,
   Award,
   CircleCheck,
   FileCheck,
   ShieldCheck,
 } from "lucide-react";
+import {
+  CapabilityRelatedGrid,
+  CapabilityServiceHero,
+  CapabilityVisualBand,
+} from "@/components/CapabilityMedia";
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { capabilities } from "@/lib/data";
@@ -14,14 +17,17 @@ import { capabilities } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Wire Harness Assembly Manufacturing | VezeWire USA",
   description:
-    "Complex wire harness solutions for automotive and industrial applications. Prototype through high-volume production with ISO 13485:2016 and ISO 9001:2015 quality systems.",
+    "Custom Wire Harness Manufacturers for Medical, Automotive, Renewable Energy, robotics & Industrial OEMs. Prototype through high-volume production with ISO 13485:2016 and ISO 9001:2015 quality systems.",
 };
 
-const keySpecifications = [
-  { label: "Complexity", value: "Up to 500+ wire circuits" },
-  { label: "Production Volume", value: "Prototype to 10,000+ units/month" },
-  { label: "Lead Time", value: "2–4 weeks standard" },
-  { label: "Quality Standards", value: "ISO 13485:2016 & ISO 9001:2015" },
+const harnessSolutions = [
+  "Custom Wire Harness Assemblies",
+  "Medical Device Wire Harnesses",
+  "Automotive Wire Harness Assemblies",
+  "EV Battery & Charging Harnesses",
+  "Industrial Control Harnesses",
+  "Aerospace & Defense Harness Systems",
+  "Electromechanical Harness Assemblies",
 ];
 
 const manufacturingCapabilities = [
@@ -116,64 +122,51 @@ const otherCapabilities = capabilities
 export default function WireHarnessAssemblyPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 grid-bg grid-bg-fade opacity-60" aria-hidden />
-        <div className="container-tight relative py-20 lg:py-28">
-          <p className="hero-stagger-item label-mono mb-4">Manufacturing Services</p>
-          <h1 className="hero-stagger-item font-display max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
-            Wire Harness Assembly Manufacturing
-          </h1>
-          <p className="hero-stagger-item mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Complex wire harness solutions for automotive and industrial applications
-          </p>
-          <div className="hero-stagger-item mt-8">
-            <Link href="/rfq" className="btn-primary">
-              Request Quote
-              <ArrowRight className="h-4 w-4 shrink-0" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CapabilityServiceHero
+        slug="wire-harness-assembly"
+        title="Wire Harness Assembly Manufacturing"
+        description="Custom Wire Harness Manufacturers for Medical, Automotive, Renewable Energy, robotics & Industrial OEMs"
+      />
 
-      <section className="container-tight grid gap-12 py-24 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-8">
-          <Reveal>
-            <h2 className="font-display mb-5 text-3xl font-bold tracking-tight md:text-4xl">
-              Service Overview
-            </h2>
-            <div className="space-y-4 leading-relaxed text-muted-foreground">
-              <p>
-                High-reliability wire harness assemblies for automotive, aerospace, robotics,
-                industrial equipment, and EV battery systems — with advanced routing, disciplined
-                workmanship, and full quality traceability on every build.
-              </p>
-              <p>
-                We partner with OEMs to meet demanding program requirements, from design
-                optimization and DFM feedback through production tooling, in-process quality
-                control, and validated electrical testing.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-
-        <Reveal delay={80} className="lg:col-span-4">
-          <div className="surface-card border-primary/20 bg-surface-elevated p-7">
-            <h3 className="font-display mb-5 text-lg font-semibold">Key Specifications</h3>
-            <dl className="space-y-4">
-              {keySpecifications.map((spec) => (
-                <div key={spec.label}>
-                  <dt className="label-mono mb-1 text-[0.65rem]!">{spec.label}</dt>
-                  <dd className="font-display font-semibold">{spec.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link href="/rfq" className="btn-primary mt-6 w-full justify-center">
-              Request Quote
-              <ArrowRight className="h-4 w-4 shrink-0" />
-            </Link>
+      <section className="container-tight py-24">
+        <Reveal>
+          <h2 className="font-display mb-5 text-3xl font-bold tracking-tight md:text-4xl">
+            Service Overview
+          </h2>
+          <div className="space-y-4 leading-relaxed text-muted-foreground">
+            <p>
+              Vezewire specializes in custom wire harness manufacturing and cable assembly
+              solutions for OEMs in the medical, automotive, renewable energy, aerospace,
+              defense, and industrial sectors. Our capabilities include complex wire harness
+              assemblies, coaxial cable assemblies, overmolded cable solutions,
+              electromechanical assemblies, and high-reliability interconnect systems.
+            </p>
+            <p>
+              From prototype development to high-volume production, we deliver
+              precision-engineered solutions backed by rigorous quality control, 100%
+              continuity testing, and ISO-certified manufacturing processes.
+            </p>
           </div>
+          <h3 className="font-display mt-10 mb-5 text-xl font-semibold tracking-tight md:text-2xl">
+            Types of Wire Harness Solutions
+          </h3>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {harnessSolutions.map((item) => (
+              <li key={item} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
+                <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </section>
+
+      <Reveal>
+        <CapabilityVisualBand
+          slug="wire-harness-assembly"
+          title="Form-board routing, branch termination, and full circuit validation."
+        />
+      </Reveal>
 
       <section className="border-y border-border bg-surface/40">
         <div className="container-tight py-24">
@@ -274,21 +267,9 @@ export default function WireHarnessAssemblyPage() {
         <Reveal>
           <h2 className="font-display mb-8 text-2xl font-bold">Other capabilities</h2>
         </Reveal>
-        <div className="grid gap-4 md:grid-cols-3">
-          {otherCapabilities.map((other, index) => (
-            <Reveal key={other.slug} delay={index * 70}>
-              <Link
-                href={`/capabilities/${other.slug}`}
-                className="surface-card group block p-6"
-              >
-                <h3 className="font-display mb-2 font-semibold group-hover:text-primary transition">
-                  {other.name}
-                </h3>
-                <p className="text-sm text-muted-foreground">{other.short}</p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={60}>
+          <CapabilityRelatedGrid items={otherCapabilities} />
+        </Reveal>
       </section>
     </>
   );

@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
-  ArrowRight,
   Award,
   CircleCheck,
   FileCheck,
   ShieldCheck,
 } from "lucide-react";
+import {
+  CapabilityRelatedGrid,
+  CapabilityServiceHero,
+  CapabilityVisualBand,
+} from "@/components/CapabilityMedia";
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { capabilities } from "@/lib/data";
@@ -16,13 +19,6 @@ export const metadata: Metadata = {
   description:
     "Rapid prototyping for product development and R&D teams. Fast-turn prototype cable assemblies with engineering support, low MOQ, and quick iteration.",
 };
-
-const keySpecifications = [
-  { label: "Minimum Order", value: "1 unit" },
-  { label: "Typical Lead Time", value: "5–10 business days" },
-  { label: "Engineering Support", value: "Included" },
-  { label: "Design Iterations", value: "Unlimited revisions" },
-];
 
 const manufacturingCapabilities = [
   "Low minimum order quantities (1–50 units)",
@@ -116,64 +112,40 @@ const otherCapabilities = capabilities
 export default function PrototypeCableAssemblyPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 grid-bg grid-bg-fade opacity-60" aria-hidden />
-        <div className="container-tight relative py-20 lg:py-28">
-          <p className="hero-stagger-item label-mono mb-4">Manufacturing Services</p>
-          <h1 className="hero-stagger-item font-display max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
-            Prototype Cable Assembly Services
-          </h1>
-          <p className="hero-stagger-item mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Rapid prototyping for product development and R&D teams
-          </p>
-          <div className="hero-stagger-item mt-8">
-            <Link href="/rfq" className="btn-primary">
-              Request Quote
-              <ArrowRight className="h-4 w-4 shrink-0" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CapabilityServiceHero
+        slug="prototype-manufacturing"
+        title="Prototype Cable Assembly Services"
+        description="Rapid prototyping for product development and R&D teams"
+      />
 
-      <section className="container-tight grid gap-12 py-24 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-8">
-          <Reveal>
-            <h2 className="font-display mb-5 text-3xl font-bold tracking-tight md:text-4xl">
-              Service Overview
-            </h2>
-            <div className="space-y-4 leading-relaxed text-muted-foreground">
-              <p>
-                Fast-turnaround prototype cable assemblies for startups, R&D teams, and product
-                development programs. Engineering support included to accelerate your design
-                iteration process.
-              </p>
-              <p>
-                Our prototype services enable rapid development cycles with quick-turn manufacturing
-                capabilities. We support low-volume runs from single units to small batches, with
-                full engineering collaboration to optimize your designs for manufacturability.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-
-        <Reveal delay={80} className="lg:col-span-4">
-          <div className="surface-card border-primary/20 bg-surface-elevated p-7">
-            <h3 className="font-display mb-5 text-lg font-semibold">Key Specifications</h3>
-            <dl className="space-y-4">
-              {keySpecifications.map((spec) => (
-                <div key={spec.label}>
-                  <dt className="label-mono mb-1 text-[0.65rem]!">{spec.label}</dt>
-                  <dd className="font-display font-semibold">{spec.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link href="/rfq" className="btn-primary mt-6 w-full justify-center">
-              Request Quote
-              <ArrowRight className="h-4 w-4 shrink-0" />
-            </Link>
+      <section className="container-tight py-24">
+        <Reveal>
+          <h2 className="font-display mb-5 text-3xl font-bold tracking-tight md:text-4xl">
+            Service Overview
+          </h2>
+          <div className="space-y-4 leading-relaxed text-muted-foreground">
+            <p>
+              Rapid prototype cable assembly and wire harness manufacturing services for OEMs,
+              medical device companies, automotive suppliers, industrial equipment manufacturers,
+              and product development teams across the United States.
+            </p>
+            <p>
+              Our prototype manufacturing capabilities accelerate product development through
+              fast-turnaround production, engineering support, and design-for-manufacturing (DFM)
+              expertise. From proof-of-concept builds and functional testing to low-volume
+              production runs, we help customers reduce development cycles, validate designs, and
+              prepare for scalable manufacturing with confidence.
+            </p>
           </div>
         </Reveal>
       </section>
+
+      <Reveal>
+        <CapabilityVisualBand
+          slug="prototype-manufacturing"
+          title="First articles in days — iterate with engineering, not guesswork."
+        />
+      </Reveal>
 
       <section className="border-y border-border bg-surface/40">
         <div className="container-tight py-24">
@@ -274,21 +246,9 @@ export default function PrototypeCableAssemblyPage() {
         <Reveal>
           <h2 className="font-display mb-8 text-2xl font-bold">Other capabilities</h2>
         </Reveal>
-        <div className="grid gap-4 md:grid-cols-3">
-          {otherCapabilities.map((other, index) => (
-            <Reveal key={other.slug} delay={index * 70}>
-              <Link
-                href={`/capabilities/${other.slug}`}
-                className="surface-card group block p-6"
-              >
-                <h3 className="font-display mb-2 font-semibold group-hover:text-primary transition">
-                  {other.name}
-                </h3>
-                <p className="text-sm text-muted-foreground">{other.short}</p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={60}>
+          <CapabilityRelatedGrid items={otherCapabilities} />
+        </Reveal>
       </section>
     </>
   );

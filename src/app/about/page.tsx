@@ -70,8 +70,8 @@ export default function AboutPage() {
           </h1>
           <p className="hero-stagger-item mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
             VezeWire delivers precision cable assembly and wire harness manufacturing
-            solutions to OEMs across automotive, aerospace, medical devices, and
-            industrial equipment sectors.
+            solutions to OEMs across automotive, aerospace, medical devices, industrial
+            equipment, agricultural equipment, and power panel sectors.
           </p>
         </div>
       </section>
@@ -206,10 +206,18 @@ export default function AboutPage() {
                 {site.manufacturingFacility.description}
               </p>
               <address className="space-y-1 text-sm not-italic text-muted-foreground">
-                <p>
-                  {site.manufacturingFacility.city}, {site.manufacturingFacility.region}
-                </p>
-                <p>{site.manufacturingFacility.country}</p>
+                <a
+                  href={site.manufacturingFacility.mapsHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block space-y-1 transition hover:text-primary"
+                >
+                  <p>
+                    {site.manufacturingFacility.city},{" "}
+                    {site.manufacturingFacility.region}
+                  </p>
+                  <p>{site.manufacturingFacility.country}</p>
+                </a>
                 {site.manufacturingFacility.phones.map((phone) => (
                   <p key={phone.href}>
                     <a href={phone.href} className="hover:text-primary transition">
