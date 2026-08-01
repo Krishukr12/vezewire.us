@@ -353,19 +353,16 @@ export default function HomePage() {
         <div className="container-tight grid items-center gap-10 py-24 lg:grid-cols-12">
           <Reveal className="relative w-full lg:col-span-6">
             <div className="relative w-full overflow-hidden rounded-lg border border-border-strong">
-              <Image
-                src="/assets/facility-D7ii-qw2.jpg"
-                alt="Inside the VezeWire manufacturing facility"
-                width={1400}
-                height={900}
+              <video
+                src="/assets/facility-masks.mp4"
                 className="aspect-[4/3] w-full object-cover"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-label="Inside the VezeWire manufacturing facility"
               />
-              <div
-                className="pointer-events-none absolute inset-0 opacity-40 mix-blend-screen"
-                aria-hidden
-              >
-                <CableRibbon className="h-full w-full rotate-[-8deg] scale-125" />
-              </div>
             </div>
           </Reveal>
           <Reveal className="space-y-5 lg:col-span-6" delay={80}>
