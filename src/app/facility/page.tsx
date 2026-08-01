@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { PageHero } from "@/components/ui";
 import { facilitySections } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -14,21 +12,31 @@ export const metadata: Metadata = {
 export default function FacilityPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Manufacturing Facility"
-        title="Inside the facility that ships your program."
-        description="People trust factories they can see. Here's where your harnesses get formed, crimped, tested, and packed for shipment."
-      />
-
-      <section className="container-tight pb-12">
-        <div className="relative w-full overflow-hidden rounded-lg border border-border-strong">
-          <Image
-            src="/assets/facility-D7ii-qw2.jpg"
-            alt="Inside the VezeWire manufacturing facility"
-            width={1400}
-            height={600}
-            className="aspect-[21/9] w-full object-cover"
-          />
+      <section className="relative overflow-hidden border-b border-border">
+        <div className="absolute inset-0 grid-bg grid-bg-fade opacity-60" aria-hidden />
+        <div className="container-tight relative space-y-10 py-20 lg:space-y-12 lg:py-24">
+          <div>
+            <p className="label-mono mb-4">Manufacturing Facility</p>
+            <h1 className="font-display max-w-4xl text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+              Inside the facility that ships your program.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              People trust factories they can see. Here&apos;s where your harnesses
+              get formed, crimped, tested, and packed for shipment.
+            </p>
+          </div>
+          <div className="relative w-full overflow-hidden rounded-lg border border-border-strong">
+            <video
+              src="/assets/facility-masks.mp4"
+              className="aspect-[21/9] w-full object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label="Inside the VezeWire manufacturing facility"
+            />
+          </div>
         </div>
       </section>
 
