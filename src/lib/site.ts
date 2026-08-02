@@ -19,7 +19,8 @@ export const site = {
     label: "India Office",
     company: "VezeWire Technologies Private Limited",
     description: "State-of-the-art production facility in Bengaluru",
-    street: "22/5, 16th main, Patel Pilla Reddy Road, Hosur Rd, AECS Layout, Singasandra",
+    street:
+      "22/5, 16th main, Patel Pilla Reddy Road, Hosur Rd, AECS Layout, Singasandra",
     city: "Bengaluru",
     region: "Karnataka",
     postal: "560068",
@@ -41,10 +42,22 @@ export const site = {
 export type NavItem = { label: string; href: string };
 
 export const capabilityNav: NavItem[] = [
-  { label: "Custom Cable Assembly", href: "/capabilities/custom-cable-assembly" },
-  { label: "Wire Harness Assembly", href: "/capabilities/wire-harness-assembly" },
-  { label: "Prototype Cable Assembly", href: "/capabilities/prototype-manufacturing" },
-  { label: "Low Volume Manufacturing", href: "/capabilities/low-volume-manufacturing" },
+  {
+    label: "Custom Cable Assembly",
+    href: "/capabilities/custom-cable-assembly",
+  },
+  {
+    label: "Wire Harness Assembly",
+    href: "/capabilities/wire-harness-assembly",
+  },
+  {
+    label: "Prototype Cable Assembly",
+    href: "/capabilities/prototype-manufacturing",
+  },
+  {
+    label: "Low Volume Manufacturing",
+    href: "/capabilities/low-volume-manufacturing",
+  },
   { label: "Box Build Assembly", href: "/capabilities/box-build-assembly" },
 ];
 
@@ -55,7 +68,10 @@ export const industryNav: NavItem[] = [
   { label: "Robotics", href: "/industries/robotics" },
   { label: "Industrial Equipment", href: "/industries/industrial-equipment" },
   { label: "EV & Battery Systems", href: "/industries/ev-battery-systems" },
-  { label: "Agricultural Equipment", href: "/industries/agricultural-equipment" },
+  {
+    label: "Agricultural Equipment",
+    href: "/industries/agricultural-equipment",
+  },
   { label: "Power Panel", href: "/industries/power-panel" },
 ];
 
@@ -108,11 +124,7 @@ export const faqs = [
     answer:
       "Yes. Our engineering team provides DFM (design for manufacturability) review, material and connector selection guidance, and manufacturing-process optimization recommendations on every program.",
   },
-  {
-    question: "What industries do you work with?",
-    answer:
-      "Medical devices, EV & battery systems, aerospace, robotics, industrial equipment, automotive, agricultural equipment, and power panel systems. Every program runs the same disciplined manufacturing and quality process.",
-  },
+
   {
     question: "Can you support prototype-to-production scaling?",
     answer:
@@ -212,8 +224,7 @@ export const facilitySections = [
   },
   {
     title: "Assembly Stations",
-    description:
-      "Operators follow documented work instructions per build.",
+    description: "Operators follow documented work instructions per build.",
   },
   {
     title: "Testing Equipment",
