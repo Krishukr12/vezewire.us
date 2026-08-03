@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="ISO 13485:2016">
+  <rect width="640" height="400" fill="#ffffff"/>
+  <g transform="translate(320 155)" fill="none" stroke="#0066b3" stroke-linecap="round">
+    <!-- globe -->
+    <ellipse cx="0" cy="0" rx="118" ry="100" stroke-width="5"/>
+    <path d="M-118 8 C-70 55, 70 55, 118 8" stroke-width="5"/>
+    <path d="M0 -100 V100" stroke-width="3"/>
+    <path d="M-55 -90 C-85 -20, -85 20, -55 90" stroke-width="3"/>
+    <path d="M55 -90 C85 -20, 85 20, 55 90" stroke-width="3"/>
+    <path d="M-100 -45 C-40 -70, 40 -70, 100 -45" stroke-width="3"/>
+    <path d="M-110 0 C-40 -22, 40 -22, 110 0" stroke-width="3"/>
+    <path d="M-100 45 C-40 20, 40 20, 100 45" stroke-width="3"/>
+  </g>
+  <!-- white band so ISO text stays crisp over the globe -->
+  <rect x="175" y="105" width="290" height="100" fill="#ffffff"/>
+  <text
+    x="320"
+    y="185"
+    text-anchor="middle"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="96"
+    font-weight="700"
+    fill="#0066b3"
+  >ISO</text>
+  <text
+    x="320"
+    y="310"
+    text-anchor="middle"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="52"
+    font-weight="700"
+    fill="#0066b3"
+  >13485:2016</text>
+</svg>

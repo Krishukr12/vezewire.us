@@ -36,7 +36,7 @@ const whyChoose = [
   {
     icon: TrendingUp,
     title: "Scalable Capacity",
-    text: "Production from prototype quantities through high-volume runs of 10,000+ units — same quality system at every scale.",
+    text: "Production from prototype quantities through high-volume runs of 10,000+ units, with the same quality system at every scale.",
   },
   {
     icon: Globe,
@@ -89,7 +89,7 @@ export default function AboutPage() {
             </p>
             <p className="leading-relaxed text-muted-foreground">
               Our state-of-the-art facility in Bangalore, India, is complemented by US
-              representation in Folsom, California — giving American customers a local
+              representation in Folsom, California, giving American customers a local
               point of contact backed by scalable production capacity.
             </p>
             <p className="leading-relaxed text-muted-foreground">

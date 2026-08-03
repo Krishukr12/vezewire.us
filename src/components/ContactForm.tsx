@@ -170,7 +170,7 @@ export function ContactForm({ type }: ContactFormProps) {
       <div className="rounded-md border border-dashed border-border-strong p-8 text-center">
         <p className="text-sm font-medium">Upload drawings, BOM, specs</p>
         <p className="mt-1 text-xs text-muted-foreground">
-          Click to upload files — PDF, DXF, STEP, XLSX — up to 10 files
+          Click to upload files (PDF, DXF, STEP, XLSX), up to 10 files
         </p>
         <input type="file" multiple className="mt-4 text-xs" />
       </div>

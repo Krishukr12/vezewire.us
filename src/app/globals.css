@@ -185,7 +185,7 @@
     );
   }
 
-  /* —— Wire / cable motion —— */
+  /* -- Wire / cable motion -- */
   @keyframes wire-draw {
     from {
       stroke-dashoffset: 1;
@@ -318,7 +318,7 @@
     }
   }
 
-  /* —— Capabilities showcase —— */
+  /* -- Capabilities showcase -- */
   @keyframes cap-image-in {
     from {
       opacity: 0;
@@ -380,7 +380,7 @@
     }
   }
 
-  /* —— Capability page photography —— */
+  /* -- Capability page photography -- */
   @media (prefers-reduced-motion: no-preference) {
     .cap-page-photo {
       animation: cap-image-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -393,7 +393,7 @@
     }
   }
 
-  /* —— Industries showcase —— */
+  /* -- Industries showcase -- */
   @keyframes industry-image-in {
     from {
       opacity: 0;
@@ -443,7 +443,7 @@
     }
   }
 
-  /* —— Industry page photography + true CSS 3D —— */
+  /* -- Industry page photography + true CSS 3D -- */
   @keyframes industry-wire-draw {
     from {
       stroke-dashoffset: 1;

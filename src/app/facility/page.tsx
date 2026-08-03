@@ -6,7 +6,7 @@ import { facilitySections } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Manufacturing Facility",
   description:
-    "Tour the VezeWire USA manufacturing facility — form-board stations, crimp cells, test benches, and quality lab.",
+    "Tour the VezeWire USA manufacturing facility: form-board stations, crimp cells, test benches, and quality lab.",
 };
 
 export default function FacilityPage() {
@@ -56,7 +56,7 @@ export default function FacilityPage() {
           Want to qualify our facility?
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-          Request our quality manual, audit info, and certifications — or schedule
+          Request our quality manual, audit info, and certifications, or schedule
           a virtual walkthrough.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">

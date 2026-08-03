@@ -17,53 +17,53 @@ export type IndustryExplainerCopy = {
   steps: IndustryStep[];
 };
 
-/** Relative paths under /public — client industry photos. */
+/** Relative paths under /public: client industry photos. */
 export const industryImages: Record<string, IndustryImage> = {
   automotive: {
     src: "/assets/industries/ind-automotive.jpg",
-    alt: "Automotive wire harness in front of a vehicle assembly line",
+    alt: "Automotive wire harness built for vehicle electrical systems",
     caption: "Vehicle electrical harness",
     focus: "Multi-branch routing · sealing · high-current",
   },
   "medical-devices": {
     src: "/assets/industries/ind-medical.jpg",
-    alt: "Medical-grade cable assembly with clinical equipment in the background",
+    alt: "Medical-grade cable assembly for clinical equipment interconnects",
     caption: "Medical device interconnects",
     focus: "Biocompatible materials · clean build · traceability",
   },
   aerospace: {
     src: "/assets/industries/ind-aerospace.jpg",
-    alt: "Aerospace cable harness with mil-spec connectors in an aircraft hangar",
+    alt: "Aerospace cable harness with mil-spec connectors",
     caption: "Avionics & defense harness",
     focus: "Shielding · weight · flight-critical reliability",
   },
   robotics: {
     src: "/assets/industries/ind-robotics.jpg",
-    alt: "Robotics cable harness with industrial robot arms on the factory floor",
+    alt: "Robotics cable harness for industrial robot dress packs",
     caption: "Robot dress-pack cabling",
     focus: "High-flex · torsion · continuous duty",
   },
   "industrial-equipment": {
     src: "/assets/industries/ind-industrial.jpg",
-    alt: "Industrial cable harnesses with warehouse automation equipment behind",
+    alt: "Industrial cable harnesses for factory-floor machine interconnects",
     caption: "Industrial machine interconnects",
     focus: "Oil · vibration · factory-floor durability",
   },
   "ev-battery-systems": {
     src: "/assets/industries/ind-ev.jpg",
-    alt: "EV high-power DC charging cable with battery pack and charging station",
+    alt: "EV high-power interconnect for battery and charging systems",
     caption: "EV battery power & signal",
     focus: "HV orange · BMS sense · thermal paths",
   },
   "agricultural-equipment": {
     src: "/assets/industries/ind-agricultural.jpg",
-    alt: "Agricultural equipment wire harness with tractor and implement behind",
+    alt: "Agricultural equipment wire harness for tractor and implement circuits",
     caption: "Ag machinery interconnects",
     focus: "UV · sealed · vibration · field duty",
   },
   "power-panel": {
     src: "/assets/industries/ind-power-panel.jpg",
-    alt: "Industrial control panel with PLC modules and organized control wiring",
+    alt: "Industrial power panel with organized control and power wiring",
     caption: "Panel power & control wiring",
     focus: "High-current · compact · pre-terminated",
   },
@@ -150,7 +150,7 @@ export const industryExplainers: Record<string, IndustryExplainerCopy> = {
   robotics: {
     headline: "Dress-pack motion from base to tool",
     summary:
-      "High-flex cables ride with the arm — twisting at joints — so power, signal, and air reach the end-of-arm tooling without fatigue failure.",
+      "High-flex cables ride with the arm, twisting at joints, so power, signal, and air reach the end-of-arm tooling without fatigue failure.",
     steps: [
       {
         id: "01",
@@ -194,7 +194,7 @@ export const industryExplainers: Record<string, IndustryExplainerCopy> = {
   "ev-battery-systems": {
     headline: "High-voltage pack to vehicle systems",
     summary:
-      "Orange HV cables carry pack current while thin sense leads feed the BMS — both must stay thermally and electrically controlled.",
+      "Orange HV cables carry pack current while thin sense leads feed the BMS. Both must stay thermally and electrically controlled.",
     steps: [
       {
         id: "01",
@@ -238,7 +238,7 @@ export const industryExplainers: Record<string, IndustryExplainerCopy> = {
   "power-panel": {
     headline: "From feed to breaker to field device",
     summary:
-      "Organized panel assemblies carry high-current power and control signals through compact enclosures — terminated for safe install and easy service.",
+      "Organized panel assemblies carry high-current power and control signals through compact enclosures, terminated for safe install and easy service.",
     steps: [
       {
         id: "01",
@@ -259,43 +259,110 @@ export const industryExplainers: Record<string, IndustryExplainerCopy> = {
   },
 };
 
-/** Typical-application diagrams (labeled callouts) — separate from industry heroes. */
+/** Typical-application diagrams (labeled callouts): separate from industry heroes. */
 export const industryApplicationImages: Record<string, IndustryImage> = {
   automotive: {
     src: "/assets/industries/app-automotive.jpg",
-    alt: "Typical automotive applications — engine, dashboard, BMS, ADAS, and charging harnesses",
+    alt: "Typical automotive applications: engine, dashboard, BMS, ADAS, and charging harnesses",
     caption: "Vehicle electrical applications",
     focus: "Engine · cabin · BMS · ADAS · charging",
   },
   "medical-devices": {
     src: "/assets/industries/app-medical.jpg",
-    alt: "Typical medical applications — monitoring, infusion, imaging, and surgical interconnects",
+    alt: "Typical medical applications: monitoring, infusion, imaging, and surgical interconnects",
     caption: "Medical device applications",
     focus: "Monitoring · infusion · imaging · surgical",
   },
   aerospace: {
     src: "/assets/industries/app-aerospace.jpg",
-    alt: "Typical aerospace applications — avionics, flight controls, and airframe harnesses",
+    alt: "Typical aerospace applications: avionics, flight controls, and airframe harnesses",
     caption: "Aerospace applications",
     focus: "Avionics · flight controls · airframe",
   },
   robotics: {
     src: "/assets/industries/app-robotics.jpg",
-    alt: "Typical robotics applications — dress packs, EOAT, and continuous-flex interconnects",
+    alt: "Typical robotics applications: dress packs, EOAT, and continuous-flex interconnects",
     caption: "Robotics applications",
     focus: "Dress pack · EOAT · continuous flex",
   },
   "industrial-equipment": {
     src: "/assets/industries/app-industrial.jpg",
-    alt: "Typical industrial equipment applications — machine, conveyor, and control interconnects",
+    alt: "Typical industrial equipment applications: machine, conveyor, and control interconnects",
     caption: "Industrial applications",
     focus: "Machines · conveyors · control cabinets",
   },
   "ev-battery-systems": {
     src: "/assets/industries/app-ev.jpg",
-    alt: "Typical EV and battery applications — HV power, BMS sense, and charging interconnects",
+    alt: "Typical EV and battery applications: HV power, BMS sense, and charging interconnects",
     caption: "EV & battery applications",
     focus: "HV power · BMS · charging",
+  },
+  "agricultural-equipment": {
+    src: "/assets/industries/app-agricultural.jpg",
+    alt: "M12 A-coded controller harness for agricultural equipment",
+    caption: "Ag controller interconnects",
+    focus: "M12 sealed · controller · implement",
+  },
+  "power-panel": {
+    src: "/assets/industries/app-power-panel.jpg",
+    alt: "Control panel interior with organized power and signal wiring",
+    caption: "Panel wiring applications",
+    focus: "Breakers · trunking · labeled terminations",
+  },
+};
+
+/**
+ * In-application / installed-context photos. Used on industry pages so the
+ * explainer and visual band do not repeat the hero product shot.
+ */
+export const industryContextImages: Record<string, IndustryImage> = {
+  automotive: {
+    src: "/assets/industries/ctx-automotive.jpg",
+    alt: "Automotive harness installed in vehicle application context",
+    caption: "Installed vehicle interconnect",
+    focus: "Chassis · sealed · production-ready",
+  },
+  "medical-devices": {
+    src: "/assets/industries/ctx-medical.jpg",
+    alt: "Medical cable assembly shown with clinical equipment context",
+    caption: "At the device interface",
+    focus: "Clean build · patient-side · traceable",
+  },
+  aerospace: {
+    src: "/assets/industries/ctx-aerospace.jpg",
+    alt: "Aircraft cutaway highlighting airframe and avionics wiring paths",
+    caption: "Airframe wiring paths",
+    focus: "Avionics · wing · flight systems",
+  },
+  robotics: {
+    src: "/assets/industries/ctx-robotics.jpg",
+    alt: "Industrial robot arm with external dress-pack cable routing",
+    caption: "Dress pack on the arm",
+    focus: "Flex · torsion · EOAT feed",
+  },
+  "industrial-equipment": {
+    src: "/assets/industries/ctx-industrial.jpg",
+    alt: "Industrial machine interconnect shown in equipment application",
+    caption: "On the machine",
+    focus: "Oil · vibration · sealed I/O",
+  },
+  "ev-battery-systems": {
+    src: "/assets/industries/ctx-ev.jpg",
+    alt: "EV charging and battery interconnect in application context",
+    caption: "Pack-to-vehicle path",
+    focus: "HV · BMS · thermal",
+  },
+  "agricultural-equipment": {
+    src: "/assets/industries/ctx-agricultural.jpg",
+    alt: "Open agricultural machine panel showing installed harness and ECU",
+    caption: "Installed on the implement",
+    focus: "Field duty · sealed · service access",
+  },
+  "power-panel": {
+    src: "/assets/industries/ctx-power-panel.jpg",
+    alt: "Power distribution panel with labeled breakers and trunked wiring",
+    caption: "Inside the enclosure",
+    focus: "High-current · labeled · serviceable",
   },
 };
 
@@ -307,6 +374,12 @@ export function getIndustryApplicationImage(
   slug: string,
 ): IndustryImage | undefined {
   return industryApplicationImages[slug];
+}
+
+export function getIndustryContextImage(
+  slug: string,
+): IndustryImage | undefined {
+  return industryContextImages[slug];
 }
 
 export function getIndustryExplainer(

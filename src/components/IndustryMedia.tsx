@@ -4,6 +4,7 @@ import { ArrowRight, Zap } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import {
   getIndustryApplicationImage,
+  getIndustryContextImage,
   getIndustryExplainer,
   getIndustryImage,
   industryShortLabels,
@@ -91,8 +92,11 @@ type ExplainerProps = {
 export function IndustryExplainer({ slug }: ExplainerProps) {
   const explainer = getIndustryExplainer(slug);
   const label = industryShortLabels[slug] ?? "Industry";
+  // Prefer installed-context shot so this section does not repeat the hero.
   const image =
-    getIndustryApplicationImage(slug) ?? getIndustryImage(slug);
+    getIndustryContextImage(slug) ??
+    getIndustryApplicationImage(slug) ??
+    getIndustryImage(slug);
   if (!explainer) return null;
 
   return (
@@ -156,7 +160,7 @@ export function IndustryExplainer({ slug }: ExplainerProps) {
             <li className="mt-auto rounded-lg border border-dashed border-border-strong/80 bg-background/50 px-5 py-4">
               <p className="text-sm leading-relaxed text-muted-foreground">
                 VezeWire builds the cables and harnesses that make this path
-                production-ready — with testing and documentation for OEM programs.
+                production-ready, with testing and documentation for OEM programs.
               </p>
             </li>
           </ol>
@@ -179,7 +183,9 @@ export function IndustryVisualBand({
 }: BandProps) {
   const image = getIndustryImage(slug);
   const detailImage =
-    getIndustryApplicationImage(slug) ?? getIndustryImage(slug);
+    getIndustryContextImage(slug) ??
+    getIndustryApplicationImage(slug) ??
+    undefined;
   if (!image) return null;
 
   return (
@@ -234,7 +240,7 @@ type ApplicationsProps = {
   applications: string[];
 };
 
-/** Typical Applications — diagram image when available; text list only as fallback. */
+/** Typical Applications: diagram image when available; text list only as fallback. */
 export function IndustryApplicationsSection({
   slug,
   applications,

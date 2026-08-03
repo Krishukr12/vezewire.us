@@ -127,13 +127,15 @@ export function CapabilityVisualBand({
 }: BandProps) {
   const image = getCapabilityImage(slug);
   if (!image) return null;
+  const bandSrc = image.bandSrc ?? image.src;
+  const bandAlt = image.bandAlt ?? image.alt;
 
   return (
     <section className="relative overflow-hidden border-y border-border">
       <div className="relative min-h-[240px] w-full sm:min-h-[300px] lg:min-h-[340px]">
         <Image
-          src={image.src}
-          alt={image.alt}
+          src={bandSrc}
+          alt={bandAlt}
           fill
           sizes="100vw"
           className="cap-page-photo object-cover object-center"

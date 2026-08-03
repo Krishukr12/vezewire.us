@@ -92,7 +92,7 @@ export default async function CapabilityDetailPage({ params }: Props) {
       <Reveal>
         <CapabilityVisualBand
           slug={cap.slug}
-          title={`${cap.name} — engineered, assembled, and verified under one roof.`}
+          title={`${cap.name}: engineered, assembled, and verified under one roof.`}
         />
       </Reveal>
 

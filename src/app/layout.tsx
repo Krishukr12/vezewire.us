@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "VezeWire USA — Precision Cable Assembly & Wire Harness Manufacturing for OEMs",
+    default: "VezeWire USA | Precision Cable Assembly & Wire Harness Manufacturing for OEMs",
     template: "%s | VezeWire USA",
   },
   description: site.description,
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: "VezeWire USA",
     type: "website",
-    title: "VezeWire USA — Precision Cable Assembly Manufacturing for OEMs",
+    title: "VezeWire USA | Precision Cable Assembly Manufacturing for OEMs",
     description: site.description,
   },
 };

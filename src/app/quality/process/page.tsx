@@ -9,12 +9,12 @@ export const metadata: Metadata = {
 };
 
 const process = [
-  "Consultation — discuss specifications and requirements",
-  "Design review — engineering validation and DFM feedback",
-  "Prototyping — rapid prototype development and testing",
-  "Production — scalable manufacturing with quality control",
-  "Testing — comprehensive validation and certification",
-  "Delivery — on-time shipping with full documentation",
+  "Consultation: discuss specifications and requirements",
+  "Design review: engineering validation and DFM feedback",
+  "Prototyping: rapid prototype development and testing",
+  "Production: scalable manufacturing with quality control",
+  "Testing: comprehensive validation and certification",
+  "Delivery: on-time shipping with full documentation",
 ];
 
 export default function ProcessPage() {

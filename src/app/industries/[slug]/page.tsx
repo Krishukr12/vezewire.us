@@ -81,7 +81,7 @@ export default async function IndustryDetailPage({ params }: Props) {
       <Reveal>
         <IndustryVisualBand
           slug={ind.slug}
-          title={`${ind.name} interconnects — mapped from power trunks to end devices.`}
+          title={`${ind.name} interconnects, mapped from power trunks to end devices.`}
         />
       </Reveal>
 
