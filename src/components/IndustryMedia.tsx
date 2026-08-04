@@ -259,13 +259,13 @@ export function IndustryApplicationsSection({
         {image ? (
           <Reveal delay={40}>
             <div className="overflow-hidden rounded-lg border border-border-strong bg-[#0a0a0a] shadow-2xl">
-              <div className="relative aspect-[16/10] w-full sm:aspect-[2/1]">
+              <div className="relative aspect-video w-full">
                 <Image
                   src={image.src}
                   alt={image.alt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 1100px"
-                  className="object-contain object-center"
+                  className="object-cover object-center"
                 />
               </div>
             </div>

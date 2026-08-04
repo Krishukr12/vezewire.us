@@ -299,15 +299,15 @@ export const industryApplicationImages: Record<string, IndustryImage> = {
   },
   "agricultural-equipment": {
     src: "/assets/industries/app-agricultural.jpg",
-    alt: "M12 A-coded controller harness for agricultural equipment",
-    caption: "Ag controller interconnects",
-    focus: "M12 sealed · controller · implement",
+    alt: "Typical agricultural applications: tractor, implement, and controller harnesses",
+    caption: "Agricultural applications",
+    focus: "Tractor · implement · sealed controllers",
   },
   "power-panel": {
     src: "/assets/industries/app-power-panel.jpg",
-    alt: "Control panel interior with organized power and signal wiring",
-    caption: "Panel wiring applications",
-    focus: "Breakers · trunking · labeled terminations",
+    alt: "Typical control panel applications: power distribution, PLC, and field wiring",
+    caption: "Control panel applications",
+    focus: "Power · control · labeled terminations",
   },
 };
 

@@ -176,7 +176,10 @@ export default function HomePage() {
               "100% Continuity Testing",
               "Manual Dimension & Visual Inspection",
             ].map((item) => (
-              <span key={item} className="max-w-full text-center sm:whitespace-nowrap">
+              <span
+                key={item}
+                className="max-w-full text-center sm:whitespace-nowrap"
+              >
                 {item}
               </span>
             ))}
