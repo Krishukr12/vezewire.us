@@ -24,8 +24,10 @@ export const metadata: Metadata = {
     "Mission-critical cable systems for aerospace and defense applications. High-reliability assemblies with AS9100 alignment and full material traceability.",
 };
 
-const overview =
-  "High-reliability cable assemblies engineered for aerospace applications requiring exceptional performance, rigorous testing, and compliance with military and aerospace specifications.";
+const overviewParagraphs = [
+  "Precision-engineered aerospace cable assemblies and wire harness systems for commercial aviation, military platforms, space programs, and advanced defense technologies. Designed for mission-critical performance, our solutions meet demanding aerospace specifications while ensuring long-term reliability, signal integrity, and environmental resistance.",
+  "Leveraging advanced manufacturing capabilities and stringent quality assurance processes, we deliver custom cable assembly solutions for avionics, radar systems, communication equipment, flight controls, satellites, and unmanned systems. Every assembly undergoes rigorous inspection and testing to ensure compliance with aerospace and defense industry requirements.",
+];
 
 const technicalRequirements = [
   { label: "Temperature Range", value: "-65°C to +200°C" },
@@ -46,7 +48,7 @@ const challenges = [
   "Vibration, shock, and mechanical stress resistance",
   "Weight optimization for aircraft applications",
   "EMI/RFI shielding for avionics systems",
-  "AS9100 and military specification compliance",
+  "Military specification compliance",
 ];
 
 const solutions = [
@@ -55,7 +57,6 @@ const solutions = [
   "Environmental sealing for extreme conditions",
   "EMI/RFI shielding and grounding solutions",
   "Precision crimping per AS50881",
-  "AS9100 quality management alignment",
   "100% continuity testing and manual dimension and visual inspection",
   "Complete material certification and traceability",
 ];
@@ -96,8 +97,8 @@ export default function AerospaceIndustryPage() {
     <>
       <IndustryServiceHero
         slug="aerospace"
-        title="Aerospace Cable Assembly Manufacturing"
-        description="Mission-critical cable systems for aerospace and defense applications"
+        title="Aerospace & Defense Cable Assembly Manufacturing"
+        description="High-reliability aerospace cable assemblies and wire harness solutions engineered for avionics, defense systems, satellites, UAVs, and mission-critical aerospace applications."
       />
 
       <section className="container-tight grid gap-12 py-24 lg:grid-cols-12">
@@ -106,7 +107,11 @@ export default function AerospaceIndustryPage() {
             <h2 className="font-display mb-5 text-3xl font-bold tracking-tight md:text-4xl">
               Industry Overview
             </h2>
-            <p className="leading-relaxed text-muted-foreground">{overview}</p>
+            <div className="space-y-4 leading-relaxed text-muted-foreground">
+              {overviewParagraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+              ))}
+            </div>
           </Reveal>
 
           <Reveal delay={80}>
