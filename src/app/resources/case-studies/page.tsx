@@ -18,7 +18,7 @@ export default function CaseStudiesPage() {
           </Link>
         }
         title="Programs we've shipped."
-        description="Real programs across medical, industrial, and EV — with measurable outcomes."
+        description="Real programs across medical, industrial, and EV, with measurable outcomes."
       />
 
       <section className="container-tight space-y-8 py-24">

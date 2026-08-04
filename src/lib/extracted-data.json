@@ -12,7 +12,7 @@
         "High-reliability builds",
         "100% continuity testing"
       ],
-      "overview": "We build custom cable assemblies to your drawings — single conductor through complex multi-conductor, shielded, jacketed, and overmolded. Every assembly is continuity tested, visually inspected, and shipped with documentation.",
+      "overview": "We build custom cable assemblies to your drawings: single conductor through complex multi-conductor, shielded, jacketed, and overmolded. Every assembly is continuity tested, visually inspected, and shipped with documentation.",
       "applications": [
         "Medical device interconnects",
         "Industrial control cabling",
@@ -153,7 +153,7 @@
     {
       "slug": "low-volume-manufacturing",
       "name": "Low Volume Manufacturing",
-      "short": "Low-volume cable assembly manufacturing services for OEMs requiring prototype, pilot, and specialized production runs without high-volume commitments.",
+      "short": "Complete box build solutions with cable integration, wiring, assembly, and testing.",
       "title": "Low Volume Cable Manufacturing | VezeWire USA",
       "description": "Low-volume cable assembly manufacturing services for OEMs requiring prototype, pilot, and specialized production runs without high-volume commitments. Cost-effective low-volume manufacturing with full quality systems and traceability.",
       "hero": "Low-volume cable assembly manufacturing services for OEMs requiring prototype, pilot, and specialized production runs without high-volume commitments.",
@@ -162,7 +162,7 @@
         "Cost-effective",
         "Quality focused"
       ],
-      "overview": "Low-volume production for pilot runs, pre-production batches, and specialty equipment. Same disciplined process as high-volume — without the high-volume MOQ.",
+      "overview": "Low-volume production for pilot runs, pre-production batches, and specialty equipment. Same disciplined process as high-volume, without the high-volume MOQ.",
       "applications": [
         "Pilot production runs",
         "Pre-production verification batches",
@@ -203,7 +203,7 @@
     {
       "slug": "box-build-assembly",
       "name": "Box Build Assembly",
-      "short": "Complete box build assembly services including electromechanical integration, cable assemblies, wire harness installation, testing, and final system assembly for OEMs across the United States.",
+      "short": "Prototype and low-volume cable assembly for pilot runs and specialized OEM production.",
       "title": "Box Build Assembly Services | VezeWire USA",
       "description": "Complete box build assembly services including electromechanical integration, cable assemblies, wire harness installation, testing, and final system assembly for OEMs across the United States.",
       "hero": "Complete box build assembly services including electromechanical integration, cable assemblies, wire harness installation, testing, and final system assembly for OEMs across the United States.",

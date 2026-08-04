@@ -21,22 +21,22 @@ const stepMeta = [
   {
     tag: "First article",
     src: "/assets/workflow/wf-prototyping.jpg",
-    alt: "Prototype cable assembly with crimped pins and connectors on the workbench",
+    alt: "Technician building a prototype wire harness on a form board",
   },
   {
     tag: "Scale build",
     src: "/assets/workflow/wf-production.jpg",
-    alt: "Technician building a multi-branch wire harness on a form board",
+    alt: "Production floor assembly of multi-branch wire harnesses",
   },
   {
     tag: "Validation",
     src: "/assets/workflow/wf-testing.jpg",
-    alt: "Electrical testing of panel wiring with a multimeter",
+    alt: "Electrical continuity and quality testing of finished assemblies",
   },
   {
     tag: "Ship ready",
     src: "/assets/workflow/wf-delivery.jpg",
-    alt: "Finished wire harnesses tagged and ready for shipment",
+    alt: "Finished wire harnesses tagged, packed, and ready for shipment",
   },
 ] as const;
 

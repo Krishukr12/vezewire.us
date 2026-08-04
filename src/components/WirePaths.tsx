@@ -3,7 +3,7 @@ type WirePathsProps = {
   variant?: "hero" | "section" | "dense";
 };
 
-/** Decorative animated cable paths — brand atmosphere, not UI chrome. */
+/** Decorative animated cable paths: brand atmosphere, not UI chrome. */
 export function WirePaths({ className = "", variant = "hero" }: WirePathsProps) {
   const opacity = variant === "dense" ? 0.55 : variant === "section" ? 0.35 : 0.45;
   const uid = variant;

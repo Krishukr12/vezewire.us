@@ -110,7 +110,7 @@ const faqs = [
   {
     question: "Can you handle both prototype and production?",
     answer:
-      "Yes. We support the full product lifecycle — from first-article prototypes through pilot runs and steady production volumes.",
+      "Yes. We support the full product lifecycle, from first-article prototypes through pilot runs and steady production volumes.",
   },
 ];
 
@@ -164,7 +164,7 @@ export default function CustomCableAssemblyPage() {
       <Reveal>
         <CapabilityVisualBand
           slug="custom-cable-assembly"
-          title="Cut, strip, terminate, and verify — every assembly built to drawing."
+          title="Cut, strip, terminate, and verify. Every assembly built to drawing."
         />
       </Reveal>
 

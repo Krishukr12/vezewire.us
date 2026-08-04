@@ -143,7 +143,7 @@ export default function PrototypeCableAssemblyPage() {
       <Reveal>
         <CapabilityVisualBand
           slug="prototype-manufacturing"
-          title="First articles in days — iterate with engineering, not guesswork."
+          title="First articles in days. Iterate with engineering, not guesswork."
         />
       </Reveal>
 

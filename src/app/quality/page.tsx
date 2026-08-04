@@ -36,7 +36,7 @@ export default function QualityPage() {
       <PageHero
         eyebrow="Quality"
         title="Quality you can audit."
-        description="Every assembly runs the same disciplined manufacturing and quality process — documented, traceable, and built to the standard your program requires."
+        description="Every assembly runs the same disciplined manufacturing and quality process: documented, traceable, and built to the standard your program requires."
       />
 
       <section className="container-tight py-24">

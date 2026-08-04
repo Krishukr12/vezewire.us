@@ -141,7 +141,7 @@ export default function BoxBuildAssemblyPage() {
       <Reveal>
         <CapabilityVisualBand
           slug="box-build-assembly"
-          title="Harness, electronics, and enclosure — integrated and system-tested."
+          title="Harness, electronics, and enclosure: integrated and system-tested."
         />
       </Reveal>
 

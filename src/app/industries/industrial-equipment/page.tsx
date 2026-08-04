@@ -29,13 +29,6 @@ const overviewParagraphs = [
   "With expertise in industrial cable manufacturing, overmolded cable assemblies, power distribution cables, and signal transmission solutions, we help OEMs and equipment manufacturers achieve reliable performance, reduced downtime, and long-term operational efficiency.",
 ];
 
-const technicalRequirements = [
-  { label: "Temperature Range", value: "-40°C to +105°C" },
-  { label: "Current Rating", value: "Up to 600A" },
-  { label: "Environmental", value: "Oil, chemical, UV resistant" },
-  { label: "Sealing", value: "IP67/IP68 available" },
-];
-
 const relatedServices = [
   { label: "Custom Cable Assembly", href: "/capabilities/custom-cable-assembly" },
   { label: "Wire Harness Assembly", href: "/capabilities/wire-harness-assembly" },
@@ -60,30 +53,6 @@ const solutions = [
   "Armored and mechanically protected designs",
   "Weatherproof and IP67/IP68 sealing",
   "Custom length and configuration options",
-];
-
-const whyChooseUs = [
-  "Custom industrial cable assembly manufacturing",
-  "High-current power cable solutions",
-  "Industrial automation and PLC connectivity",
-  "Control panel and machine wiring harnesses",
-  "Ruggedized cables for harsh environments",
-  "IP-rated connectors and sealed assemblies",
-  "Low-volume to high-volume production support",
-  "Comprehensive testing and quality assurance",
-];
-
-const targetApplications = [
-  "Industrial Automation Systems",
-  "CNC Machines",
-  "Material Handling Equipment",
-  "Packaging Machinery",
-  "Process Control Equipment",
-  "Factory Automation Systems",
-  "Power Distribution Units",
-  "Heavy Industrial Machinery",
-  "Conveyor Systems",
-  "Industrial Robotics",
 ];
 
 const applications = [
@@ -138,48 +107,6 @@ export default function IndustrialEquipmentIndustryPage() {
               {overviewParagraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 48)}>{paragraph}</p>
               ))}
-            </div>
-            <h3 className="font-display mt-10 mb-5 text-xl font-semibold tracking-tight md:text-2xl">
-              Why Industrial Equipment Manufacturers Choose Us
-            </h3>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {whyChooseUs.map((item) => (
-                <li
-                  key={item}
-                  className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
-                >
-                  <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <h3 className="font-display mt-10 mb-5 text-xl font-semibold tracking-tight md:text-2xl">
-              Target Applications
-            </h3>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {targetApplications.map((item) => (
-                <li
-                  key={item}
-                  className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
-                >
-                  <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <div className="surface-card p-7">
-              <h3 className="font-display mb-5 text-lg font-semibold">Technical Requirements</h3>
-              <dl className="grid gap-4 sm:grid-cols-2">
-                {technicalRequirements.map((spec) => (
-                  <div key={spec.label}>
-                    <dt className="label-mono mb-1 text-[0.65rem]!">{spec.label}</dt>
-                    <dd className="font-display font-semibold">{spec.value}</dd>
-                  </div>
-                ))}
-              </dl>
             </div>
           </Reveal>
         </div>

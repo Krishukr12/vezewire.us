@@ -117,7 +117,7 @@ export const faqs = [
   {
     question: "What is the minimum order quantity?",
     answer:
-      "We support low-volume manufacturing from prototype quantities (1–10 units) all the way to high-volume production runs of 10,000+ units. There is no fixed MOQ — we quote on the value you need.",
+      "We support low-volume manufacturing from prototype quantities (1–10 units) all the way to high-volume production runs of 10,000+ units. There is no fixed MOQ. We quote on the value you need.",
   },
   {
     question: "Do you provide engineering support?",
@@ -128,12 +128,12 @@ export const faqs = [
   {
     question: "Can you support prototype-to-production scaling?",
     answer:
-      "Yes. We routinely take programs from first-article prototypes through pilot runs and into steady production — same drawings, same test fixtures, same quality system.",
+      "Yes. We routinely take programs from first-article prototypes through pilot runs and into steady production, with the same drawings, same test fixtures, and same quality system.",
   },
   {
     question: "Do you handle box-build and electromechanical assembly?",
     answer:
-      "Yes. Our box-build service covers enclosure stuffing, harness integration, and mechanical assembly — turnkey units ready to ship.",
+      "Yes. Our box-build service covers enclosure stuffing, harness integration, and mechanical assembly, delivering turnkey units ready to ship.",
   },
   {
     question: "How do I send an RFQ?",
@@ -145,7 +145,7 @@ export const faqs = [
 export const caseStudies = [
   {
     slug: "medical-imaging-assembly",
-    title: "Medical Imaging Cable Assembly — 500 Units / Quarter",
+    title: "Medical Imaging Cable Assembly: 500 Units / Quarter",
     industry: "Medical Devices",
     summary:
       "Redesigned and scaled a patient-side imaging cable assembly from a low-yield supplier to a stable 500-unit-per-quarter program with full traceability.",
@@ -169,7 +169,7 @@ export const caseStudies = [
   },
   {
     slug: "industrial-automation-harness",
-    title: "Industrial Automation Harness Kit — 12 SKUs",
+    title: "Industrial Automation Harness Kit: 12 SKUs",
     industry: "Industrial Equipment",
     summary:
       "Consolidated 12 panel-harness SKUs into a kitted program that ships labeled, bagged, and ready to drop into the customer's panel-shop workflow.",
@@ -192,7 +192,7 @@ export const caseStudies = [
   },
   {
     slug: "ev-prototype-development",
-    title: "EV Prototype Development — 14-Day Turnaround",
+    title: "EV Prototype Development: 14-Day Turnaround",
     industry: "EV & Battery Systems",
     summary:
       "Built the full HV interconnect prototype set for an EV startup's first integration vehicle in 14 days, including DFM feedback that caught two routing conflicts.",
@@ -234,7 +234,7 @@ export const facilitySections = [
   {
     title: "Engineering Team",
     description:
-      "DFM engineers, process engineers, and QA — embedded with the production floor.",
+      "DFM engineers, process engineers, and QA, embedded with the production floor.",
   },
   {
     title: "Quality Inspection",

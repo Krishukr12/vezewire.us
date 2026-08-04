@@ -565,7 +565,7 @@ export function HarnessCrossSection({ className = "" }: { className?: string }) 
   );
 }
 
-/** Company footprint — US office + India plant for “Why Choose VezeWire”. */
+/** Company footprint: US office + India plant for “Why Choose VezeWire”. */
 export function CompanyFootprint({ className = "" }: { className?: string }) {
   return (
     <div className={`company-footprint relative overflow-hidden rounded-lg border border-border-strong bg-surface ${className}`}>

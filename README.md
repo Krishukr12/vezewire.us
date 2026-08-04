@@ -1,6 +1,6 @@
 # VezeWire USA
 
-Next.js clone of [VezeWire USA](https://usa-sparkle-web.lovable.app/) — precision cable assembly and wire harness manufacturing for OEMs.
+Next.js clone of [VezeWire USA](https://usa-sparkle-web.lovable.app/): precision cable assembly and wire harness manufacturing for OEMs.
 
 ## Stack
 
@@ -20,7 +20,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Pages
 
-- `/` — Homepage
+- `/` - Homepage
 - `/about`, `/contact`, `/rfq`, `/facility`
 - `/capabilities` + 6 capability detail pages
 - `/industries` + 6 industry detail pages

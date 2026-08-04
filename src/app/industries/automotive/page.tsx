@@ -97,7 +97,7 @@ export default function AutomotiveIndustryPage() {
       <IndustryServiceHero
         slug="automotive"
         title="Automotive Cable Assembly Solutions"
-        description="High-reliability wire harnesses for automotive and EV applications"
+        description="High-Reliability wire harnesses and cable harnesses for automotive and EV applications."
       />
 
       <section className="container-tight grid gap-12 py-24 lg:grid-cols-12">

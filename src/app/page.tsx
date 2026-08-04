@@ -176,7 +176,10 @@ export default function HomePage() {
               "100% Continuity Testing",
               "Manual Dimension & Visual Inspection",
             ].map((item) => (
-              <span key={item} className="max-w-full text-center sm:whitespace-nowrap">
+              <span
+                key={item}
+                className="max-w-full text-center sm:whitespace-nowrap"
+              >
                 {item}
               </span>
             ))}
@@ -189,7 +192,7 @@ export default function HomePage() {
           <SectionHeader
             eyebrow="Manufacturing Capabilities"
             title="Engineering-Grade Cable Assembly Services"
-            description="Watch how each capability moves from drawing to tested assembly — pick a service or let the story cycle through."
+            description="Watch how each capability moves from drawing to tested assembly. Pick a service or let the story cycle through."
             centered
           />
         </Reveal>
@@ -205,7 +208,7 @@ export default function HomePage() {
             <SectionHeader
               eyebrow="Industry Expertise"
               title="Trusted by Leading Industries"
-              description="Pick a sector to see the assemblies we build for it — and where they typically go."
+              description="Pick a sector to see the assemblies we build for it, and where they typically go."
               centered
             />
           </Reveal>
@@ -327,24 +330,58 @@ export default function HomePage() {
           </div>
         </Reveal>
         <Reveal delay={80}>
-          <div className="surface-card relative self-start overflow-hidden p-7 lg:p-9">
-            <div
-              className="pointer-events-none absolute inset-0 opacity-25"
-              aria-hidden
-            >
-              <CableRibbon className="h-full w-full" tone="muted" />
+          <div className="flex flex-col gap-6">
+            <div className="surface-card relative self-start overflow-hidden p-7 lg:p-9">
+              <div
+                className="pointer-events-none absolute inset-0 opacity-25"
+                aria-hidden
+              >
+                <CableRibbon className="h-full w-full" tone="muted" />
+              </div>
+              <h3 className="font-display relative mb-5 text-2xl font-bold">
+                Quality Testing Procedures
+              </h3>
+              <ul className="relative space-y-3">
+                {testingProcedures.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                    <span className="text-sm">{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <h3 className="font-display relative mb-5 text-2xl font-bold">
-              Quality Testing Procedures
-            </h3>
-            <ul className="relative space-y-3">
-              {testingProcedures.map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                  <span className="text-sm">{item}</span>
-                </li>
+
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                {
+                  src: "/assets/certifications/iso-13485.svg",
+                  alt: "ISO 13485:2016 Certified Company",
+                  label: "ISO 13485:2016",
+                },
+                {
+                  src: "/assets/certifications/iso-9001.svg",
+                  alt: "ISO 9001:2015 Certified Company",
+                  label: "ISO 9001:2015",
+                },
+              ].map((cert) => (
+                <div
+                  key={cert.label}
+                  className="surface-card flex flex-col items-center justify-center gap-3 overflow-hidden p-4"
+                >
+                  <div className="relative flex aspect-[16/10] w-full items-center justify-center rounded-md bg-white p-4">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={cert.src}
+                      alt={cert.alt}
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </div>
+                  <p className="label-mono text-center !text-[0.65rem]">
+                    {cert.label}
+                  </p>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </Reveal>
       </section>
@@ -372,7 +409,7 @@ export default function HomePage() {
             </h2>
             <p className="text-lg text-muted-foreground">
               Form-board assembly stations, automated crimp cells, dedicated
-              test benches, and a quality lab — the production floor that ships
+              test benches, and a quality lab. The production floor that ships
               your program.
             </p>
             <Link href="/facility" className="btn-ghost mt-2">
