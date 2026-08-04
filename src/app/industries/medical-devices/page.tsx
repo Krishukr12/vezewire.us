@@ -24,8 +24,10 @@ export const metadata: Metadata = {
     "Compliant cable assemblies for medical equipment and diagnostic devices. Biocompatible materials, ISO 13485:2016 certified manufacturing, and full traceability.",
 };
 
-const overview =
-  "Precision cable assemblies and wire harnesses manufactured for medical device OEMs and diagnostic equipment suppliers. Built with biocompatible materials, regulatory alignment, and the documentation programs require for FDA submissions and clinical use.";
+const overviewParagraphs = [
+  "Supporting medical innovation through precision-engineered cable assemblies and wire harness solutions for diagnostic, therapeutic, surgical, and patient care equipment.",
+  "From prototype development to full-scale production, we deliver medical-grade interconnect solutions built for reliability, biocompatibility, regulatory compliance, and long-term performance in demanding healthcare environments.",
+];
 
 const technicalRequirements = [
   { label: "Regulatory", value: "FDA, ISO 13485, IEC 60601" },
@@ -98,8 +100,8 @@ export default function MedicalDevicesIndustryPage() {
     <>
       <IndustryServiceHero
         slug="medical-devices"
-        title="Medical Device Cable Assembly Manufacturing"
-        description="Compliant cable assemblies for medical equipment and diagnostic devices"
+        title="Medical Device Cable Assembly & Wire Harness Manufacturing for Healthcare OEMs"
+        description="ISO 13485-certified cable assembly solutions for diagnostic equipment, patient monitoring systems, surgical devices, imaging systems, and advanced healthcare technologies."
       />
 
       <section className="container-tight grid gap-12 py-24 lg:grid-cols-12">
@@ -108,7 +110,11 @@ export default function MedicalDevicesIndustryPage() {
             <h2 className="font-display mb-5 text-3xl font-bold tracking-tight md:text-4xl">
               Industry Overview
             </h2>
-            <p className="leading-relaxed text-muted-foreground">{overview}</p>
+            <div className="space-y-4 leading-relaxed text-muted-foreground">
+              {overviewParagraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+              ))}
+            </div>
           </Reveal>
 
           <Reveal delay={80}>
