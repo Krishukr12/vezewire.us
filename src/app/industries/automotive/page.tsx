@@ -24,8 +24,10 @@ export const metadata: Metadata = {
     "High-reliability wire harnesses for automotive and EV applications. Custom cable assemblies for OEMs, Tier 1 suppliers, and electric vehicle manufacturers.",
 };
 
-const overview =
-  "Custom cable assemblies and wire harnesses engineered for automotive OEMs, Tier 1 suppliers, and electric vehicle manufacturers. Meeting the demanding requirements of modern vehicle electrical systems.";
+const overviewParagraphs = [
+  "Custom wire harnesses and cable assembly solutions engineered for automotive OEMs, Tier 1 suppliers, electric vehicle (EV) manufacturers, and advanced mobility platforms. Designed to meet the demanding performance, durability, and reliability requirements of modern vehicle electrical and electronic systems.",
+  "VezeWire delivers precision-engineered automotive cable assemblies and wire harnesses for power distribution, battery management systems, infotainment, sensors, lighting, ADAS, and vehicle control applications. Our manufacturing processes are built to support high-performance automotive environments with rigorous quality control, traceability, and testing standards.",
+];
 
 const technicalRequirements = [
   { label: "Temperature Range", value: "-40°C to +125°C" },
@@ -106,7 +108,11 @@ export default function AutomotiveIndustryPage() {
             <h2 className="font-display mb-5 text-3xl font-bold tracking-tight md:text-4xl">
               Industry Overview
             </h2>
-            <p className="leading-relaxed text-muted-foreground">{overview}</p>
+            <div className="space-y-4 leading-relaxed text-muted-foreground">
+              {overviewParagraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+              ))}
+            </div>
           </Reveal>
 
           <Reveal delay={80}>
