@@ -10,8 +10,10 @@ import {
   CapabilityServiceHero,
   CapabilityVisualBand,
 } from "@/components/CapabilityMedia";
+import { ManufacturingImageSlider } from "@/components/ManufacturingImageSlider";
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
+import { boxBuildGallery } from "@/lib/box-build-gallery";
 import { capabilities } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -164,6 +166,14 @@ export default function BoxBuildAssemblyPage() {
           </div>
         </div>
       </section>
+
+      <Reveal>
+        <ManufacturingImageSlider
+          slides={boxBuildGallery}
+          title="Box builds from our production floor"
+          description="Electromechanical integrations and panel assemblies for EV charging and power distribution — autoplaying, or step through at your pace."
+        />
+      </Reveal>
 
       <section className="container-tight py-24">
         <Reveal>

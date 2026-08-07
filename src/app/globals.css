@@ -393,6 +393,35 @@
     }
   }
 
+  /* -- Manufacturing image slider -- */
+  @keyframes mfg-slider-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mfg-slider-image {
+      animation: cap-image-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .mfg-slider-progress {
+      animation: mfg-slider-progress 4.8s linear both;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mfg-slider-image,
+    .mfg-slider-progress {
+      animation: none !important;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   /* -- Industries showcase -- */
   @keyframes industry-image-in {
     from {

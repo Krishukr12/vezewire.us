@@ -48,6 +48,20 @@ const shortNames: Record<string, string> = {
   "box-build-assembly": "Box Build",
 };
 
+/** Home showcase overrides — keep capability detail pages on their own assets. */
+const homeShowcaseImages: Partial<
+  Record<string, { src: string; alt: string }>
+> = {
+  "custom-cable-assembly": {
+    src: "/assets/capabilities/home-custom-cable.png",
+    alt: "Medical ECG harness cable assembly with multi-pin connectors",
+  },
+  "wire-harness-assembly": {
+    src: "/assets/capabilities/home-wire-harness.png",
+    alt: "Total industrial wire harness kit with multi-branch cables and connectors for cleaning machines",
+  },
+};
+
 type CapabilitiesShowcaseProps = {
   capabilities: Capability[];
 };
@@ -65,7 +79,10 @@ export function CapabilitiesShowcase({
   const chipRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const current = capabilities[active] ?? capabilities[0];
-  const image = capabilityImages[current.slug];
+  const baseImage = capabilityImages[current.slug];
+  const image = baseImage
+    ? { ...baseImage, ...homeShowcaseImages[current.slug] }
+    : homeShowcaseImages[current.slug];
   const steps = processPreview[current.slug] ?? current.process.slice(0, 4);
   const count = capabilities.length;
   const autoplayHeld = paused || !inView;

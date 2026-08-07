@@ -10,9 +10,11 @@ import {
   CapabilityServiceHero,
   CapabilityVisualBand,
 } from "@/components/CapabilityMedia";
+import { ManufacturingImageSlider } from "@/components/ManufacturingImageSlider";
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { capabilities } from "@/lib/data";
+import { wireHarnessGallery } from "@/lib/wire-harness-gallery";
 
 export const metadata: Metadata = {
   title: "Wire Harness Assembly Manufacturing | VezeWire USA",
@@ -187,6 +189,14 @@ export default function WireHarnessAssemblyPage() {
           </div>
         </div>
       </section>
+
+      <Reveal>
+        <ManufacturingImageSlider
+          slides={wireHarnessGallery}
+          title="Harness builds from our production floor"
+          description="Multi-branch and application-specific wire harness assemblies across automotive, medical, robotics, and industrial programs — autoplaying, or step through at your pace."
+        />
+      </Reveal>
 
       <section className="container-tight py-24">
         <Reveal>
