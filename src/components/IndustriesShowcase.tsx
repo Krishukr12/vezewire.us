@@ -11,6 +11,28 @@ import {
   industryShortLabels,
 } from "@/lib/industry-images";
 
+/** Home showcase overrides — keep industry detail pages on their own assets. */
+const homeShowcaseImages: Partial<
+  Record<string, { src: string; alt: string }>
+> = {
+  aerospace: {
+    src: "/assets/industries/home-aerospace.png",
+    alt: "Aerospace industry cable assemblies and harnesses",
+  },
+  automotive: {
+    src: "/assets/industries/home-automotive.png",
+    alt: "Automotive industry wire harness assemblies",
+  },
+  "medical-devices": {
+    src: "/assets/industries/home-medical.png",
+    alt: "Medical industry cable assemblies for clinical equipment",
+  },
+  robotics: {
+    src: "/assets/industries/home-robotics.png",
+    alt: "Industrial robotics cable assemblies and dress packs",
+  },
+};
+
 type IndustriesShowcaseProps = {
   industries: Industry[];
 };
@@ -26,7 +48,10 @@ export function IndustriesShowcase({ industries }: IndustriesShowcaseProps) {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const current = industries[active] ?? industries[0];
-  const image = getIndustryImage(current.slug);
+  const baseImage = getIndustryImage(current.slug);
+  const image = baseImage
+    ? { ...baseImage, ...homeShowcaseImages[current.slug] }
+    : homeShowcaseImages[current.slug];
   const explainer = getIndustryExplainer(current.slug);
   const count = industries.length;
   const autoplayHeld = paused || !inView;

@@ -19,6 +19,7 @@ import {
 import { CapabilitiesShowcase } from "@/components/CapabilitiesShowcase";
 import { IndustriesShowcase } from "@/components/IndustriesShowcase";
 import { WorkflowShowcase } from "@/components/WorkflowShowcase";
+import { FacilityVideo } from "@/components/FacilityVideo";
 import { capabilities, industries } from "@/lib/data";
 import { caseStudies, faqs, site } from "@/lib/site";
 
@@ -389,18 +390,7 @@ export default function HomePage() {
       <section className="border-y border-border bg-surface/40">
         <div className="container-tight grid items-center gap-10 py-24 lg:grid-cols-12">
           <Reveal className="relative w-full lg:col-span-6">
-            <div className="relative w-full overflow-hidden rounded-lg border border-border-strong">
-              <video
-                src="/assets/facility-masks.mp4"
-                className="aspect-[4/3] w-full object-cover"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                aria-label="Inside the VezeWire manufacturing facility"
-              />
-            </div>
+            <FacilityVideo className="aspect-[4/3] w-full object-cover" />
           </Reveal>
           <Reveal className="space-y-5 lg:col-span-6" delay={80}>
             <p className="label-mono">Inside our facility</p>

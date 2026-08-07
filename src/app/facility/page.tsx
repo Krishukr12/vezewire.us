@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { FacilityVideo } from "@/components/FacilityVideo";
 import { facilitySections } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -25,18 +26,7 @@ export default function FacilityPage() {
               get formed, crimped, tested, and packed for shipment.
             </p>
           </div>
-          <div className="relative w-full overflow-hidden rounded-lg border border-border-strong">
-            <video
-              src="/assets/facility-masks.mp4"
-              className="aspect-[21/9] w-full object-cover"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              aria-label="Inside the VezeWire manufacturing facility"
-            />
-          </div>
+          <FacilityVideo className="aspect-[21/9] w-full object-cover" />
         </div>
       </section>
 

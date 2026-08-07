@@ -10,9 +10,11 @@ import {
   CapabilityServiceHero,
   CapabilityVisualBand,
 } from "@/components/CapabilityMedia";
+import { ManufacturingImageSlider } from "@/components/ManufacturingImageSlider";
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { capabilities } from "@/lib/data";
+import { customCableGallery } from "@/lib/custom-cable-gallery";
 
 export const metadata: Metadata = {
   title: "Custom Cable Assembly Solutions | VezeWire USA",
@@ -187,6 +189,10 @@ export default function CustomCableAssemblyPage() {
           </div>
         </div>
       </section>
+
+      <Reveal>
+        <ManufacturingImageSlider slides={customCableGallery} />
+      </Reveal>
 
       <section className="container-tight py-24">
         <Reveal>

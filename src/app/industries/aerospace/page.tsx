@@ -56,6 +56,7 @@ const solutions = [
   "Lightweight, high-performance designs",
   "Environmental sealing for extreme conditions",
   "EMI/RFI shielding and grounding solutions",
+  "Maximum insulation resistance under extreme voltages",
   "Precision crimping per AS50881",
   "100% continuity testing and manual dimension and visual inspection",
   "Complete material certification and traceability",
