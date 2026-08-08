@@ -14,9 +14,11 @@ import {
   IndustryApplicationsSection,
   IndustryVisualBand,
 } from "@/components/IndustryMedia";
+import { ManufacturingImageSlider } from "@/components/ManufacturingImageSlider";
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { industries } from "@/lib/data";
+import { roboticsGallery } from "@/lib/robotics-gallery";
 
 export const metadata: Metadata = {
   title: "Robotics Cable Assembly Solutions | VezeWire USA",
@@ -201,6 +203,15 @@ export default function RoboticsIndustryPage() {
           </div>
         </div>
       </section>
+
+      <Reveal>
+        <ManufacturingImageSlider
+          slides={roboticsGallery}
+          eyebrow="Application gallery"
+          title="Robotics harnesses from our production floor"
+          description="Robot arm and AGV assemblies built for continuous-motion automation — autoplaying, or step through at your pace."
+        />
+      </Reveal>
 
       <section className="container-tight py-24">
         <Reveal>

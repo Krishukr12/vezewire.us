@@ -14,9 +14,11 @@ import {
   IndustryApplicationsSection,
   IndustryVisualBand,
 } from "@/components/IndustryMedia";
+import { ManufacturingImageSlider } from "@/components/ManufacturingImageSlider";
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { industries } from "@/lib/data";
+import { powerPanelGallery } from "@/lib/power-panel-gallery";
 
 export const metadata: Metadata = {
   title: "Power Panel Cable Assembly Solutions | VezeWire USA",
@@ -189,6 +191,15 @@ export default function PowerPanelIndustryPage() {
           </div>
         </div>
       </section>
+
+      <Reveal>
+        <ManufacturingImageSlider
+          slides={powerPanelGallery}
+          eyebrow="Application gallery"
+          title="Power panel assemblies from our production floor"
+          description="Box builds and high-voltage charging panel assemblies for distribution and control systems — autoplaying, or step through at your pace."
+        />
+      </Reveal>
 
       <section className="container-tight py-24">
         <Reveal>

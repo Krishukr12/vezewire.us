@@ -50,11 +50,15 @@ const certifications = [
     title: "ISO 13485:2016",
     description:
       "Medical devices quality management system certification covering design, manufacturing, testing, and shipping processes.",
+    src: "/assets/certifications/iso-13485.svg",
+    alt: "ISO 13485:2016 Certified Company",
   },
   {
     title: "ISO 9001:2015",
     description:
       "Quality management system certification for manufacturing processes and continuous improvement.",
+    src: "/assets/certifications/iso-9001.svg",
+    alt: "ISO 9001:2015 Certified Company",
   },
 ];
 
@@ -157,7 +161,15 @@ export default function AboutPage() {
           <div className="mx-auto grid max-w-3xl gap-4 md:grid-cols-2">
             {certifications.map((cert, index) => (
               <Reveal key={cert.title} delay={index * 80}>
-                <div className="surface-card p-7">
+                <div className="surface-card flex h-full flex-col p-7">
+                  <div className="mb-6 flex aspect-[16/10] w-full items-center justify-center rounded-md bg-white p-6">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={cert.src}
+                      alt={cert.alt}
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </div>
                   <h3 className="font-display mb-3 text-xl font-semibold">{cert.title}</h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     {cert.description}
@@ -212,9 +224,11 @@ export default function AboutPage() {
                   rel="noopener noreferrer"
                   className="block space-y-1 transition hover:text-primary"
                 >
+                  <p>{site.manufacturingFacility.street}</p>
                   <p>
                     {site.manufacturingFacility.city},{" "}
-                    {site.manufacturingFacility.region}
+                    {site.manufacturingFacility.region}{" "}
+                    {site.manufacturingFacility.postal}
                   </p>
                   <p>{site.manufacturingFacility.country}</p>
                 </a>

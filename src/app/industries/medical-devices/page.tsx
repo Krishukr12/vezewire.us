@@ -14,9 +14,11 @@ import {
   IndustryApplicationsSection,
   IndustryVisualBand,
 } from "@/components/IndustryMedia";
+import { ManufacturingImageSlider } from "@/components/ManufacturingImageSlider";
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { industries } from "@/lib/data";
+import { medicalGallery } from "@/lib/medical-gallery";
 
 export const metadata: Metadata = {
   title: "Medical Device Cable Assembly Manufacturing | VezeWire USA",
@@ -197,6 +199,15 @@ export default function MedicalDevicesIndustryPage() {
           </div>
         </div>
       </section>
+
+      <Reveal>
+        <ManufacturingImageSlider
+          slides={medicalGallery}
+          eyebrow="Application gallery"
+          title="Medical assemblies from our production floor"
+          description="Defibrillator, branch, and ECG harness builds for healthcare OEMs — autoplaying, or step through at your pace."
+        />
+      </Reveal>
 
       <section className="container-tight py-24">
         <Reveal>

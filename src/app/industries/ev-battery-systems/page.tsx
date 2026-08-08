@@ -14,8 +14,10 @@ import {
   IndustryApplicationsSection,
   IndustryVisualBand,
 } from "@/components/IndustryMedia";
+import { ManufacturingImageSlider } from "@/components/ManufacturingImageSlider";
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
+import { evBatteryGallery } from "@/lib/ev-battery-gallery";
 import { industries } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -197,6 +199,15 @@ export default function EvBatterySystemsIndustryPage() {
           </div>
         </div>
       </section>
+
+      <Reveal>
+        <ManufacturingImageSlider
+          slides={evBatteryGallery}
+          eyebrow="Application gallery"
+          title="EV & battery assemblies from our production floor"
+          description="Charging guns and high-power interconnects for buses, cars, and EV stations — autoplaying, or step through at your pace."
+        />
+      </Reveal>
 
       <section className="container-tight py-24">
         <Reveal>
