@@ -14,8 +14,10 @@ import {
   IndustryApplicationsSection,
   IndustryVisualBand,
 } from "@/components/IndustryMedia";
+import { ManufacturingImageSlider } from "@/components/ManufacturingImageSlider";
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
+import { industrialGallery } from "@/lib/industrial-gallery";
 import { industries } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -176,6 +178,15 @@ export default function IndustrialEquipmentIndustryPage() {
           </div>
         </div>
       </section>
+
+      <Reveal>
+        <ManufacturingImageSlider
+          slides={industrialGallery}
+          eyebrow="Application gallery"
+          title="Industrial harnesses from our production floor"
+          description="Cleaning equipment, communication, and machine interconnect builds for factory-floor OEMs — autoplaying, or step through at your pace."
+        />
+      </Reveal>
 
       <section className="container-tight py-24">
         <Reveal>

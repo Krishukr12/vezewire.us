@@ -14,8 +14,10 @@ import {
   IndustryApplicationsSection,
   IndustryVisualBand,
 } from "@/components/IndustryMedia";
+import { ManufacturingImageSlider } from "@/components/ManufacturingImageSlider";
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
+import { agriculturalGallery } from "@/lib/agricultural-gallery";
 import { industries } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -197,6 +199,15 @@ export default function AgriculturalEquipmentIndustryPage() {
           </div>
         </div>
       </section>
+
+      <Reveal>
+        <ManufacturingImageSlider
+          slides={agriculturalGallery}
+          eyebrow="Application gallery"
+          title="Agricultural harnesses from our production floor"
+          description="M12 controller harness builds for tractors, implements, and precision farming systems — autoplaying, or step through at your pace."
+        />
+      </Reveal>
 
       <section className="container-tight py-24">
         <Reveal>

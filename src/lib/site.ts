@@ -5,8 +5,8 @@ export const site = {
     "Custom cable assemblies, wire harnesses, and electromechanical box-build solutions for U.S. OEMs across medical, EV, aerospace, robotics, industrial automation, automotive, agricultural equipment, and power panel systems. ISO 13485:2016 and ISO 9001:2015 certified.",
   phone: "+1 (279) 278-4126",
   phoneHref: "tel:+12792784126",
-  email: "sales@vezewire.com",
-  emailHref: "mailto:sales@vezewire.com",
+  email: "mp@vezewire.com",
+  emailHref: "mailto:mp@vezewire.com",
   address: {
     label: "USA Office",
     street: "1780 Creekside Dr #1314",
