@@ -24,6 +24,7 @@ import { FacilityVideo } from "@/components/FacilityVideo";
 import { capabilities, industries } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 import { caseStudies, faqs, site } from "@/lib/site";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({ path: "/" });
 
@@ -89,6 +90,7 @@ const testingProcedures = [
 export default function HomePage() {
   return (
     <>
+      <PageJsonLd path="/" faqs={faqs.slice(0, 5)} />
       <section className="relative overflow-hidden border-b border-border">
         <div
           className="absolute inset-0 grid-bg grid-bg-fade opacity-60"

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, CircleCheck } from "lucide-react";
 import { CTASection, PageHero } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Manufacturing Process",
@@ -80,6 +81,7 @@ const qualityPillars = [
 export default function ProcessPage() {
   return (
     <>
+      <PageJsonLd path="/quality/process" />
       <PageHero
         eyebrow={
           <Link href="/quality" className="label-mono hover:text-primary transition">

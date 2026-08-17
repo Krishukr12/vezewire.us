@@ -21,6 +21,7 @@ import {
   industries,
   industrySlugs,
 } from "@/lib/data";
+import { PageJsonLd } from "@/components/JsonLd";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -48,6 +49,7 @@ export default async function IndustryDetailPage({ params }: Props) {
 
   return (
     <>
+      <PageJsonLd path={`/industries/${slug}`} />
       <IndustryServiceHero
         slug={ind.slug}
         eyebrow="Industries"

@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/ui";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Quality & Compliance",
@@ -35,6 +36,7 @@ const qualityLinks = [
 export default function QualityPage() {
   return (
     <>
+      <PageJsonLd path="/quality" />
       <PageHero
         eyebrow="Quality"
         title="Quality you can audit."

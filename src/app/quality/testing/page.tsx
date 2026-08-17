@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero, BulletList } from "@/components/ui";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Testing Capabilities",
@@ -18,6 +19,7 @@ const testingCapabilities = [
 export default function TestingPage() {
   return (
     <>
+      <PageJsonLd path="/quality/testing" />
       <PageHero
         eyebrow={
           <Link href="/quality" className="label-mono hover:text-primary transition">

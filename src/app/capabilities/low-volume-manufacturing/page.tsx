@@ -14,6 +14,7 @@ import {
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { capabilities } from "@/lib/data";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Low Volume Cable Manufacturing",
@@ -114,6 +115,7 @@ const otherCapabilities = capabilities
 export default function LowVolumeManufacturingPage() {
   return (
     <>
+      <PageJsonLd path="/capabilities/low-volume-manufacturing" />
       <CapabilityServiceHero
         slug="low-volume-manufacturing"
         title="Low Volume Cable Manufacturing"

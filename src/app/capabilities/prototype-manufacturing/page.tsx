@@ -14,6 +14,7 @@ import {
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { capabilities } from "@/lib/data";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Prototype Cable Assembly Services",
@@ -114,6 +115,7 @@ const otherCapabilities = capabilities
 export default function PrototypeCableAssemblyPage() {
   return (
     <>
+      <PageJsonLd path="/capabilities/prototype-manufacturing" />
       <CapabilityServiceHero
         slug="prototype-manufacturing"
         title="Prototype Cable Assembly Services"

@@ -20,6 +20,7 @@ import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { industries } from "@/lib/data";
 import { roboticsGallery } from "@/lib/robotics-gallery";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Robotics Cable Assembly Solutions",
@@ -95,6 +96,7 @@ const otherIndustries = industries.filter((i) => i.slug !== "robotics").slice(0,
 export default function RoboticsIndustryPage() {
   return (
     <>
+      <PageJsonLd path="/industries/robotics" />
       <IndustryServiceHero
         slug="robotics"
         title="Robotics Cable Assembly Solutions"

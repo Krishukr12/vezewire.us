@@ -20,6 +20,7 @@ import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { evBatteryGallery } from "@/lib/ev-battery-gallery";
 import { industries } from "@/lib/data";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "EV & Battery Cable Assembly Manufacturing for EV & Energy Storage Systems",
@@ -102,6 +103,7 @@ const otherIndustries = industries
 export default function EvBatterySystemsIndustryPage() {
   return (
     <>
+      <PageJsonLd path="/industries/ev-battery-systems" />
       <IndustryServiceHero
         slug="ev-battery-systems"
         title="EV & Battery Cable Assembly Manufacturing for EV & Energy Storage Systems"

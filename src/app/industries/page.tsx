@@ -10,6 +10,7 @@ import {
   getIndustryExplainer,
   getIndustryImage,
 } from "@/lib/industry-images";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Industries We Serve",
@@ -21,6 +22,7 @@ export const metadata: Metadata = pageMetadata({
 export default function IndustriesPage() {
   return (
     <>
+      <PageJsonLd path="/industries" />
       <Reveal>
         <PageHero
           eyebrow="Industries"

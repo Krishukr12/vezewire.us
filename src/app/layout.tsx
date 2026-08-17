@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { SiteJsonLd } from "@/components/JsonLd";
 import { metadataBase, socialImage } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -33,8 +34,8 @@ export const metadata: Metadata = {
   description: site.description,
   authors: [{ name: site.name }],
   robots: {
-    index: true,
-    follow: true,
+    index: process.env.VERCEL_ENV !== "preview",
+    follow: process.env.VERCEL_ENV !== "preview",
   },
   icons: {
     icon: [
@@ -73,6 +74,7 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-screen min-w-0 flex-col overflow-x-clip">
+        <SiteJsonLd />
         <Header />
         <main className="min-w-0 flex-1">{children}</main>
         <Footer />

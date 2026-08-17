@@ -9,6 +9,7 @@ import {
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { site } from "@/lib/site";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "About VezeWire USA",
@@ -67,6 +68,7 @@ const certifications = [
 export default function AboutPage() {
   return (
     <>
+      <PageJsonLd path="/about" />
       <section className="relative overflow-hidden border-b border-border">
         <div className="absolute inset-0 grid-bg grid-bg-fade opacity-60" aria-hidden />
         <div className="container-tight relative py-20 text-center lg:py-28">

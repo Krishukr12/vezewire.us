@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FacilityVideo } from "@/components/FacilityVideo";
 import { facilitySections } from "@/lib/site";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Manufacturing Facility",
@@ -15,6 +16,7 @@ export const metadata: Metadata = pageMetadata({
 export default function FacilityPage() {
   return (
     <>
+      <PageJsonLd path="/facility" />
       <section className="relative overflow-hidden border-b border-border">
         <div className="absolute inset-0 grid-bg grid-bg-fade opacity-60" aria-hidden />
         <div className="container-tight relative space-y-10 py-20 lg:space-y-12 lg:py-24">

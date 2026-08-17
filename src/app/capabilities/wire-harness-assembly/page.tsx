@@ -16,6 +16,7 @@ import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { capabilities } from "@/lib/data";
 import { wireHarnessGallery } from "@/lib/wire-harness-gallery";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Wire Harness Assembly Manufacturing",
@@ -126,6 +127,7 @@ const otherCapabilities = capabilities
 export default function WireHarnessAssemblyPage() {
   return (
     <>
+      <PageJsonLd path="/capabilities/wire-harness-assembly" />
       <CapabilityServiceHero
         slug="wire-harness-assembly"
         title="Wire Harness Assembly Manufacturing"

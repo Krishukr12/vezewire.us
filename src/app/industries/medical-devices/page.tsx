@@ -20,6 +20,7 @@ import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { industries } from "@/lib/data";
 import { medicalGallery } from "@/lib/medical-gallery";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Medical Device Cable Assembly Manufacturing",
@@ -102,6 +103,7 @@ const otherIndustries = industries
 export default function MedicalDevicesIndustryPage() {
   return (
     <>
+      <PageJsonLd path="/industries/medical-devices" />
       <IndustryServiceHero
         slug="medical-devices"
         title="Medical Device Cable Assembly & Wire Harness Manufacturing for Healthcare OEMs"

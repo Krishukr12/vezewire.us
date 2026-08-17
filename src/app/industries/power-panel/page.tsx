@@ -20,6 +20,7 @@ import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { industries } from "@/lib/data";
 import { powerPanelGallery } from "@/lib/power-panel-gallery";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Power Panel Cable Assembly Solutions",
@@ -98,6 +99,7 @@ const otherIndustries = industries.filter((i) => i.slug !== "power-panel").slice
 export default function PowerPanelIndustryPage() {
   return (
     <>
+      <PageJsonLd path="/industries/power-panel" />
       <IndustryServiceHero
         slug="power-panel"
         title="Power Panel Cable Assembly Solutions"

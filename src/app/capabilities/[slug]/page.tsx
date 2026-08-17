@@ -20,6 +20,7 @@ import {
   getCapability,
 } from "@/lib/data";
 import { site } from "@/lib/site";
+import { PageJsonLd } from "@/components/JsonLd";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -47,6 +48,7 @@ export default async function CapabilityDetailPage({ params }: Props) {
 
   return (
     <>
+      <PageJsonLd path={`/capabilities/${slug}`} />
       <CapabilityServiceHero
         slug={cap.slug}
         eyebrow="Capabilities"

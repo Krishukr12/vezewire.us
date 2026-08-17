@@ -20,6 +20,7 @@ import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { agriculturalGallery } from "@/lib/agricultural-gallery";
 import { industries } from "@/lib/data";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Agricultural Equipment Cable Assembly Manufacturing",
@@ -102,6 +103,7 @@ const otherIndustries = industries
 export default function AgriculturalEquipmentIndustryPage() {
   return (
     <>
+      <PageJsonLd path="/industries/agricultural-equipment" />
       <IndustryServiceHero
         slug="agricultural-equipment"
         title="Agricultural Equipment Cable Assembly Manufacturing"

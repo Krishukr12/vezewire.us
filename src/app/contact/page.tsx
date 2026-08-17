@@ -4,6 +4,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/components/Reveal";
 import { site } from "@/lib/site";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact VezeWire USA",
@@ -38,6 +39,7 @@ const contactFaqs = [
 export default function ContactPage() {
   return (
     <>
+      <PageJsonLd path="/contact" faqs={contactFaqs} />
       <section className="relative overflow-hidden border-b border-border">
         <div className="absolute inset-0 grid-bg grid-bg-fade opacity-60" aria-hidden />
         <div className="container-tight relative py-20 text-center lg:py-28">

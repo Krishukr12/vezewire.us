@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/ui";
 import { ContactForm } from "@/components/ContactForm";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Request a Quote",
@@ -14,6 +15,7 @@ export const metadata: Metadata = pageMetadata({
 export default function RFQPage() {
   return (
     <>
+      <PageJsonLd path="/rfq" />
       <PageHero
         eyebrow="Request a Quote"
         title="Send drawings. Get a quote in 48 hours."

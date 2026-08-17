@@ -16,6 +16,7 @@ import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { capabilities } from "@/lib/data";
 import { customCableGallery } from "@/lib/custom-cable-gallery";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Custom Cable Assembly Solutions",
@@ -125,6 +126,7 @@ const otherCapabilities = capabilities
 export default function CustomCableAssemblyPage() {
   return (
     <>
+      <PageJsonLd path="/capabilities/custom-cable-assembly" />
       <CapabilityServiceHero
         slug="custom-cable-assembly"
         title="Custom Cable Assembly Solutions"

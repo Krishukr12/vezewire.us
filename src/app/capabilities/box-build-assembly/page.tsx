@@ -16,6 +16,7 @@ import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { boxBuildGallery } from "@/lib/box-build-gallery";
 import { capabilities } from "@/lib/data";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Box Build Assembly Services",
@@ -116,6 +117,7 @@ const otherCapabilities = capabilities
 export default function BoxBuildAssemblyPage() {
   return (
     <>
+      <PageJsonLd path="/capabilities/box-build-assembly" />
       <CapabilityServiceHero
         slug="box-build-assembly"
         title="Box Build Assembly Services"

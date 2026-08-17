@@ -7,6 +7,7 @@ import { Reveal } from "@/components/Reveal";
 import { PageHero } from "@/components/ui";
 import { capabilities } from "@/lib/data";
 import { getCapabilityImage } from "@/lib/capability-images";
+import { PageJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Manufacturing Capabilities",
@@ -18,6 +19,7 @@ export const metadata: Metadata = pageMetadata({
 export default function CapabilitiesPage() {
   return (
     <>
+      <PageJsonLd path="/capabilities" />
       <Reveal>
         <PageHero
           eyebrow="Capabilities"
