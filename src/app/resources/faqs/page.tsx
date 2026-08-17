@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/ui";
 import { faqs } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "FAQs",
   description:
     "Frequently asked questions about custom cable assembly manufacturing, lead times, and quality standards.",
-};
+  path: "/resources/faqs",
+});
 
 export default function FAQsPage() {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -20,11 +21,12 @@ import { CTASection } from "@/components/ui";
 import { automotiveGallery } from "@/lib/automotive-gallery";
 import { industries } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Automotive Cable Assembly Solutions | VezeWire USA",
+export const metadata: Metadata = pageMetadata({
+  title: "Automotive Cable Assembly Solutions",
   description:
     "High-reliability wire harnesses for automotive and EV applications. Custom cable assemblies for OEMs, Tier 1 suppliers, and electric vehicle manufacturers.",
-};
+  path: "/industries/automotive",
+});
 
 const overviewParagraphs = [
   "Custom wire harnesses and cable assembly solutions engineered for automotive OEMs, Tier 1 suppliers, electric vehicle (EV) manufacturers, and advanced mobility platforms. Designed to meet the demanding performance, durability, and reliability requirements of modern vehicle electrical and electronic systems.",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -18,11 +19,12 @@ import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { industries } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Aerospace Cable Assembly Manufacturing | VezeWire USA",
+export const metadata: Metadata = pageMetadata({
+  title: "Aerospace Cable Assembly Manufacturing",
   description:
     "Mission-critical cable systems for aerospace and defense applications. High-reliability assemblies with AS9100 alignment and full material traceability.",
-};
+  path: "/industries/aerospace",
+});
 
 const overviewParagraphs = [
   "Precision-engineered aerospace cable assemblies and wire harness systems for commercial aviation, military platforms, space programs, and advanced defense technologies. Designed for mission-critical performance, our solutions meet demanding aerospace specifications while ensuring long-term reliability, signal integrity, and environmental resistance.",

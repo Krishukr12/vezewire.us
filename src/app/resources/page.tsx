@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ResourcesHub } from "@/components/ResourcesHub";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Cable Assembly Resources & Technical Insights",
   description:
     "In-depth guides, manufacturing insights, and technical articles for procurement managers and engineering teams.",
-};
+  path: "/resources",
+});
 
 export default function ResourcesPage() {
   return (

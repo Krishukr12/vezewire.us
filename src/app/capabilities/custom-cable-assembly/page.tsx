@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import {
   Award,
   CircleCheck,
@@ -16,11 +17,12 @@ import { CTASection } from "@/components/ui";
 import { capabilities } from "@/lib/data";
 import { customCableGallery } from "@/lib/custom-cable-gallery";
 
-export const metadata: Metadata = {
-  title: "Custom Cable Assembly Solutions | VezeWire USA",
+export const metadata: Metadata = pageMetadata({
+  title: "Custom Cable Assembly Solutions",
   description:
     "Engineered for Performance. Built for Reliability. Advanced cable assembly solutions for medical, automotive, aerospace, industrial, robotics, and defense applications.",
-};
+  path: "/capabilities/custom-cable-assembly",
+});
 
 const cableHarnessSolutions = [
   "Coaxial & Triaxial Cable Assemblies",

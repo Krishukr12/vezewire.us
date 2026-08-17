@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -21,7 +22,10 @@ import { IndustriesShowcase } from "@/components/IndustriesShowcase";
 import { WorkflowShowcase } from "@/components/WorkflowShowcase";
 import { FacilityVideo } from "@/components/FacilityVideo";
 import { capabilities, industries } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
 import { caseStudies, faqs, site } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({ path: "/" });
 
 const stats = [
   { icon: Factory, value: "10,000+", label: "Units/Month" },

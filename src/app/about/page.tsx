@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import {
   Cpu,
   Globe,
@@ -9,11 +10,12 @@ import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About VezeWire USA",
   description:
     "Engineering excellence in cable assembly manufacturing. US-focused representation with ISO 13485:2016 and ISO 9001:2015 certified production in Bangalore, India.",
-};
+  path: "/about",
+});
 
 const stats = [
   { value: "10,000+", label: "Units Produced Monthly" },

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { BulletList, PageHero } from "@/components/ui";
 import { caseStudies } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Case Studies",
   description: "Customer success stories from medical, industrial, and EV cable assembly programs.",
-};
+  path: "/resources/case-studies",
+});
 
 export default function CaseStudiesPage() {
   return (

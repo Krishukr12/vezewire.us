@@ -15,6 +15,7 @@ import {
   SectionHeader,
   SpecGrid,
 } from "@/components/ui";
+import { pageMetadata } from "@/lib/seo";
 import {
   getIndustry,
   industries,
@@ -31,7 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const ind = getIndustry(slug);
   if (!ind) return {};
-  return { title: ind.title, description: ind.description };
+  return pageMetadata({
+    title: ind.title,
+    description: ind.description,
+    path: `/industries/${slug}`,
+  });
 }
 
 export default async function IndustryDetailPage({ params }: Props) {

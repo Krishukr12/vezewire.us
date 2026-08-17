@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import {
   Award,
   CircleCheck,
@@ -16,11 +17,12 @@ import { CTASection } from "@/components/ui";
 import { boxBuildGallery } from "@/lib/box-build-gallery";
 import { capabilities } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Box Build Assembly Services | VezeWire USA",
+export const metadata: Metadata = pageMetadata({
+  title: "Box Build Assembly Services",
   description:
     "Complete box build assembly services including electromechanical integration, cable assemblies, wire harness installation, testing, and final system assembly for OEMs across the United States.",
-};
+  path: "/capabilities/box-build-assembly",
+});
 
 const manufacturingCapabilities = [
   "Complete system assembly and integration",

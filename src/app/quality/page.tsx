@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Quality & Compliance",
   description:
     "ISO 13485:2016 and ISO 9001:2015 certified manufacturing with 100% continuity testing and manual dimension and visual inspection.",
-};
+  path: "/quality",
+});
 
 const qualityLinks = [
   {

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/ui";
 import { ContactForm } from "@/components/ContactForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Request a Quote",
   description:
     "Upload your harness drawings, BOM, or specifications. Our engineering team responds with a DFM review and detailed quote within 1–2 business days.",
-};
+  path: "/rfq",
+});
 
 export default function RFQPage() {
   return (

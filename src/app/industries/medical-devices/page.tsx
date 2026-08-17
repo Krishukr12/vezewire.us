@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -20,11 +21,12 @@ import { CTASection } from "@/components/ui";
 import { industries } from "@/lib/data";
 import { medicalGallery } from "@/lib/medical-gallery";
 
-export const metadata: Metadata = {
-  title: "Medical Device Cable Assembly Manufacturing | VezeWire USA",
+export const metadata: Metadata = pageMetadata({
+  title: "Medical Device Cable Assembly Manufacturing",
   description:
     "Compliant cable assemblies for medical equipment and diagnostic devices. Biocompatible materials, ISO 13485:2016 certified manufacturing, and full traceability.",
-};
+  path: "/industries/medical-devices",
+});
 
 const overviewParagraphs = [
   "Supporting medical innovation through precision-engineered cable assemblies and wire harness solutions for diagnostic, therapeutic, surgical, and patient care equipment.",

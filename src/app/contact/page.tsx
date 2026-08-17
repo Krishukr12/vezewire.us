@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/components/Reveal";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact VezeWire USA",
   description:
     "Contact our engineering team to discuss cable assembly requirements, request technical consultation, or schedule a design review.",
-};
+  path: "/contact",
+});
 
 const contactFaqs = [
   {

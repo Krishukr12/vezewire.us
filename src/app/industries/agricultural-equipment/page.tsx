@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -20,11 +21,12 @@ import { CTASection } from "@/components/ui";
 import { agriculturalGallery } from "@/lib/agricultural-gallery";
 import { industries } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Agricultural Equipment Cable Assembly Manufacturing | VezeWire USA",
+export const metadata: Metadata = pageMetadata({
+  title: "Agricultural Equipment Cable Assembly Manufacturing",
   description:
     "Durable cable assemblies and wire harness solutions for agricultural machinery, precision farming systems, and off-highway equipment.",
-};
+  path: "/industries/agricultural-equipment",
+});
 
 const overviewParagraphs = [
   "Modern agricultural equipment operates in some of the world's harshest environments, requiring cable assemblies that can withstand extreme temperatures, vibration, moisture, dust, chemicals, and continuous field operation. Reliable connectivity is critical for ensuring the performance of tractors, harvesters, sprayers, irrigation systems, and precision agriculture technologies.",

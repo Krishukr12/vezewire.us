@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -20,11 +21,12 @@ import { CTASection } from "@/components/ui";
 import { industries } from "@/lib/data";
 import { powerPanelGallery } from "@/lib/power-panel-gallery";
 
-export const metadata: Metadata = {
-  title: "Power Panel Cable Assembly Solutions | VezeWire USA",
+export const metadata: Metadata = pageMetadata({
+  title: "Power Panel Cable Assembly Solutions",
   description:
     "Reliable cable assemblies for power distribution, control panels, switchgear, and industrial electrical systems.",
-};
+  path: "/industries/power-panel",
+});
 
 const overview =
   "Power panel cable assemblies are critical for ensuring safe, efficient, and reliable power distribution across industrial facilities, commercial buildings, utility infrastructure, and automation systems. Our custom cable assemblies are engineered for control panels, switchboards, MCC panels, PCC panels, and electrical distribution equipment, delivering dependable performance in demanding environments.";

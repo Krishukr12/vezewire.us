@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -20,11 +21,12 @@ import { CTASection } from "@/components/ui";
 import { industries } from "@/lib/data";
 import { roboticsGallery } from "@/lib/robotics-gallery";
 
-export const metadata: Metadata = {
-  title: "Robotics Cable Assembly Solutions | VezeWire USA",
+export const metadata: Metadata = pageMetadata({
+  title: "Robotics Cable Assembly Solutions",
   description:
     "High-flex robotic cable assemblies and wire harness solutions engineered for industrial automation, robotic arms, autonomous systems, and advanced manufacturing applications.",
-};
+  path: "/industries/robotics",
+});
 
 const technicalRequirements = [
   { label: "Flex Life", value: ">10 million cycles" },

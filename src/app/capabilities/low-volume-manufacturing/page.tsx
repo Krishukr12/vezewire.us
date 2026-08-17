@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import {
   Award,
   CircleCheck,
@@ -14,11 +15,12 @@ import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { capabilities } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Low Volume Cable Manufacturing | VezeWire USA",
+export const metadata: Metadata = pageMetadata({
+  title: "Low Volume Cable Manufacturing",
   description:
     "Low-volume cable assembly manufacturing services for OEMs requiring prototype, pilot, and specialized production runs without high-volume commitments. Cost-effective low-volume manufacturing with ISO 13485:2016 and ISO 9001:2015 quality systems.",
-};
+  path: "/capabilities/low-volume-manufacturing",
+});
 
 const manufacturingCapabilities = [
   "Flexible order quantities (50–5,000 units)",

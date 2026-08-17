@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Certifications & Compliance",
   description:
     "ISO 13485:2016 and ISO 9001:2015 certified cable assembly manufacturing.",
-};
+  path: "/quality/certifications",
+});
 
 const certifications = [
   {

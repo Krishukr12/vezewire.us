@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -20,11 +21,12 @@ import { CTASection } from "@/components/ui";
 import { industrialGallery } from "@/lib/industrial-gallery";
 import { industries } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Industrial Equipment Cable Assembly | VezeWire USA",
+export const metadata: Metadata = pageMetadata({
+  title: "Industrial Equipment Cable Assembly",
   description:
     "Rugged Custom Cable Assemblies for Industrial Automation, Heavy Machinery, Manufacturing Equipment, and Process Control Systems",
-};
+  path: "/industries/industrial-equipment",
+});
 
 const overviewParagraphs = [
   "High-performance industrial cable assemblies and wire harness solutions engineered for demanding manufacturing and industrial environments. Designed to withstand extreme temperatures, vibration, moisture, chemicals, and continuous operation, our custom cable assemblies support industrial automation systems, CNC machines, process equipment, material handling systems, control panels, and heavy-duty machinery.",
