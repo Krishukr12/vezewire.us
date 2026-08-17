@@ -76,18 +76,6 @@ export function organizationNode() {
     },
     sameAs: [site.social.linkedin, site.social.facebook, site.social.x],
     knowsAbout: capabilityNav.map((item) => item.label),
-    subOrganization: {
-      "@type": "Organization",
-      name: site.manufacturingFacility.company,
-      telephone: site.manufacturingFacility.phones[0]?.number,
-      address: postalAddress(
-        site.manufacturingFacility.street,
-        site.manufacturingFacility.city,
-        site.manufacturingFacility.region,
-        site.manufacturingFacility.postal,
-        "IN",
-      ),
-    },
   };
 }
 

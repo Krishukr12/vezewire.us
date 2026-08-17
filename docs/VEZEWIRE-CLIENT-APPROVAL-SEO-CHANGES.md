@@ -237,7 +237,7 @@ Each item: current state → proposed change → reason / intent / benefit → v
 | **Current** | ISO 13485:2016 and ISO 9001:2015 logos + short text. No registrar, number, scope, or entity name. |
 | **Proposed** | Add scope and legal entity (VezeWire USA vs VezeWire Technologies Private Limited) if accurate. |
 | **Visible?** | Yes. |
-| **Client decision** | Wording of the two-company relationship. |
+| **Client decision** | Wording of the two-company relationship. Also required before any JSON-LD `subOrganization` / parent-subsidiary claim. |
 
 ### Process page in-body links
 
@@ -327,6 +327,7 @@ Do not add or upgrade these in copy or schema until confirmed:
 | MIL-STD-810 | Aerospace spec table | Verify |
 | PCB assembly / software load | Box-build bullets | Verify or remove |
 | 10,000+ / 99.8% / 25+ countries | Home, About | Verify methodology |
+| VezeWire USA ↔ VezeWire Technologies Private Limited relationship | Visible on About/Contact/Footer as India office/facility; **not** in JSON-LD | Do not claim parent/subsidiary (`subOrganization`) until client verifies |
 | Customer names / logos | Not present (anonymized studies) | Do not invent |
 
 ---
@@ -353,6 +354,7 @@ Do not treat a metadata-only keyword swap as “invisible” when it changes how
 |---|---|
 | FAQPage on the five capability URLs | Visible FAQs exist but are the same four questions on every page. Schema would multiply duplicate Q&A. Unique FAQs need copy approval first. |
 | LocalBusiness | Dual footprint (Folsom sales office + Bengaluru plant). Not a single NAP local-business entity. City landing pages are also not approved. |
+| Organization `subOrganization` (VezeWire USA → VezeWire Technologies Private Limited, Bengaluru address, India phones) | Legal/operating relationship is **not verified**. Removed from JSON-LD. Do not re-add until the client confirms parent/subsidiary (or other) relationship, which entity holds which address/phone, and which entity holds the ISO certificates. Visible About/Contact/Footer India details stay as they are. |
 | Product / Review / AggregateRating | No product SKUs or review dataset. |
 | SearchAction on WebSite | No site-search feature. |
 | Certification credentials in JSON-LD (registrar, number, IATF, AS9100, IPC) | Not verified beyond ISO 13485:2016 and ISO 9001:2015 in the site description. |
