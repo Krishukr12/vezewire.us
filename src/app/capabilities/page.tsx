@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CircleCheck } from "lucide-react";
@@ -6,16 +7,19 @@ import { Reveal } from "@/components/Reveal";
 import { PageHero } from "@/components/ui";
 import { capabilities } from "@/lib/data";
 import { getCapabilityImage } from "@/lib/capability-images";
+import { PageJsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Manufacturing Capabilities",
   description:
     "Engineering-grade cable assembly services from prototype to production.",
-};
+  path: "/capabilities",
+});
 
 export default function CapabilitiesPage() {
   return (
     <>
+      <PageJsonLd path="/capabilities" />
       <Reveal>
         <PageHero
           eyebrow="Capabilities"

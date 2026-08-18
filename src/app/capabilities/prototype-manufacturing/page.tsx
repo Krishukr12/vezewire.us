@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import {
   Award,
   CircleCheck,
@@ -13,12 +14,14 @@ import {
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { capabilities } from "@/lib/data";
+import { PageJsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Prototype Cable Assembly Services | VezeWire USA",
+export const metadata: Metadata = pageMetadata({
+  title: "Prototype Cable Assembly Services",
   description:
     "Rapid prototyping for product development and R&D teams. Fast-turn prototype cable assemblies with engineering support, low MOQ, and quick iteration.",
-};
+  path: "/capabilities/prototype-manufacturing",
+});
 
 const manufacturingCapabilities = [
   "Low minimum order quantities (1–50 units)",
@@ -112,6 +115,7 @@ const otherCapabilities = capabilities
 export default function PrototypeCableAssemblyPage() {
   return (
     <>
+      <PageJsonLd path="/capabilities/prototype-manufacturing" />
       <CapabilityServiceHero
         slug="prototype-manufacturing"
         title="Prototype Cable Assembly Services"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -9,16 +10,19 @@ import {
   getIndustryExplainer,
   getIndustryImage,
 } from "@/lib/industry-images";
+import { PageJsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Industries We Serve",
   description:
     "Specialized cable assembly solutions for medical, EV, aerospace, robotics, industrial, automotive, agricultural equipment, and power panel OEMs.",
-};
+  path: "/industries",
+});
 
 export default function IndustriesPage() {
   return (
     <>
+      <PageJsonLd path="/industries" />
       <Reveal>
         <PageHero
           eyebrow="Industries"

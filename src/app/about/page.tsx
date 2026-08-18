@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import {
   Cpu,
   Globe,
@@ -8,12 +9,14 @@ import {
 import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { site } from "@/lib/site";
+import { PageJsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About VezeWire USA",
   description:
     "Engineering excellence in cable assembly manufacturing. US-focused representation with ISO 13485:2016 and ISO 9001:2015 certified production in Bangalore, India.",
-};
+  path: "/about",
+});
 
 const stats = [
   { value: "10,000+", label: "Units Produced Monthly" },
@@ -65,6 +68,7 @@ const certifications = [
 export default function AboutPage() {
   return (
     <>
+      <PageJsonLd path="/about" />
       <section className="relative overflow-hidden border-b border-border">
         <div className="absolute inset-0 grid-bg grid-bg-fade opacity-60" aria-hidden />
         <div className="container-tight relative py-20 text-center lg:py-28">

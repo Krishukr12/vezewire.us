@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { SiteJsonLd } from "@/components/JsonLd";
+import { metadataBase, socialImage } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -20,13 +22,21 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
 });
 
+const defaultTitle =
+  "VezeWire USA | Precision Cable Assembly & Wire Harness Manufacturing for OEMs";
+
 export const metadata: Metadata = {
+  metadataBase,
   title: {
-    default: "VezeWire USA | Precision Cable Assembly & Wire Harness Manufacturing for OEMs",
+    default: defaultTitle,
     template: "%s | VezeWire USA",
   },
   description: site.description,
-  authors: [{ name: "VezeWire USA" }],
+  authors: [{ name: site.name }],
+  robots: {
+    index: process.env.VERCEL_ENV !== "preview",
+    follow: process.env.VERCEL_ENV !== "preview",
+  },
   icons: {
     icon: [
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
@@ -36,10 +46,16 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    siteName: "VezeWire USA",
+    siteName: site.name,
     type: "website",
-    title: "VezeWire USA | Precision Cable Assembly Manufacturing for OEMs",
+    locale: "en_US",
+    title: defaultTitle,
     description: site.description,
+    images: [socialImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [socialImage.url],
   },
 };
 
@@ -58,6 +74,7 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-screen min-w-0 flex-col overflow-x-clip">
+        <SiteJsonLd />
         <Header />
         <main className="min-w-0 flex-1">{children}</main>
         <Footer />

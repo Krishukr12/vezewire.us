@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { BulletList, PageHero } from "@/components/ui";
 import { caseStudies } from "@/lib/site";
+import { PageJsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Case Studies",
   description: "Customer success stories from medical, industrial, and EV cable assembly programs.",
-};
+  path: "/resources/case-studies",
+});
 
 export default function CaseStudiesPage() {
   return (
     <>
+      <PageJsonLd path="/resources/case-studies" />
       <PageHero
         eyebrow={
           <Link href="/resources" className="label-mono hover:text-primary transition">

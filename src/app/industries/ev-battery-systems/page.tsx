@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -19,12 +20,14 @@ import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { evBatteryGallery } from "@/lib/ev-battery-gallery";
 import { industries } from "@/lib/data";
+import { PageJsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "EV & Battery Cable Assembly Manufacturing for EV & Energy Storage Systems | VezeWire USA",
+export const metadata: Metadata = pageMetadata({
+  title: "EV & Battery Cable Assembly Manufacturing for EV & Energy Storage Systems",
   description:
     "Custom Power Cable Solutions for Electric Vehicle OEMs, Battery Manufacturers, and Energy Storage Providers. High-voltage, high-current designs with UL, CSA, and ISO 6469 alignment.",
-};
+  path: "/industries/ev-battery-systems",
+});
 
 const overviewParagraphs = [
   "As electric vehicles and energy storage systems continue to evolve, reliable power distribution becomes critical. Our EV battery cable assemblies are engineered to support high-voltage and high-current applications, ensuring safe, efficient, and long-lasting performance in demanding environments.",
@@ -100,6 +103,7 @@ const otherIndustries = industries
 export default function EvBatterySystemsIndustryPage() {
   return (
     <>
+      <PageJsonLd path="/industries/ev-battery-systems" />
       <IndustryServiceHero
         slug="ev-battery-systems"
         title="EV & Battery Cable Assembly Manufacturing for EV & Energy Storage Systems"

@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/ui";
+import { PageJsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Technical Guides",
   description:
     "Technical guides for cable assembly specifications and manufacturing best practices.",
-};
+  path: "/resources/guides",
+});
 
 const guides = [
   {
@@ -29,6 +32,7 @@ const guides = [
 export default function GuidesPage() {
   return (
     <>
+      <PageJsonLd path="/resources/guides" />
       <PageHero
         eyebrow={
           <Link href="/resources" className="label-mono hover:text-primary transition">

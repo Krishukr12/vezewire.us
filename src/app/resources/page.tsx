@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ResourcesHub } from "@/components/ResourcesHub";
+import { PageJsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Cable Assembly Resources & Technical Insights",
   description:
     "In-depth guides, manufacturing insights, and technical articles for procurement managers and engineering teams.",
-};
+  path: "/resources",
+});
 
 export default function ResourcesPage() {
   return (
     <>
+      <PageJsonLd path="/resources" />
       <section className="relative overflow-hidden border-b border-border">
         <div className="absolute inset-0 grid-bg grid-bg-fade opacity-60" aria-hidden />
         <div className="container-tight relative py-20 text-center lg:py-28">

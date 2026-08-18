@@ -13,12 +13,14 @@ import {
   NumberedList,
   SectionHeader,
 } from "@/components/ui";
+import { pageMetadata } from "@/lib/seo";
 import {
   capabilities,
   capabilitySlugs,
   getCapability,
 } from "@/lib/data";
 import { site } from "@/lib/site";
+import { PageJsonLd } from "@/components/JsonLd";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,7 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const cap = getCapability(slug);
   if (!cap) return {};
-  return { title: cap.title, description: cap.description };
+  return pageMetadata({
+    title: cap.title,
+    description: cap.description,
+    path: `/capabilities/${slug}`,
+  });
 }
 
 export default async function CapabilityDetailPage({ params }: Props) {
@@ -42,6 +48,7 @@ export default async function CapabilityDetailPage({ params }: Props) {
 
   return (
     <>
+      <PageJsonLd path={`/capabilities/${slug}`} />
       <CapabilityServiceHero
         slug={cap.slug}
         eyebrow="Capabilities"

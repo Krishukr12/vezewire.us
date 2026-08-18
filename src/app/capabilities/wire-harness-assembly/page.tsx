@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import {
   Award,
   CircleCheck,
@@ -15,12 +16,14 @@ import { Reveal } from "@/components/Reveal";
 import { CTASection } from "@/components/ui";
 import { capabilities } from "@/lib/data";
 import { wireHarnessGallery } from "@/lib/wire-harness-gallery";
+import { PageJsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Wire Harness Assembly Manufacturing | VezeWire USA",
+export const metadata: Metadata = pageMetadata({
+  title: "Wire Harness Assembly Manufacturing",
   description:
     "Custom Wire Harness Manufacturers for Medical, Automotive, Renewable Energy, robotics & Industrial OEMs. Prototype through high-volume production with ISO 13485:2016 and ISO 9001:2015 quality systems.",
-};
+  path: "/capabilities/wire-harness-assembly",
+});
 
 const harnessSolutions = [
   "Custom Wire Harness Assemblies",
@@ -124,6 +127,7 @@ const otherCapabilities = capabilities
 export default function WireHarnessAssemblyPage() {
   return (
     <>
+      <PageJsonLd path="/capabilities/wire-harness-assembly" />
       <CapabilityServiceHero
         slug="wire-harness-assembly"
         title="Wire Harness Assembly Manufacturing"

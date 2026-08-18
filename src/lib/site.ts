@@ -1,5 +1,6 @@
 export const site = {
   name: "VezeWire USA",
+  url: "https://vezewire.us",
   tagline: "Precision cable assembly & wire harness manufacturing.",
   description:
     "Custom cable assemblies, wire harnesses, and electromechanical box-build solutions for U.S. OEMs across medical, EV, aerospace, robotics, industrial automation, automotive, agricultural equipment, and power panel systems. ISO 13485:2016 and ISO 9001:2015 certified.",
