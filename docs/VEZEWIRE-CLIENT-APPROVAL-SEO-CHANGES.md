@@ -1,7 +1,6 @@
 # VEZEWIRE — Client Approval Checklist for Visible SEO Changes
 
-**Created:** 17 August 2026  
-**Updated:** 17 August 2026 (Phase 5 consolidation)  
+
 **Status:** Not implemented. These items change what a visitor sees or how the business is described. Approve before any website edit.
 
 **Single source of truth** for visible/business decisions. Strategy detail lives in `docs/VEZEWIRE-MASTER-SEO-GEO-IMPLEMENTATION-PLAN.md`.
