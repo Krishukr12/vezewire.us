@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-const LOGO_SRC = "/assets/vezewire_logo_dark.svg";
-const LOGO_ASPECT = 1980 / 666;
+const LOGO_SRC = "/assets/vezewire_logo_dark.png";
+const LOGO_ASPECT = 1168 / 404;
 
 type LogoProps = {
   variant?: "header" | "footer";
@@ -9,8 +9,8 @@ type LogoProps = {
 };
 
 const sizes = {
-  header: 44,
-  footer: 56,
+  header: 48,
+  footer: 64,
 } as const;
 
 export function Logo({ variant = "header", className = "" }: LogoProps) {
@@ -29,8 +29,8 @@ export function Logo({ variant = "header", className = "" }: LogoProps) {
         alt="VezeWire USA"
         width={width}
         height={height}
-        className={`w-auto max-w-none object-contain object-left brightness-[1.06] contrast-[1.1] drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)] transition-[opacity,filter] duration-200 group-hover:opacity-90 group-hover:brightness-115 ${
-          variant === "header" ? "h-10 sm:h-11" : "h-12 sm:h-14"
+        className={`w-auto max-w-none object-contain object-left transition-opacity duration-200 group-hover:opacity-90 ${
+          variant === "header" ? "h-11 sm:h-12" : "h-14 sm:h-16"
         }`}
         decoding="async"
         fetchPriority={variant === "header" ? "high" : "auto"}

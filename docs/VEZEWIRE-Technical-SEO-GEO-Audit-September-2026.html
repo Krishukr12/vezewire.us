@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>VezeWire USA — Technical SEO &amp; GEO Audit · September 2026</title>
+  <style>
+    :root {
+      --ink: #1b2430;
+      --muted: #5c6570;
+      --rule: #d8dce1;
+      --paper: #ffffff;
+      --soft: #f4f6f8;
+      --critical: #9b2c2c;
+      --high: #9a5b12;
+      --medium: #2c5282;
+      --good: #276749;
+      --accent: #1b2430;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 11pt/1.5 "Georgia", "Times New Roman", serif;
+    }
+    h1, h2, h3, h4, .sans, .cover-kicker, .meta, .badge, th, .toc a, .score-num, footer {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    h1 { font-size: 22pt; line-height: 1.2; margin: 0 0 8pt; letter-spacing: -0.02em; }
+    h2 {
+      font-size: 14pt;
+      margin: 28pt 0 10pt;
+      padding-bottom: 6pt;
+      border-bottom: 1.5pt solid var(--ink);
+      page-break-after: avoid;
+    }
+    h3 { font-size: 11.5pt; margin: 18pt 0 8pt; page-break-after: avoid; }
+    p { margin: 0 0 9pt; }
+    a { color: var(--ink); }
+    .muted { color: var(--muted); }
+    .small { font-size: 9pt; line-height: 1.45; }
+
+    .cover {
+      page-break-after: always;
+      min-height: 9.4in;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28pt 0 12pt;
+    }
+    .cover-kicker {
+      font-size: 9pt;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18pt;
+    }
+    .cover h1 { font-size: 32pt; line-height: 1.05; max-width: 7.2in; }
+    .cover .sub { font-size: 14pt; color: var(--muted); margin-top: 12pt; max-width: 6.6in; }
+    .cover-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14pt 28pt;
+      border-top: 1.5pt solid var(--ink);
+      padding-top: 16pt;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 9.5pt;
+    }
+    .cover-meta dt { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 8pt; margin-bottom: 2pt; }
+    .cover-meta dd { margin: 0 0 10pt; }
+
+    .scores {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10pt;
+      margin: 14pt 0 16pt;
+    }
+    .score {
+      border: 1pt solid var(--rule);
+      padding: 12pt 12pt 10pt;
+      page-break-inside: avoid;
+    }
+    .score-num { font-size: 28pt; letter-spacing: -0.03em; line-height: 1; margin-bottom: 4pt; }
+    .score-label { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 8.5pt; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      margin: 0 0 14pt;
+    }
+    th {
+      text-align: left;
+      font-size: 8pt;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1pt solid var(--ink);
+      padding: 5pt 6pt 6pt 0;
+    }
+    td {
+      border-bottom: 0.5pt solid var(--rule);
+      padding: 6pt 8pt 6pt 0;
+      vertical-align: top;
+    }
+    .rating-good { color: var(--good); font-weight: 600; }
+    .rating-warn { color: var(--high); font-weight: 600; }
+    .rating-bad { color: var(--critical); font-weight: 600; }
+
+    .badge {
+      display: inline-block;
+      font-size: 7.5pt;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 1pt 5pt;
+      border: 0.75pt solid currentColor;
+      white-space: nowrap;
+    }
+    .sev-critical { color: var(--critical); }
+    .sev-high { color: var(--high); }
+    .sev-medium { color: var(--medium); }
+    .sev-low, .sev-info { color: var(--muted); }
+
+    .finding {
+      border-top: 0.75pt solid var(--rule);
+      padding: 10pt 0 8pt;
+      page-break-inside: avoid;
+    }
+    .finding h4 {
+      font-size: 10.5pt;
+      margin: 4pt 0 6pt;
+    }
+    .finding .lbl {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 8pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 7pt 0 2pt;
+    }
+
+    .callout {
+      border-left: 3pt solid var(--ink);
+      background: var(--soft);
+      padding: 10pt 12pt;
+      margin: 12pt 0 16pt;
+      page-break-inside: avoid;
+      font-size: 10.5pt;
+    }
+    .callout.danger { border-left-color: var(--critical); }
+    .callout.warn { border-left-color: var(--high); }
+    .callout strong { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; display: block; margin-bottom: 4pt; font-size: 9pt; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    .toc { page-break-after: always; }
+    .toc ol { padding-left: 18pt; }
+    .toc li { margin: 5pt 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11pt; }
+
+    ul { margin: 0 0 10pt; padding-left: 18pt; }
+    li { margin: 3pt 0; }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16pt; }
+    .box {
+      border: 1pt solid var(--rule);
+      padding: 10pt 12pt;
+      page-break-inside: avoid;
+    }
+    .box h3 { margin-top: 0; }
+
+    footer {
+      margin-top: 28pt;
+      padding-top: 8pt;
+      border-top: 0.75pt solid var(--rule);
+      font-size: 8pt;
+      color: var(--muted);
+    }
+
+    @page {
+      size: letter;
+      margin: 0.7in 0.7in 0.75in;
+    }
+    @media print {
+      .cover { min-height: 9.2in; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="cover">
+    <div>
+      <div class="cover-kicker">Confidential · Client review copy</div>
+      <h1>Technical SEO &amp; GEO Audit</h1>
+      <p class="sub">How Google, Bing, and AI answer engines currently understand VezeWire USA — and what would change that.</p>
+    </div>
+    <dl class="cover-meta">
+      <div>
+        <dt>Website</dt>
+        <dd>https://vezewire.us</dd>
+        <dt>Primary market</dt>
+        <dd>United States · OEM procurement &amp; engineering</dd>
+        <dt>Audit date</dt>
+        <dd>2 September 2026</dd>
+      </div>
+      <div>
+        <dt>Scope</dt>
+        <dd>Technical SEO, crawl/index, structured data, and Generative Engine Optimization (GEO)</dd>
+        <dt>Status</dt>
+        <dd>Audit only. No website, metadata, schema, or copy was changed.</dd>
+        <dt>Method</dt>
+        <dd>Live crawl of production hosts plus source review of all 28 public routes. Search Console rankings and live ChatGPT citation counts were not measured.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li>Executive summary</li>
+      <li>What is already in good shape</li>
+      <li>Area scorecard</li>
+      <li>What a search or AI system would believe today</li>
+      <li>Critical and high-priority findings</li>
+      <li>Full findings register</li>
+      <li>Technical inventory (live, 2 September 2026)</li>
+      <li>Page-level GEO map</li>
+      <li>Recommended implementation order</li>
+      <li>What not to do</li>
+      <li>Methodology and limits</li>
+    </ol>
+    <p class="small muted">GEO means Generative Engine Optimization: whether ChatGPT, Gemini, Perplexity, Copilot, and Google AI Overviews can correctly answer who VezeWire is, what it manufactures, where it operates, what it is certified to, and how an OEM requests a quote.</p>
+  </section>
+
+  <h2>1. Executive summary</h2>
+  <p>Technical SEO on vezewire.us is a solid foundation with a few host and performance holes. GEO — how AI answer engines would describe the company — is weaker, because the brand is split across two live websites and several public claims contradict each other.</p>
+  <p>Visible on-page SEO work from the existing client-approval checklist has <strong>not</strong> been implemented. The technical layer (canonicals, robots, sitemap, schema) is shipped. The sentences that Google and AI systems actually quote are not yet aligned.</p>
+
+  <div class="scores">
+    <div class="score">
+      <div class="score-num">64</div>
+      <div class="score-label">Technical SEO / 100</div>
+      <p class="small muted" style="margin:8pt 0 0">Canonicals, robots, sitemap, and schema are in place. Hosts, WAF, and image weight pull the score down.</p>
+    </div>
+    <div class="score">
+      <div class="score-num">45</div>
+      <div class="score-label">GEO / citation readiness</div>
+      <p class="small muted" style="margin:8pt 0 0">Product URLs are answerable. Who / where / certs / testing are not safe to cite without correction.</p>
+    </div>
+    <div class="score">
+      <div class="score-num">2 + 8</div>
+      <div class="score-label">Critical · High findings</div>
+      <p class="small muted" style="margin:8pt 0 0">21 findings in total. Scores are qualitative from this audit, not Lighthouse or Search Console.</p>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <strong>Highest-risk pair</strong>
+    The brand is split across <em>vezewire.us</em> (U.S. OEM site) and <em>vezewire.com</em> (live India manufacturer site), while some non-browser crawlers receive a 403 or a sitemap 500. Until Googlebot access is confirmed and the two-site story is decided, further title and schema work will not produce reliable rankings or AI citations.
+  </div>
+
+  <p>Of 31 OEM buyer questions scored from site evidence: <strong>10 clearly answerable</strong>, 13 partially answerable, 4 ambiguous, 2 unverified, 2 not answerable. Clear wins today: product nouns (cable assembly, wire harness), OEM focus, ISO as a <em>claim</em>, and the RFQ path.</p>
+
+  <h2>2. What is already in good shape</h2>
+  <p>These items are complete. They should not be redone when implementation starts.</p>
+  <ul>
+    <li><strong>metadataBase</strong> is <code>https://vezewire.us</code>. Every public page sets a self-canonical.</li>
+    <li>Preview deployments are set to <code>noindex</code> when <code>VERCEL_ENV=preview</code>.</li>
+    <li><strong>robots.txt is live:</strong> <code>User-Agent: *</code>, <code>Allow: /</code>, sitemap URL present.</li>
+    <li><strong>sitemap.xml is live</strong> for browsers and lists all <strong>28</strong> public URLs. No future or leftover URLs.</li>
+    <li>HTTP → HTTPS is a <strong>308</strong>. HSTS is on (<code>max-age=63072000</code>).</li>
+    <li>Commercial copy and JSON-LD are in the first HTML (not JavaScript-only). One H1 per page. <code>lang="en"</code>.</li>
+    <li>Schema is conservative and correct: Organization, WebSite, WebPage, BreadcrumbList, Service on five capability URLs, FAQPage only where FAQs are unique. <strong>No subOrganization</strong> (correct until legal defines the India entity relationship).</li>
+    <li>No orphan pages. Header and footer reach every indexable URL.</li>
+    <li>IPC / WHMA-A-620 is correctly <strong>not</strong> claimed.</li>
+  </ul>
+
+  <h2>3. Area scorecard</h2>
+  <table>
+    <thead>
+      <tr><th>Area</th><th>Rating</th><th>Evidence</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>URL architecture</td><td class="rating-good">Good</td><td>28 clean routes. No city doorways. Static Next.js App Router.</td></tr>
+      <tr><td>Rendering / HTML</td><td class="rating-good">Good</td><td>Commercial copy and JSON-LD are in the first HTML.</td></tr>
+      <tr><td>Robots</td><td class="rating-good">Good</td><td>Live Allow: / plus sitemap URL. Preview noindex in code.</td></tr>
+      <tr><td>HTTPS / HSTS</td><td class="rating-good">Good</td><td>HTTP 308 to HTTPS. HSTS verified 2 Sep 2026.</td></tr>
+      <tr><td>Structured data</td><td class="rating-good">Good</td><td>Org + WebSite + WebPage + crumbs + 5 Service + 3 FAQPage.</td></tr>
+      <tr><td>Sitemap</td><td class="rating-warn">Needs attention</td><td>28 URLs live for browsers. Some bot fetches return 500.</td></tr>
+      <tr><td>Canonical / hosts</td><td class="rating-warn">Needs attention</td><td>Right host in tags. www returns 200. Slash mismatch. Stale vercel.app.</td></tr>
+      <tr><td>Internal linking</td><td class="rating-warn">Needs attention</td><td>Nav/footer complete. Body graph thin. Showcase tabs are buttons.</td></tr>
+      <tr><td>Indexability / WAF</td><td class="rating-bad">Problem</td><td>Non-browser 403. Googlebot access not confirmed.</td></tr>
+      <tr><td>Performance / images</td><td class="rating-bad">Problem</td><td>135 MB assets. Multi-MB PNGs. 6.4 MB autoplay video.</td></tr>
+      <tr><td>Entity / GEO clarity</td><td class="rating-bad">Problem</td><td>.us vs .com vs LinkedIn India-HQ. Facility page omits the city.</td></tr>
+      <tr><td>Claim vs evidence</td><td class="rating-bad">Problem</td><td>IATF / AS9100 / IEC / hipot / stats / articles over-claim or conflict.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. What a search or AI system would believe today</h2>
+  <p>A careful read of vezewire.us produces a usable but unsafe sentence:</p>
+  <div class="callout">
+    “VezeWire USA is an ISO 13485 and ISO 9001 certified cable assembly and wire harness manufacturer for U.S. OEMs, with a Folsom, California office and production in Bengaluru.”
+  </div>
+  <p>That sentence is directionally right and dangerously underspecified. It treats the two ISOs as facts about “VezeWire USA,” flattens cable vs harness, and does not name which legal entity holds the certificates or owns the plant. A crawler that also reads vezewire.com and LinkedIn will often answer as an India-HQ manufacturer instead.</p>
+
+  <table>
+    <thead>
+      <tr><th>Question</th><th>What the site teaches</th><th>What can go wrong</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Who is it?</td>
+        <td>VezeWire USA on .us. VezeWire / Pvt Ltd on .com and LinkedIn.</td>
+        <td>Two companies, or one India shop with a U.S. landing page.</td>
+      </tr>
+      <tr>
+        <td>What does it make?</td>
+        <td>Cable assemblies (H1) and wire harnesses (title, URL, footer).</td>
+        <td>Home and the harness URL compete. Low-volume is labeled box-build.</td>
+      </tr>
+      <tr>
+        <td>Where is the factory?</td>
+        <td>Home/About: Bengaluru. Schema: Folsom only. Facility: no city.</td>
+        <td>“Made in USA” or “no U.S. company.”</td>
+      </tr>
+      <tr>
+        <td>What is certified?</td>
+        <td>ISO pair, repeated everywhere. IATF and AS9100 “aligned.”</td>
+        <td>Flattened to IATF / AS9100 / IEC / FDA certified.</td>
+      </tr>
+      <tr>
+        <td>What testing?</td>
+        <td>Testing page: continuity + visual. Case studies: 100% hipot.</td>
+        <td>Hipot becomes a standard capability.</td>
+      </tr>
+      <tr>
+        <td>Manufacturer or trader?</td>
+        <td>Process, facility video, “manufacturing partner.”</td>
+        <td>“US representation” + offshore can read as a trading company.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <strong>Do not add schema to paper over this</strong>
+    Organization JSON-LD correctly has no subOrganization and no LocalBusiness. Adding those now would encode an unverified legal relationship or imply a Folsom factory. Fix visible prose first.
+  </div>
+
+  <h2>5. Critical and high-priority findings</h2>
+
+  <div class="finding">
+    <span class="badge sev-critical">Critical</span>
+    <span class="badge sev-critical">GEO · G-01</span>
+    <h4>Two public websites compete for the same brand</h4>
+    <div class="lbl">Current</div>
+    <p>vezewire.us is the U.S. OEM site. vezewire.com is a live India manufacturer site (GoDaddy) using the same phones, the same mp@ / sales@ emails, and the same Bengaluru address. LinkedIn lists VezeWire as India-headquartered, founded 2019.</p>
+    <div class="lbl">Impact</div>
+    <p>Search and answer engines merge or split the brand. Queries such as “VezeWire manufacturer” resolve to India-first copy, while the .us site tries to own U.S. OEM cable assembly.</p>
+    <div class="lbl">Recommended action</div>
+    <p>Decide one canonical public story. Keep .com as the India/plant site or retire it. Cross-link with an explicit who/where sentence. Do not invent a parent/subsidiary in schema until legal signs off.</p>
+  </div>
+
+  <div class="finding">
+    <span class="badge sev-critical">Critical</span>
+    <span class="badge sev-critical">Technical · T-01</span>
+    <h4>WAF blocks non-browser clients; sitemap 500 for some fetchers</h4>
+    <div class="lbl">Current</div>
+    <p>With a browser user-agent: robots.txt 200, sitemap.xml 200 with all 28 URLs, homepage 200. With a bare crawler or some fetch tools: 403, or sitemap 500. HSTS is on. HTTP→HTTPS 308 works.</p>
+    <div class="lbl">Impact</div>
+    <p>If Googlebot or GPTBot is treated like a non-browser client, discovery fails even though the files exist. This is the highest technical risk until Search Console crawl stats confirm access.</p>
+    <div class="lbl">Recommended action</div>
+    <p>Run URL Inspection and the robots.txt tester in Google Search Console. Allow Googlebot, Bingbot, and major AI crawlers. Do not block GPTBot, ClaudeBot, or Perplexity if AI citations are a goal.</p>
+  </div>
+
+  <div class="finding">
+    <span class="badge sev-high">High</span>
+    <span class="badge sev-high">Technical · T-02</span>
+    <h4>www and vercel.app are live duplicate hosts</h4>
+    <div class="lbl">Current</div>
+    <p>https://www.vezewire.us/ returns 200 (same content as the apex) with no redirect. The HTML canonical points at https://vezewire.us. https://vezewireus.vercel.app/ is an older deploy: no robots.txt, no canonical, different title punctuation, footer email sales@vezewire.com.</p>
+    <div class="lbl">Impact</div>
+    <p>Three indexable hosts for one site. The Vercel alias can rank or get cited with stale copy.</p>
+    <div class="lbl">Recommended action</div>
+    <p>301 www → apex. noindex or lock the production Vercel alias. Keep canonicals on vezewire.us only. Do not add .com redirects without a client decision.</p>
+  </div>
+
+  <div class="finding">
+    <span class="badge sev-high">High</span>
+    <span class="badge sev-high">GEO · G-02</span>
+    <h4>Who / where is split across pages and schema</h4>
+    <div class="lbl">Current</div>
+    <p>Home: Bengaluru plant + Folsom sales. About H2: “US-Focused Manufacturing from Bangalore.” Facility never names the city. Organization JSON-LD address is Folsom only. Brand is VezeWire USA.</p>
+    <div class="lbl">Impact</div>
+    <p>Models answer “U.S. manufacturer / Folsom factory” or “Bangalore shop with no U.S. company.” Both are wrong.</p>
+    <div class="lbl">Recommended action</div>
+    <p>One reused sentence on Home, About, and Facility: U.S. sales and engineering in Folsom; ISO production in Bengaluru. Mention Bangalore once as the common search spelling. Do not add city URLs or LocalBusiness-as-factory.</p>
+  </div>
+
+  <div class="finding">
+    <span class="badge sev-high">High</span>
+    <span class="badge sev-high">GEO · G-03</span>
+    <h4>Certification language will flatten to “certified”</h4>
+    <div class="lbl">Current</div>
+    <p>Sitewide: ISO 13485:2016 and ISO 9001:2015 certified (no registrar, number, scope, or legal holder). Automotive: IATF 16949 aligned, plus “Compliance with … IATF 16949.” Aerospace: AS9100 aligned. Medical: “IEC 60601-1 tested,” FDA in the spec table. Resource card: “Meeting IATF 16949 Requirements.”</p>
+    <div class="lbl">Impact</div>
+    <p>Answer engines drop “aligned” and cite VezeWire as IATF / AS9100 / IEC / FDA certified. ISO will attach to VezeWire USA, not a named plant or legal entity.</p>
+    <div class="lbl">Recommended action</div>
+    <p>Keep only the two ISOs as certified. Retract or qualify IATF / AS9100 / IEC / UL / FDA extras. Add entity and scope after operations confirms. No certification JSON-LD until then.</p>
+  </div>
+
+  <div class="finding">
+    <span class="badge sev-high">High</span>
+    <span class="badge sev-high">GEO · G-04</span>
+    <h4>Testing story conflicts with case studies</h4>
+    <div class="lbl">Current</div>
+    <p>/quality/testing lists continuity plus visual/dimension only. Medical and EV case studies claim 100% hipot. Homepage workflow says “validation and certification.” Industry pages mention IEC, MIL-STD-810, and automotive standards.</p>
+    <div class="lbl">Impact</div>
+    <p>“What testing does VezeWire do?” has a clean two-bullet answer and a contradictory richer answer. Hipot becomes “always.”</p>
+    <div class="lbl">Recommended action</div>
+    <p>Make /quality/testing the single source of truth. Scope hipot as program-specific if that is true. Align homepage step 5 to the testing page.</p>
+  </div>
+
+  <div class="finding">
+    <span class="badge sev-high">High</span>
+    <span class="badge sev-high">Both · T-04</span>
+    <h4>Low-volume and box-build blurbs are swapped</h4>
+    <div class="lbl">Current</div>
+    <p>The homepage and /capabilities cards describe Low Volume as “Complete box build solutions…” and Box Build as “Prototype and low-volume cable assembly…”. Confirmed on the live homepage on 2 September 2026.</p>
+    <div class="lbl">Impact</div>
+    <p>Hub and home teach crawlers that low-volume is box-build and box-build is prototyping.</p>
+    <div class="lbl">Recommended action</div>
+    <p>Swap or rewrite the two short descriptions. This is a visible change and needs approval.</p>
+  </div>
+
+  <div class="finding">
+    <span class="badge sev-high">High</span>
+    <span class="badge sev-high">Both · T-07</span>
+    <h4>Resources claim 18 articles; every CTA goes to /contact</h4>
+    <div class="lbl">Current</div>
+    <p>/resources shows titles, dates, and “11 min read” cards. Every “Read Article” link goes to /contact. No article routes exist. Some titles appear twice. /resources/guides is titles only.</p>
+    <div class="lbl">Impact</div>
+    <p>Soft-404 / fake topical authority. Models may cite articles that do not exist, or treat /contact as the article URL.</p>
+    <div class="lbl">Recommended action</div>
+    <p>Relabel cards to “talk to engineering” now, or publish real bodies on unique URLs. Do not leave “Read Article.”</p>
+  </div>
+
+  <div class="finding">
+    <span class="badge sev-high">High</span>
+    <span class="badge sev-high">Technical · T-10</span>
+    <h4>135 MB asset folder and 6.4 MB autoplay video</h4>
+    <div class="lbl">Current</div>
+    <p>Many gallery PNGs are 2.5–4.6 MB and duplicated across capability and industry folders. facility-masks.mp4 is 6.4 MB with preload=auto on home and facility. Homepage HTML is about 238 KB.</p>
+    <div class="lbl">Impact</div>
+    <p>LCP and INP risk on money pages. Slow pages get fewer crawls and weaker mobile extraction.</p>
+    <div class="lbl">Recommended action</div>
+    <p>Resize and compress to WebP/AVIF, deduplicate binaries, drop video preload to metadata or click-to-play.</p>
+  </div>
+
+  <div class="finding">
+    <span class="badge sev-high">High</span>
+    <span class="badge sev-high">GEO · G-05</span>
+    <h4>Homepage title fights the H1 and the harness URL</h4>
+    <div class="lbl">Current</div>
+    <p>H1: “Precision Cable Assembly Manufacturing for OEMs.” Title: “VezeWire USA | Precision Cable Assembly &amp; Wire Harness Manufacturing for OEMs” (78 characters). Hero also lists solar and defense, which have no industry URLs.</p>
+    <div class="lbl">Impact</div>
+    <p>Home cannibalizes /capabilities/wire-harness-assembly. Solar and defense get inferred as equal programs.</p>
+    <div class="lbl">Recommended action</div>
+    <p>Cable-assembly-first title. One in-body link to the harness page. Align the industry list to real /industries/* routes.</p>
+  </div>
+
+  <h2>6. Full findings register</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Sev</th><th>Domain</th><th>Finding</th><th>Fix</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>G-01</td><td class="rating-bad">Critical</td><td>GEO</td><td>Two public websites compete for the same brand</td><td>Decide .us vs .com roles; one who/where sentence; no invented schema relationship</td></tr>
+      <tr><td>T-01</td><td class="rating-bad">Critical</td><td>Technical</td><td>WAF / bot access; sitemap 500 for some fetchers</td><td>Confirm Googlebot in Search Console; allow AI crawlers if citations matter</td></tr>
+      <tr><td>T-02</td><td class="rating-warn">High</td><td>Technical</td><td>www 200 and stale vercel.app</td><td>301 www → apex; noindex or lock the alias</td></tr>
+      <tr><td>G-02</td><td class="rating-warn">High</td><td>GEO</td><td>Who / where split; Facility omits city</td><td>One Folsom desk / Bengaluru plant sentence on Home, About, Facility</td></tr>
+      <tr><td>G-03</td><td class="rating-warn">High</td><td>GEO</td><td>IATF / AS9100 / IEC language will flatten to certified</td><td>Keep only the two ISOs as certified; qualify or remove extras</td></tr>
+      <tr><td>G-04</td><td class="rating-warn">High</td><td>GEO</td><td>Testing page vs case-study hipot</td><td>Testing page owns the method list; scope hipot if true</td></tr>
+      <tr><td>T-04</td><td class="rating-warn">High</td><td>Both</td><td>Low-volume and box-build shorts swapped</td><td>Swap or rewrite after approval</td></tr>
+      <tr><td>T-07</td><td class="rating-warn">High</td><td>Both</td><td>18 “articles” all link to /contact</td><td>Relabel or publish real URLs</td></tr>
+      <tr><td>T-10</td><td class="rating-warn">High</td><td>Technical</td><td>135 MB assets; 6.4 MB autoplay video</td><td>Compress, dedupe, change video preload</td></tr>
+      <tr><td>G-05</td><td class="rating-warn">High</td><td>GEO</td><td>Home title co-targets harness; solar/defense with no pages</td><td>Title follows H1; align industry list to real routes</td></tr>
+      <tr><td>G-06</td><td>Medium</td><td>GEO</td><td>Cable page H3 says “Cable Harness”; AWG ranges disagree</td><td>Fence the two URLs; one AWG range from operations</td></tr>
+      <tr><td>G-07</td><td>Medium</td><td>GEO</td><td>Industry spec tables over-claim (800V on auto, 10M flex, PCB/software)</td><td>Fence auto vs EV; qualify or remove unverified cells</td></tr>
+      <tr><td>T-09</td><td>Medium</td><td>Both</td><td>Thin in-body links; showcase tabs are not links</td><td>Add body links after approval</td></tr>
+      <tr><td>T-03</td><td>Medium</td><td>Technical</td><td>Homepage canonical has no slash; sitemap loc has a slash</td><td>Pick one representation; do not add trailing-slash redirects casually</td></tr>
+      <tr><td>T-06</td><td>Medium</td><td>Technical</td><td>Default Next.js 404</td><td>Custom 404 with Home / Capabilities / RFQ; keep HTTP 404</td></tr>
+      <tr><td>G-08</td><td>Medium</td><td>GEO</td><td>Cloned capability FAQs; SLA and stats conflict</td><td>Unique FAQs; one SLA; verify or qualify stats</td></tr>
+      <tr><td>T-13</td><td>Medium</td><td>GEO</td><td>LinkedIn sameAs points at the India legal entity</td><td>Client defines the relationship; do not add subOrganization</td></tr>
+      <tr><td>T-05</td><td>Medium</td><td>Technical</td><td>Dual content sources for the same URL</td><td>One data source or delete unused [slug] templates</td></tr>
+      <tr><td>T-15</td><td>Low</td><td>Technical</td><td>Home title 78 chars; EV title ~89; OG title implicit</td><td>Keep titles ≤60 where possible; set OG title/description explicitly</td></tr>
+      <tr><td>T-12</td><td>Low</td><td>Technical</td><td>Organization logo is SVG; no llms.txt</td><td>Optional raster logo; llms.txt only if it restates verified facts</td></tr>
+      <tr><td>T-19</td><td>Info</td><td>Technical</td><td>Sitemap has no lastmod; next.config has no redirects</td><td>Add lastmod only from real dates; wait on redirects until host policy is set</td></tr>
+    </tbody>
+  </table>
+
+  <h2>7. Technical inventory (live, 2 September 2026)</h2>
+  <div class="two">
+    <div class="box">
+      <h3>Crawl surface</h3>
+      <p class="small">Next.js 15 App Router, static pages, no middleware, empty next.config.ts.</p>
+      <p class="small">robots.txt live: User-Agent * / Allow: / / Sitemap: https://vezewire.us/sitemap.xml</p>
+      <p class="small">sitemap.xml live (browser): 28 locs, no lastmod. Homepage loc has a trailing slash; HTML canonical does not.</p>
+      <p class="small">html lang=en. header / nav / main / footer. One H1 per page. Four JSON-LD scripts on the homepage.</p>
+    </div>
+    <div class="box">
+      <h3>HTTP / hosts</h3>
+      <p class="small">https://vezewire.us/ → 200, prerender, Vercel cache HIT</p>
+      <p class="small">http://vezewire.us/ → 308 to HTTPS</p>
+      <p class="small">https://www.vezewire.us/ → 200, no 301 to apex</p>
+      <p class="small">vezewireus.vercel.app → 200 older build, no robots.txt</p>
+      <p class="small">vezewire.com → 200 GoDaddy (separate competing site)</p>
+      <p class="small">/llms.txt → 404 · unknown routes → 404 noindex</p>
+    </div>
+  </div>
+
+  <h3>Title and snippet risks</h3>
+  <table>
+    <thead>
+      <tr><th>URL</th><th>Title (rendered)</th><th>Chars</th><th>Issue</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>/</td><td>VezeWire USA | Precision Cable Assembly &amp; Wire Harness…</td><td>78</td><td>Co-targets harness; longer than ~60</td></tr>
+      <tr><td>/capabilities/custom-cable-assembly</td><td>Custom Cable Assembly Solutions | VezeWire USA</td><td>47</td><td>OK. Body H3 still says Cable Harness</td></tr>
+      <tr><td>/capabilities/wire-harness-assembly</td><td>Wire Harness Assembly Manufacturing | VezeWire USA</td><td>52</td><td>OK. Meta still lists renewable/defense</td></tr>
+      <tr><td>/industries/ev-battery-systems</td><td>EV &amp; Battery Cable Assembly Manufacturing for EV &amp; Energy Storage Systems | VezeWire USA</td><td>~89</td><td>Repeats EV; will truncate</td></tr>
+      <tr><td>/facility</td><td>Manufacturing Facility | VezeWire USA</td><td>38</td><td>No city. Meta says “VezeWire USA manufacturing facility”</td></tr>
+      <tr><td>/resources</td><td>Cable Assembly Resources &amp; Technical Insights | VezeWire USA</td><td>62</td><td>Implies a library that is not there</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Structured data currently shipped</h3>
+  <table>
+    <thead>
+      <tr><th>Type</th><th>Where</th><th>Verdict</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Organization</td><td>Every page</td><td>VezeWire USA, Folsom NAP, U.S. phone, SVG logo, sameAs social. No subOrganization.</td></tr>
+      <tr><td>WebSite</td><td>Every page</td><td>https://vezewire.us/ — no SearchAction (correct)</td></tr>
+      <tr><td>WebPage</td><td>Every page</td><td>Tied to WebSite + Organization</td></tr>
+      <tr><td>BreadcrumbList</td><td>All except home</td><td>Schema only; no visible breadcrumb trail</td></tr>
+      <tr><td>Service</td><td>5 capability URLs</td><td>Names match navigation. No extra claims in schema.</td></tr>
+      <tr><td>FAQPage</td><td>Home, /contact, /resources/faqs</td><td>Matches visible FAQs. Capability clones correctly omitted.</td></tr>
+      <tr><td>Review / LocalBusiness / hasCredential</td><td>Absent</td><td>Correct. Do not add.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>NAP (name, address, phone)</h3>
+  <table>
+    <thead>
+      <tr><th>Field</th><th>Site data</th><th>Header</th><th>Footer</th><th>About / Contact</th><th>Schema</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>U.S. phone</td><td>+1 (279) 278-4126</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Email</td><td>mp@vezewire.com</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Folsom office</td><td>1780 Creekside Dr #1314, Folsom, CA 95630</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Bengaluru plant</td><td>Singasandra street address</td><td>No</td><td>Yes</td><td>Yes</td><td>No (intentional)</td></tr>
+      <tr><td>India phones</td><td>Two numbers</td><td>No</td><td>No</td><td>Yes</td><td>No</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Email is on .com while the site is on .us. That is accurate if the mailbox is real; it still confuses entity resolution. Bangalore vs Bengaluru both appear on About.</p>
+
+  <h2>8. Page-level GEO map</h2>
+  <p>Money URLs can answer “does VezeWire do X?” Supporting URLs fail citation because facts are split or inflated.</p>
+  <table>
+    <thead>
+      <tr><th>URL</th><th>Primary topic</th><th>GEO status</th><th>Blocker</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>/</td><td>OEM cable assembly manufacturer</td><td>Partial</td><td>Title + harness; solar/defense; stats; who/where not one sentence</td></tr>
+      <tr><td>/capabilities/custom-cable-assembly</td><td>Custom cable assembly</td><td>Clear product</td><td>“Cable Harness” H3</td></tr>
+      <tr><td>/capabilities/wire-harness-assembly</td><td>Custom wire harness</td><td>Clear product</td><td>Home title cannibalization; renewable/defense copy</td></tr>
+      <tr><td>/capabilities/prototype-manufacturing</td><td>Prototype cable assembly</td><td>Clear product</td><td>Lead-time numbers disagree</td></tr>
+      <tr><td>/capabilities/low-volume-manufacturing</td><td>Low-volume production</td><td>Partial</td><td>Hub/home short is box-build copy</td></tr>
+      <tr><td>/capabilities/box-build-assembly</td><td>Box-build / enclosure</td><td>Partial</td><td>Swapped short; PCB/software unverified</td></tr>
+      <tr><td>/industries/* (8 pages)</td><td>Sector commercial pages</td><td>Yes they serve X</td><td>Spec-table overclaims; weak reciprocal links</td></tr>
+      <tr><td>/quality/testing</td><td>Standard test methods</td><td>Honest and citable</td><td>Case studies contradict it</td></tr>
+      <tr><td>/quality/certifications</td><td>ISO 13485 / 9001</td><td>Claim-dense</td><td>No entity, scope, or registrar</td></tr>
+      <tr><td>/facility</td><td>Plant proof</td><td>Visual only</td><td>Does not name Bengaluru</td></tr>
+      <tr><td>/resources and /guides</td><td>Thought leadership</td><td>Not ready</td><td>Titles without bodies; CTA is /contact</td></tr>
+      <tr><td>/rfq</td><td>Request a quote</td><td>Clear action</td><td>SLA number conflicts across pages</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Capability → industry relationships the site actually supports</h3>
+  <p class="small">Almost every industry page links the same three services (custom cable, wire harness, prototype). Low-volume and box-build look like orphans except power-panel → box-build. That is a relationship the site constructs, not one it proves with case studies or reciprocal links.</p>
+
+  <h2>9. Recommended implementation order</h2>
+  <p>Nothing below has been implemented. Visible items remain gated on client approval.</p>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Work</th><th>Type</th><th>Client approval?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Confirm Googlebot (and AI crawlers) can fetch / and /sitemap.xml</td><td>Ops / technical</td><td>No</td></tr>
+      <tr><td>2</td><td>301 www → apex; noindex or lock vezewireus.vercel.app</td><td>Technical</td><td>Redirects: yes if users are moved</td></tr>
+      <tr><td>3</td><td>Decide .us vs .com public roles; one who/what/where sentence</td><td>GEO / visible</td><td>Yes — legal and positioning</td></tr>
+      <tr><td>4</td><td>Narrow cert and testing language; testing page owns methods</td><td>GEO / visible</td><td>Yes — operations</td></tr>
+      <tr><td>5</td><td>Swap low-volume / box-build shorts; fix resource CTAs</td><td>Visible</td><td>Yes</td></tr>
+      <tr><td>6</td><td>Compress images; stop video preload=auto</td><td>Performance</td><td>Only if autoplay UI changes</td></tr>
+      <tr><td>7</td><td>Title follows H1; cable vs harness fences; unique FAQs</td><td>On-page SEO</td><td>Yes</td></tr>
+      <tr><td>8</td><td>In-body links and case studies on matching industries</td><td>GEO graph</td><td>Yes</td></tr>
+    </tbody>
+  </table>
+
+  <h2>10. What not to do</h2>
+  <ul>
+    <li>Do not create /bangalore, /bengaluru, /india, or /usa pages.</li>
+    <li>Do not add subOrganization, LocalBusiness, Review, AggregateRating, or certification JSON-LD.</li>
+    <li>Do not display “VezeWire Technologies Private Limited” in schema or invent a parent/subsidiary relationship until legal confirms it.</li>
+    <li>Do not claim IATF 16949 certified, AS9100 certified, IPC/WHMA-A-620, made-in-USA manufacturing, or hipot-as-standard without operations proof.</li>
+    <li>Do not convert “aligned,” “supports,” or “designed for” into “certified” or “tested to.”</li>
+    <li>Do not publish mass AI articles or hide GEO keywords in invisible text.</li>
+    <li>Do not add solar or defense industry pages unless a real program exists.</li>
+  </ul>
+
+  <h2>11. Methodology and limits</h2>
+  <p>This audit combined a live production crawl on 2 September 2026 with a source review of the Next.js 15 App Router codebase.</p>
+  <ul>
+    <li><strong>Live:</strong> HTTPS headers and HTML on vezewire.us, www.vezewire.us, vezewireus.vercel.app, and vezewire.com; robots.txt and sitemap.xml bodies; homepage, About, Facility, and Resources content.</li>
+    <li><strong>Source:</strong> seo.ts, jsonld.ts, site.ts, layout.tsx, robots.ts, sitemap.ts, and all public page.tsx files (28 indexable routes).</li>
+    <li><strong>Not collected:</strong> Google Search Console coverage or rankings, field Core Web Vitals, Lighthouse lab scores, or live ChatGPT / Perplexity / AI Overview screenshots.</li>
+  </ul>
+  <p>Scores are qualitative judgments from that evidence. They are not a promise of traffic, rankings, or AI citations.</p>
+  <p>Related internal documents (not required to read this report): VEZEWIRE-CLIENT-APPROVAL-SEO-CHANGES.md (visible decisions still pending), VEZEWIRE-MASTER-SEO-GEO-IMPLEMENTATION-PLAN.md (roadmap; implementation is not started).</p>
+
+  <footer>
+    VezeWire USA · Technical SEO &amp; GEO Audit · 2 September 2026 · Audit only — no website changes were made · Prepared for client review
+  </footer>
+</body>
+</html>
