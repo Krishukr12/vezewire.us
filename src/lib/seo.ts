@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { blogPath, blogPosts } from "./blog";
 import {
   capabilityNav,
   industryNav,
@@ -83,5 +84,6 @@ export const publicIndexablePaths: readonly string[] = [
     ...qualityNav.map((item) => item.href),
     "/resources",
     ...resourcesNav.map((item) => item.href),
+    ...blogPosts.map((post) => blogPath(post.slug)),
   ]),
 ];

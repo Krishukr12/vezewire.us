@@ -83,8 +83,8 @@ export const qualityNav: NavItem[] = [
 ];
 
 export const resourcesNav: NavItem[] = [
+  { label: "Blog", href: "/blog" },
   { label: "Case Studies", href: "/resources/case-studies" },
-  { label: "Technical Guides", href: "/resources/guides" },
   { label: "FAQs", href: "/resources/faqs" },
   { label: "Manufacturing Facility", href: "/facility" },
 ];

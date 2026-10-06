@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { ResourcesHub } from "@/components/ResourcesHub";
 import { PageJsonLd } from "@/components/JsonLd";
+import { blogPath, blogPosts } from "@/lib/blog";
 
 export const metadata: Metadata = pageMetadata({
   title: "Cable Assembly Resources & Technical Insights",
@@ -11,6 +14,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function ResourcesPage() {
+  const featured = blogPosts[0];
+
   return (
     <>
       <PageJsonLd path="/resources" />
@@ -27,6 +32,35 @@ export default function ResourcesPage() {
           </p>
         </div>
       </section>
+
+      {featured && (
+        <section className="border-b border-border">
+          <div className="container-tight py-12 lg:py-16">
+            <p className="label-mono mb-5">From the blog</p>
+            <article className="surface-card p-7 md:p-9">
+              <p className="label-mono mb-3">{featured.category}</p>
+              <h2 className="font-display max-w-3xl text-2xl font-bold tracking-tight md:text-3xl">
+                <Link
+                  href={blogPath(featured.slug)}
+                  className="transition hover:text-primary"
+                >
+                  {featured.title}
+                </Link>
+              </h2>
+              <p className="mt-4 max-w-2xl text-muted-foreground">
+                {featured.excerpt}
+              </p>
+              <Link
+                href={blogPath(featured.slug)}
+                className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-primary"
+              >
+                Read the article
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </article>
+          </div>
+        </section>
+      )}
 
       <ResourcesHub />
     </>

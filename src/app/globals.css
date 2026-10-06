@@ -870,3 +870,141 @@
   }
 }
 
+@layer components {
+  .blog-prose {
+    max-width: none;
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: oklch(90% 0.01 250);
+  }
+
+  .blog-prose .blog-lead {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: oklch(93% 0.008 250);
+  }
+
+  .blog-prose p {
+    margin: 0 0 1.25em;
+  }
+
+  .blog-prose h2 {
+    margin: 2.15em 0 0.65em;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    line-height: 1.28;
+    letter-spacing: -0.025em;
+    font-weight: 650;
+    color: var(--foreground);
+    scroll-margin-top: 6rem;
+  }
+
+  .blog-prose ol,
+  .blog-prose ul {
+    margin: 0 0 1.5em;
+    padding: 0;
+    list-style: none;
+  }
+
+  .blog-prose ol {
+    counter-reset: blog-item;
+  }
+
+  .blog-prose li {
+    position: relative;
+    margin: 0 0 0.85em;
+    padding-left: 1.85rem;
+    line-height: 1.65;
+  }
+
+  .blog-prose li:last-child {
+    margin-bottom: 0;
+  }
+
+  .blog-prose ol > li {
+    counter-increment: blog-item;
+  }
+
+  .blog-prose ol > li::before {
+    content: counter(blog-item);
+    position: absolute;
+    left: 0;
+    top: 0.12em;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--primary);
+  }
+
+  .blog-prose ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0.35rem;
+    top: 0.72em;
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 999px;
+    background: var(--primary);
+  }
+
+  .blog-link {
+    color: oklch(78% 0.14 25);
+    text-underline-offset: 3px;
+    text-decoration: underline;
+  }
+
+  .blog-link:hover {
+    color: oklch(86% 0.14 25);
+  }
+
+  .blog-prose .pack-card {
+    margin: 1.85em 0 2.1em;
+    padding: 1.4rem 1.45rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  .blog-prose .pack-kicker {
+    margin: 0 0 0.45rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+
+  .blog-prose .pack-intro {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--foreground);
+  }
+
+  .blog-prose .pack-list {
+    margin: 0;
+    padding: 0;
+  }
+
+  .blog-prose .pack-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin: 0 0 0.75rem;
+    padding: 0;
+  }
+
+  .blog-prose .pack-list li::before {
+    content: none;
+  }
+
+  .blog-prose .pack-check {
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.28rem;
+    flex-shrink: 0;
+    color: var(--primary);
+  }
+}
+

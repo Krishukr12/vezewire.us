@@ -1,3 +1,4 @@
+import { blogPath, blogPosts } from "./blog";
 import {
   capabilityNav,
   industryNav,
@@ -22,6 +23,8 @@ const breadcrumbNameByPath: Record<string, string> = {
   "/industries": "Industries",
   "/quality": "Quality",
   "/resources": "Resources",
+  "/blog": "Blog",
+  ...Object.fromEntries(blogPosts.map((post) => [blogPath(post.slug), post.title])),
   ...Object.fromEntries(capabilityNav.map((item) => [item.href, item.label])),
   ...Object.fromEntries(industryNav.map((item) => [item.href, item.label])),
   ...Object.fromEntries(qualityNav.map((item) => [item.href, item.label])),
@@ -138,6 +141,26 @@ function serviceNode(path: string, url: string) {
   };
 }
 
+function blogPostingNode(path: string, url: string) {
+  const post = blogPosts.find((item) => blogPath(item.slug) === path);
+  if (!post) return null;
+
+  return {
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: post.title,
+    description: post.description,
+    datePublished: post.dateIso,
+    dateModified: post.dateIso,
+    inLanguage: "en",
+    url,
+    author: { "@id": ORGANIZATION_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    image: absoluteUrl("/assets/hero-harness-Ced01Pw6.jpg"),
+  };
+}
+
 function faqPageNode(faqs: Faq[], url: string) {
   if (faqs.length === 0) return null;
 
@@ -181,12 +204,17 @@ export function pageGraph(path: string, faqs?: Faq[]) {
   if (crumbs) nodes.push(crumbs);
 
   const service = serviceNode(normalized, url);
+  const article = blogPostingNode(normalized, url);
   const faqNode = faqs?.length ? faqPageNode(faqs, url) : null;
   const mainEntity: object[] = [];
 
   if (service) {
     nodes.push(service);
     mainEntity.push({ "@id": `${url}#service` });
+  }
+  if (article) {
+    nodes.push(article);
+    mainEntity.push({ "@id": `${url}#article` });
   }
   if (faqNode) {
     nodes.push(faqNode);
