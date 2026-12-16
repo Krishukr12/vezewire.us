@@ -18,7 +18,7 @@ export default function RFQPage() {
       <PageJsonLd path="/rfq" />
       <PageHero
         eyebrow="Request a Quote"
-        title="Send drawings. Get a quote in 48 hours."
+        title="Send drawings. We'll get back to you."
         description="Upload your harness drawings, BOM, or specifications. Our engineering team will respond with a DFM review and detailed quote within one to two business days."
       />
 
