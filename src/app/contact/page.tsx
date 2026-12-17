@@ -61,7 +61,7 @@ export default function ContactPage() {
               Send Us a Message
             </h2>
           </div>
-          <ContactForm type="contact" />
+          <ContactForm />
         </Reveal>
 
         <div className="space-y-6 lg:col-span-5">

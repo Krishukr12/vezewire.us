@@ -1,20 +1,7 @@
 "use client";
 
-type ContactFormProps = {
-  type: "contact" | "rfq";
-};
-
-const industries = [
-  "Automotive",
-  "Medical Devices",
-  "Aerospace",
-  "Robotics",
-  "Industrial Equipment",
-  "EV & Battery Systems",
-  "Agricultural Equipment",
-  "Power Panel",
-  "Other / not sure",
-];
+import { useRef, useState } from "react";
+import { postEnquiry } from "@/lib/submit-enquiry";
 
 const contactSubjects = [
   "General Inquiry",
@@ -27,134 +14,104 @@ const contactSubjects = [
 const inputClass =
   "w-full rounded-md border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary";
 
-export function ContactForm({ type }: ContactFormProps) {
-  if (type === "contact") {
+export function ContactForm() {
+  const sendingRef = useRef(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+
+  if (sent) {
     return (
-      <form
-        className="surface-card space-y-5 p-7 lg:p-9"
-        onSubmit={(e) => {
-          e.preventDefault();
-          alert(
-            "Thank you! We typically respond within 24 hours during business days.",
-          );
-        }}
-      >
-        <div className="grid gap-5 sm:grid-cols-2">
-          <label className="block space-y-2">
-            <span className="text-sm font-medium">
-              First Name <span className="text-primary">*</span>
-            </span>
-            <input required type="text" className={inputClass} />
-          </label>
-          <label className="block space-y-2">
-            <span className="text-sm font-medium">
-              Last Name <span className="text-primary">*</span>
-            </span>
-            <input required type="text" className={inputClass} />
-          </label>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <label className="block space-y-2">
-            <span className="text-sm font-medium">
-              Email Address <span className="text-primary">*</span>
-            </span>
-            <input required type="email" className={inputClass} />
-          </label>
-          <label className="block space-y-2">
-            <span className="text-sm font-medium">Phone Number</span>
-            <input type="tel" className={inputClass} />
-          </label>
-        </div>
-
-        <label className="block space-y-2">
-          <span className="text-sm font-medium">Company Name</span>
-          <input type="text" className={inputClass} />
-        </label>
-
-        <label className="block space-y-2">
-          <span className="text-sm font-medium">
-            Subject <span className="text-primary">*</span>
-          </span>
-          <select
-            required
-            defaultValue="General Inquiry"
-            className={inputClass}
-          >
-            {contactSubjects.map((subject) => (
-              <option key={subject} value={subject}>
-                {subject}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <label className="block space-y-2">
-          <span className="text-sm font-medium">
-            Message <span className="text-primary">*</span>
-          </span>
-          <textarea
-            required
-            rows={5}
-            placeholder="Please describe your inquiry or requirements..."
-            className={inputClass}
-          />
-        </label>
-
-        <button type="submit" className="btn-primary w-full justify-center">
-          Send Message
-        </button>
-
-        <p className="text-center text-sm text-muted-foreground">
-          We typically respond within 24 hours during business days.
+      <div className="surface-card space-y-3 p-7 lg:p-9">
+        <h2 className="font-display text-2xl font-bold tracking-tight">Message sent</h2>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Thanks. We typically respond within 24 hours during business days.
         </p>
-      </form>
+        <button type="button" className="btn-ghost mt-2" onClick={() => setSent(false)}>
+          Send another message
+        </button>
+      </div>
     );
   }
 
   return (
     <form
-      className="surface-card space-y-5 p-7 lg:p-9"
-      onSubmit={(e) => {
-        e.preventDefault();
-        alert("Thank you! Our team will respond within one business day.");
+      className="surface-card relative space-y-5 p-7 lg:p-9"
+      onSubmit={async (event) => {
+        event.preventDefault();
+        if (sendingRef.current) return;
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+
+        const submissionId = crypto.randomUUID();
+        sendingRef.current = true;
+        setSending(true);
+        setError("");
+        try {
+          await postEnquiry(() => {
+            const body = new FormData(form);
+            body.delete("files");
+            const firstName = String(body.get("firstName") ?? "").trim();
+            const lastName = String(body.get("lastName") ?? "").trim();
+            body.set("name", `${firstName} ${lastName}`.trim());
+            body.set("source", "contact");
+            body.set("submissionId", submissionId);
+            return body;
+          });
+          setSent(true);
+        } catch (submitError) {
+          setError(
+            submitError instanceof Error
+              ? submitError.message
+              : "We couldn't send this just now. Please try again.",
+          );
+        } finally {
+          sendingRef.current = false;
+          setSending(false);
+        }
       }}
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block space-y-2">
           <span className="text-sm font-medium">
-            Full name <span className="text-primary">*</span>
+            First Name <span className="text-primary">*</span>
           </span>
-          <input required type="text" className={inputClass} />
+          <input required name="firstName" autoComplete="given-name" type="text" className={inputClass} />
         </label>
         <label className="block space-y-2">
           <span className="text-sm font-medium">
-            Company <span className="text-primary">*</span>
+            Last Name <span className="text-primary">*</span>
           </span>
-          <input required type="text" className={inputClass} />
+          <input required name="lastName" autoComplete="family-name" type="text" className={inputClass} />
         </label>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block space-y-2">
           <span className="text-sm font-medium">
-            Work email <span className="text-primary">*</span>
+            Email Address <span className="text-primary">*</span>
           </span>
-          <input required type="email" className={inputClass} />
+          <input required name="email" autoComplete="email" type="email" className={inputClass} />
         </label>
         <label className="block space-y-2">
-          <span className="text-sm font-medium">Phone</span>
-          <input type="tel" className={inputClass} />
+          <span className="text-sm font-medium">Phone Number</span>
+          <input name="phone" autoComplete="tel" type="tel" className={inputClass} />
         </label>
       </div>
 
       <label className="block space-y-2">
-        <span className="text-sm font-medium">Industry</span>
-        <select className={inputClass}>
-          <option value="">Select…</option>
-          {industries.map((ind) => (
-            <option key={ind} value={ind}>
-              {ind}
+        <span className="text-sm font-medium">Company Name</span>
+        <input name="company" autoComplete="organization" type="text" className={inputClass} />
+      </label>
+
+      <label className="block space-y-2">
+        <span className="text-sm font-medium">
+          Subject <span className="text-primary">*</span>
+        </span>
+        <select required name="subject" defaultValue="General Inquiry" className={inputClass}>
+          {contactSubjects.map((subject) => (
+            <option key={subject} value={subject}>
+              {subject}
             </option>
           ))}
         </select>
@@ -162,27 +119,41 @@ export function ContactForm({ type }: ContactFormProps) {
 
       <label className="block space-y-2">
         <span className="text-sm font-medium">
-          Project description <span className="text-primary">*</span>
+          Message <span className="text-primary">*</span>
         </span>
-        <textarea required rows={5} className={inputClass} />
+        <textarea
+          required
+          name="message"
+          rows={5}
+          placeholder="Please describe your inquiry or requirements..."
+          className={inputClass}
+        />
       </label>
 
-      <div className="rounded-md border border-dashed border-border-strong p-8 text-center">
-        <p className="text-sm font-medium">Upload drawings, BOM, specs</p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Click to upload files (PDF, DXF, STEP, XLSX), up to 10 files
+      {error ? (
+        <p className="text-sm text-primary" role="alert">
+          {error}
         </p>
-        <input type="file" multiple className="mt-4 text-xs" />
-      </div>
+      ) : null}
 
-      <button type="submit" className="btn-primary w-full justify-center">
-        Send RFQ
+      <button
+        type="submit"
+        className="btn-primary w-full justify-center disabled:cursor-not-allowed disabled:opacity-60"
+        disabled={sending}
+      >
+        {sending ? "Sending…" : "Send Message"}
       </button>
 
-      <p className="text-xs text-muted-foreground">
-        By submitting, you agree we may contact you about your request. We
-        don&apos;t share your information.
+      <p className="text-center text-sm text-muted-foreground">
+        We typically respond within 24 hours during business days.
       </p>
+
+      <div className="absolute -left-[9999px] !m-0 h-0 w-0 overflow-hidden" aria-hidden="true">
+        <label>
+          Leave this blank
+          <input name="vw_hp" type="text" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
     </form>
   );
 }
